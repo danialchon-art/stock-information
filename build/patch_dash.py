@@ -12,7 +12,7 @@ rep('.app{max-width:560px;margin:0 auto;padding-bottom:48px}.app.m{max-width:760
  '.dr{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;padding:0 16px;height:41px}.dr:hover,.dr.sel{background:color-mix(in srgb,var(--acc) 9%,transparent)}'
  '.dr .k{color:var(--mute);font-size:13px;font-weight:700}.dr .nm{min-width:0;display:flex;flex-direction:column;line-height:1.25}.dr .nm b{font-size:14px;color:var(--fg)}.dh b{color:var(--fg)}.dr .nm small{font-size:11.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
  '.dr .r{display:flex;flex-direction:column;align-items:flex-end;line-height:1.25}.dr .r b{font-size:13.5px}.dr .r small{font-size:11.5px}'
- '.dw{position:fixed;top:0;right:0;bottom:0;width:min(580px,94vw);background:var(--bg);box-shadow:-12px 0 40px rgba(0,0,0,.22);z-index:60;overflow:auto;padding:14px 16px 40px}.dw .x{display:inline-block;margin:0 0 10px;padding:7px 14px;border-radius:999px;background:var(--chip);color:var(--sub);text-decoration:none;font-size:13.5px;font-weight:600}.bd{position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.28)}')
+ '.dw{position:fixed;top:0;right:0;bottom:0;width:min(580px,94vw);background:var(--bg);box-shadow:-12px 0 40px rgba(0,0,0,.22);z-index:60;overflow:auto;padding:14px 16px 40px}.dw .x{display:inline-block;margin:0 0 10px;padding:7px 14px;border-radius:999px;background:var(--chip);color:var(--sub);text-decoration:none;font-size:13.5px;font-weight:600}.dcols{column-count:2;column-gap:16px;margin-top:10px}.dcols>.card{break-inside:avoid;margin-bottom:16px}.dcols>*{break-inside:avoid}.back{display:inline-block;margin-top:6px}')
 # shell chips
 rep('const on=k==="mk"?MK.some(x=>x[0]===tab):k===tab;return `<a class="chip" href="#${k==="mk"?mkLast:k}"',
     'const on=k==="mk"?(tab==="mk"||MK.some(x=>x[0]===tab)):k===tab;return `<a class="chip" href="#${k==="mk"?(innerWidth>=1100?"mk":mkLast):k}"')
@@ -39,8 +39,11 @@ rep('''  const h=location.hash.slice(1)||"up",isDet=h.startsWith("s-");
   if(tab==="mk"){
     curTab="mk";const tk=isDet?cleanT(h.slice(2)):"";selNow=tk;
     $("#app").className="app d";const y=scrollY;
-    $("#app").innerHTML=shell("mk",viewDash()+(tk?`<a class="bd" href="#mk" aria-label="닫기"></a><aside class="dw" aria-label="종목 상세"><a class="x" href="#mk">닫기 ✕</a>${detailBody(tk)}</aside>`:""));
+    $("#app").innerHTML=shell("mk",(tk?"":viewDash())+(tk?`<a class="back" href="#mk">← 시장</a><div class="dcols">${detailBody(tk)}</div>`:""));
     const s0=S.find(x=>x.t===tk);if(s0)mountChart(s0);
     scrollTo(0,isDet?y:0);return}''')
 rep('addEventListener("hashchange",route);','addEventListener("hashchange",route);document.addEventListener("keydown",e=>{if(e.key==="Escape"&&curTab==="mk"&&location.hash.startsWith("#s-"))location.hash="#mk"});')
+rep('canSplit=["up","down","acc","vol","val"].includes(tab),split=canSplit&&innerWidth>=980;','canSplit=false,split=false;')
+rep('let selNow="",curTab="up",','let selNow="",curTab=innerWidth>=1100?"mk":"up",')
+rep('$("#app").className="app";$("#app").innerHTML=`<div class="pad"><a class="back" href="#${curTab}">← 목록</a></div><main class="pad">${detailBody(tk)}</main>`;','$("#app").className=wideD?"app d":"app";$("#app").innerHTML=`<div class="pad"><a class="back" href="#${curTab}">← 목록</a></div><main class="pad">${wideD?`<div class="dcols">${detailBody(tk)}</div>`:detailBody(tk)}</main>`;')
 open('template15.html','w',encoding='utf8').write(t)
