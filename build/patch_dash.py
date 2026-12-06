@@ -89,11 +89,13 @@ rep('  if(t.dataset.go){location.hash="s-"+t.dataset.go;return}','  if(e.target.
 rep('addEventListener("hashchange",route);','addEventListener("hashchange",route);document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches&&e.target.matches("div[data-go]"))e.target.click()});')
 rep('.dcols .back{font-size:15px}','.dcols .back{font-size:15px}.rr{cursor:pointer}.wgrid .rr .rt b,.rr .rt b{font-size:13px;color:var(--warn);font-weight:700}.rr:hover{background:color-mix(in srgb,var(--acc) 6%,transparent)}.rr .rd{grid-column:3/-1;font-size:12.5px;color:var(--sub);line-height:1.55;margin-top:-4px;padding-bottom:4px}.rr .rd a{margin-left:6px;white-space:nowrap}')
 
-_rd=lambda f:open(f,encoding='utf8').read().rstrip('\n')
-rep('</section>${listBlock(arr,"acc")}<p class="note">종목을 선택하면',_rd('acc_form.txt'))
-rep('addEventListener("hashchange",route);','addEventListener("hashchange",route);document.addEventListener("submit",e=>{if(e.target.id!=="aform")return;e.preventDefault();$("#ares").innerHTML=aqRes($("#aq").value)});')
-rep('const tkL=(t,inner)=>',_rd('acc_fn.js.txt')+'\nconst tkL=(t,inner)=>')
-rep('.dcols .back{font-size:15px}',_rd('acc_css.txt'))
+import os
+if os.environ.get('ACC','1')=='1':
+    _rd=lambda f:open(f,encoding='utf8').read().rstrip('\n')
+    rep('</section>${listBlock(arr,"acc")}<p class="note">종목을 선택하면',_rd('acc_form.txt'))
+    rep('addEventListener("hashchange",route);','addEventListener("hashchange",route);document.addEventListener("submit",e=>{if(e.target.id!=="aform")return;e.preventDefault();$("#ares").innerHTML=aqRes($("#aq").value)});')
+    rep('const tkL=(t,inner)=>',_rd('acc_fn.js.txt')+'\nconst tkL=(t,inner)=>')
+    rep('.dcols .back{font-size:15px}',_rd('acc_css.txt'))
 
 rep('let rz=0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(document.activeElement&&document.activeElement.id==="q")return;route()},200)});','let rz=0,bk=innerWidth>=1100?2:innerWidth>=980?1:0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{const k=innerWidth>=1100?2:innerWidth>=980?1:0;if(k===bk)return;bk=k;route()},200)});')
 
