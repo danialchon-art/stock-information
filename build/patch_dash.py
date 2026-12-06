@@ -61,4 +61,17 @@ t=t[:a]+a2[x:y]+t[b:]
 rep('<title>소형주 호재 레이더</title>','<title>STOCKRADAR</title>')
 rep('<div class="brand"><b>소형주 호재 레이더</b>','<div class="brand"><a class="logo" href="${innerWidth>=1100?"#mk":"#up"}" aria-label="STOCKRADAR 홈"><b>STOCKRADAR</b></a>')
 rep('.brand b{font-size:25px;letter-spacing:-.035em;color:var(--fg)}','.brand b{font-size:25px;font-weight:800;letter-spacing:.02em;color:var(--fg)}.logo{text-decoration:none;color:var(--fg)}')
+rep('  if(split)inner=`<div class="split">','  if(wideD)inner=`<div class="wgrid">${inner}</div>`;\n  if(split)inner=`<div class="split">')
+rep('$("#app").className="app"+(split?" w":innerWidth>=760?" m":"");','$("#app").className=wideD?"app dsh":"app"+(split?" w":innerWidth>=760?" m":"");')
+rep('.dcols .back{font-size:15px}','.dcols .back{font-size:15px}'
+ '.wgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start;margin-top:4px}'
+ '.wgrid>.hero,.wgrid>.seg,.wgrid>.note{grid-column:1/-1}'
+ '.wgrid .hero{padding:10px 2px 6px}.wgrid .hero h1{font-size:30px;letter-spacing:-.035em}.wgrid .hero h1 br{display:none}.wgrid .hero p{font-size:14.5px;margin-top:6px}'
+ '.wgrid .card{margin-bottom:0;border:1px solid var(--line);border-radius:20px;box-shadow:0 10px 30px rgba(25,31,40,.05)}'
+ '.wgrid>.card:has(>.row,>.nws,>.sq,>.cand,>.fd,>.ev){grid-column:1/-1}.wgrid>.card:has(>:nth-child(7)),.wgrid>.card:has(>.ev:nth-child(3),>.nws:nth-child(3),>.sq:nth-child(3),>.cand:nth-child(3),>.fd:nth-child(3)){column-count:2;column-gap:0}.wgrid>.card>.ev,.wgrid>.card>.nws,.wgrid>.card>.sq,.wgrid>.card>.fd,.wgrid>.card>.cand{border-top:1px solid var(--line)}.wgrid .rk{color:var(--mute)}'
+ '.wgrid>.card:has(>.row,>.nws,>.sq,>.cand,>.fd,>.ev)>*{break-inside:avoid}'
+ '.wgrid .row{padding:12px 22px;gap:14px;grid-template-columns:24px 40px minmax(0,1fr) auto}.wgrid .av{width:40px;height:40px}.wgrid .nm b{font-size:16px;font-weight:800;color:var(--fg)}.wgrid .rt b{font-size:16px;font-weight:800;color:var(--fg)}.wgrid .nm small{font-size:12.5px}'
+ '.wgrid .nws,.wgrid .ev,.wgrid .sq,.wgrid .fd,.wgrid .cand{padding-left:26px;padding-right:26px}')
+import re
+t=re.sub(r'<br>(?=[^<`]*</h1>)','<br> ',t)
 open('template15.html','w',encoding='utf8').write(t)
