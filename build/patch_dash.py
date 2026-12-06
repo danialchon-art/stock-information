@@ -95,6 +95,8 @@ rep('addEventListener("hashchange",route);','addEventListener("hashchange",route
 rep('const tkL=(t,inner)=>',_rd('acc_fn.js.txt')+'\nconst tkL=(t,inner)=>')
 rep('.dcols .back{font-size:15px}',_rd('acc_css.txt'))
 
+rep('let rz=0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(document.activeElement&&document.activeElement.id==="q")return;route()},200)});','let rz=0,bk=innerWidth>=1100?2:innerWidth>=980?1:0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{const k=innerWidth>=1100?2:innerWidth>=980?1:0;if(k===bk)return;bk=k;route()},200)});')
+
 import re
 t=re.sub(r'<br>(?=[^<`]*</h1>)','<br> ',t)
 open('template15.html','w',encoding='utf8').write(t)
