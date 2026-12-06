@@ -72,6 +72,14 @@ rep('.dcols .back{font-size:15px}','.dcols .back{font-size:15px}'
  '.wgrid>.card:has(>.row,>.nws,>.sq,>.cand,>.fd,>.ev)>*{break-inside:avoid}'
  '.wgrid .row{padding:12px 22px;gap:14px;grid-template-columns:24px 40px minmax(0,1fr) auto}.wgrid .av{width:40px;height:40px}.wgrid .nm b{font-size:16px;font-weight:800;color:var(--fg)}.wgrid .rt b{font-size:16px;font-weight:800;color:var(--fg)}.wgrid .nm small{font-size:12.5px}'
  '.wgrid .nws,.wgrid .ev,.wgrid .sq,.wgrid .fd,.wgrid .cand{padding-left:26px;padding-right:26px}')
+# 티커 클릭 → 종목 상세
+rep('const av=s=>`<span class="av"','const tkL=(t,inner)=>`<a class="tl" href="#s-${esc(String(t).toUpperCase().replace(/[^A-Z0-9.\\-]/g,"").slice(0,10))}">${inner}</a>`;\nconst av=s=>`<span class="av"')
+rep('<div class="ev"><div class="hd"><span class="av" style="--h:${hue(x.t)}">${x.t.slice(0,3)}</span><div><b>${x.t}</b> <span class="z">','<div class="ev"><div class="hd">${tkL(x.t,`<span class="av" style="--h:${hue(x.t)}">${x.t.slice(0,3)}</span>`)}<div>${tkL(x.t,`<b>${x.t}</b>`)} <span class="z">')
+rep('<div class="tp"><span class="rk num" style="width:22px">${i==null?"":i+1}</span>${av(n)}<div style="min-width:0"><b>${esc(n.t)}</b>','<div class="tp"><span class="rk num" style="width:22px">${i==null?"":i+1}</span>${tkL(n.t,av(n))}<div style="min-width:0">${tkL(n.t,`<b>${esc(n.t)}</b>`)}')
+rep('<div class="sq"><div class="hd"><span class="av" style="--h:${hue(t)}">${t.slice(0,3)}</span><div><b>${t}</b></div>','<div class="sq"><div class="hd">${tkL(t,`<span class="av" style="--h:${hue(t)}">${t.slice(0,3)}</span>`)}<div>${tkL(t,`<b>${t}</b>`)}</div>')
+rep('<div class="cand"><b class="t">${r[0]}</b> <b>${esc(r[1])}</b>','<div class="cand">${tkL(r[0],`<b class="t">${r[0]}</b>`)} <b>${esc(r[1])}</b>')
+rep('<div class="cand"><b class="t">${t}</b> <span class="z">${esc(h)}</span>','<div class="cand">${tkL(t,`<b class="t">${t}</b>`)} <span class="z">${esc(h)}</span>')
+rep('.dcols .back{font-size:15px}','.dcols .back{font-size:15px}.tl{color:inherit;text-decoration:none}.tl:hover b{text-decoration:underline}.tl:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:6px}')
 import re
 t=re.sub(r'<br>(?=[^<`]*</h1>)','<br> ',t)
 open('template15.html','w',encoding='utf8').write(t)
