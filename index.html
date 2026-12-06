@@ -13,6 +13,8 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 a{color:var(--acc)}
 
 /* 데스크톱 대시보드 */
+.app.dd{max-width:1320px;padding-bottom:40px}.app.dd .cols{column-count:2}.app.dd .card{border-radius:16px}.app.dd .grid{grid-template-columns:repeat(2,1fr)}
+.cr{padding:9px 16px;font-size:14px}.cr .n{font-size:12.5px}.pn h2{font-size:16px;padding:14px 16px 8px}
 .app.d{max-width:none;padding:0 24px 0}.app.d:has(.dash) .foot{display:none}.app.d:has(.dash){padding-bottom:0}
 .app.d .pad{padding-left:0;padding-right:0}
 .app.d .top{padding-top:10px;padding-bottom:8px}
@@ -750,7 +752,7 @@ function listBlock(arr,mode){
   return h||`<div class="card empty">표시할 종목이 없습니다.</div>`;
 }
 const MK=[["up","급상승"],["down","급하락"],["vol","거래량"],["val","거래대금"],["risk","상폐·위험"],["dil","희석"]];
-const MAIN=[["mk","시장"],["acc","매집 의심"],["news","호재"],["ev","이벤트"],["mna","합병"],["sq","공매도"],["mine","직접 분석"]];
+const MAIN=[["mk","홈"],["acc","매집 의심"],["news","호재"],["ev","이벤트"],["mna","합병"],["sq","공매도"],["mine","직접 분석"]];
 let mkLast="up";
 const TABS=[["up","급상승"],["down","급하락"],["vol","거래량"],["val","거래대금"],["risk","상폐·위험"],["dil","희석"],["acc","매집 의심"],["news","호재"],["ev","이벤트"],["mna","합병"],["sq","공매도"],["mine","직접 분석"]];
 let selNow="",curTab="up",mvAll=false,mvMode="all";
@@ -1039,9 +1041,9 @@ function route(){
   const tab=isDet?curTab:(TABS.some(x=>x[0]===h)?h:"up");
   if(!isDet){curTab=tab;if(MK.some(x=>x[0]===tab))mkLast=tab}
   const desk=innerWidth>=980,isMK=MK.some(x=>x[0]===tab);
-  if(desk&&isMK){
-    const wide=innerWidth>=1500;
-    selNow=isDet?cleanT(h.slice(2)):(wide?(mvList(1)[0]||{}).t||"":"");
+  if(desk&&isMK&&!isDet){
+    const wide=false;
+    selNow="";
     const pane=selNow?`<aside class="pane" aria-label="종목 상세">${wide?"":`<a class="xbtn" href="#${curTab}">닫기 ✕</a>`}${detailBody(selNow)}</aside>`:"";
     const y0=scrollY,pb=[...document.querySelectorAll(".pb")].map(e=>e.scrollTop);
     $("#app").className="app d";
@@ -1051,7 +1053,7 @@ function route(){
     return}
   const canSplit=["acc"].includes(tab),split=canSplit&&desk;
   if(isDet&&!split){const tk=cleanT(h.slice(2));selNow=tk;const s=S.find(x=>x.t===tk);
-    $("#app").className="app";$("#app").innerHTML=`<div class="pad"><a class="back" href="#${curTab}">← 목록</a></div><main class="pad">${detailBody(tk)}</main>`;if(s)mountChart(s);window.scrollTo(0,0);return}
+    $("#app").className="app"+(desk?" dd":"");$("#app").innerHTML=`<div class="pad"><a class="back" href="#${curTab}">← ${MK.some(x=>x[0]===curTab)?"홈":"목록"}</a></div><main class="pad">${desk?`<div class="cols">${detailBody(tk)}</div>`:detailBody(tk)}</main>`;if(s)mountChart(s);window.scrollTo(0,0);return}
   selNow=split?(isDet?cleanT(h.slice(2)):firstOf(tab)||""):"";
   let inner=tab==="vol"||tab==="val"?viewRank(tab):tab==="risk"?viewRisk(0):tab==="dil"?viewRisk(1):tab==="acc"?viewAcc():tab==="up"?viewMov(1):tab==="down"?viewMov(-1):tab==="news"?viewNews():tab==="ev"?viewEv():tab==="mna"?viewDeal():tab==="sq"?viewSq():viewMine();
   if(desk&&["news","ev","mna","sq","mine"].includes(tab))inner=`<div class="cols">${inner}</div>`;
