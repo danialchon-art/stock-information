@@ -58,4 +58,7 @@ a=t.index('function viewMov(dir){');b=t.index('\n',t.index('return `<section cla
 a2=''.join(l+'\n' for l in t12)
 x=a2.index('function viewMov(dir){');y=a2.index('\n',a2.index('return `<section class="hero"><h1>${dir>0?"상승률',x))
 t=t[:a]+a2[x:y]+t[b:]
+rep('<title>소형주 호재 레이더</title>','<title>STOCKRADAR</title>')
+rep('<div class="brand"><b>소형주 호재 레이더</b>','<div class="brand"><a class="logo" href="${innerWidth>=1100?"#mk":"#up"}" aria-label="STOCKRADAR 홈"><b>STOCKRADAR</b></a>')
+rep('.brand b{font-size:25px;letter-spacing:-.035em;color:var(--fg)}','.brand b{font-size:25px;font-weight:800;letter-spacing:.02em;color:var(--fg)}.logo{text-decoration:none;color:var(--fg)}')
 open('template15.html','w',encoding='utf8').write(t)
