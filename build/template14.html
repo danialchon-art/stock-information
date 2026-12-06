@@ -13,8 +13,6 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 a{color:var(--acc)}
 
 /* 데스크톱 대시보드 */
-.app.dd{max-width:1320px;padding-bottom:40px}.app.dd .cols{column-count:2}.app.dd .card{border-radius:16px}.app.dd .grid{grid-template-columns:repeat(2,1fr)}
-.cr{padding:9px 16px;font-size:14px}.cr .n{font-size:12.5px}.pn h2{font-size:16px;padding:14px 16px 8px}
 .app.d{max-width:none;padding:0 24px 0}.app.d:has(.dash) .foot{display:none}.app.d:has(.dash){padding-bottom:0}
 .app.d .pad{padding-left:0;padding-right:0}
 .app.d .top{padding-top:10px;padding-bottom:8px}
@@ -33,6 +31,8 @@ a{color:var(--acc)}
 .dash .pane{position:sticky;top:100px;max-height:calc(100vh - 114px);overflow:auto}
 .dash:not(.wide) .pane{position:fixed;right:0;top:0;bottom:0;width:min(540px,94vw);max-height:none;z-index:50;background:var(--bg);padding:12px;box-shadow:-10px 0 30px rgba(0,0,0,.25)}
 .xbtn{display:block;text-align:right;padding:2px 4px 8px;font-weight:700;color:var(--sub);text-decoration:none}
+.pn{height:auto!important;min-height:0!important}.pn h2{padding:10px 18px 4px;font-size:16px;color:var(--fg)}.cr{padding:7px 18px;font-size:14px;grid-template-columns:20px 62px minmax(0,1fr) auto 66px}.cr .n{font-size:13px}.cr .v{font-size:13.5px}.cr.rk2{grid-template-columns:62px 88px minmax(0,1fr)}.pgrid{gap:16px}.app.d{padding-left:40px;padding-right:40px}
+.app.d .pane{box-shadow:-10px 0 30px rgba(0,0,0,.25)}
 .cols{column-gap:16px}
 @media (min-width:1100px){.cols{column-count:2}}@media (min-width:1700px){.cols{column-count:3}}
 .cols>*{break-inside:avoid}.cols>.hero,.cols>.seg,.cols>.note,.cols>.foot{column-span:all}
@@ -283,7 +283,7 @@ function listBlock(arr,mode){
   return h||`<div class="card empty">표시할 종목이 없습니다.</div>`;
 }
 const MK=[["up","급상승"],["down","급하락"],["vol","거래량"],["val","거래대금"],["risk","상폐·위험"],["dil","희석"]];
-const MAIN=[["mk","홈"],["acc","매집 의심"],["news","호재"],["ev","이벤트"],["mna","합병"],["sq","공매도"],["mine","직접 분석"]];
+const MAIN=[["mk","시장"],["acc","매집 의심"],["news","호재"],["ev","이벤트"],["mna","합병"],["sq","공매도"],["mine","직접 분석"]];
 let mkLast="up";
 const TABS=[["up","급상승"],["down","급하락"],["vol","거래량"],["val","거래대금"],["risk","상폐·위험"],["dil","희석"],["acc","매집 의심"],["news","호재"],["ev","이벤트"],["mna","합병"],["sq","공매도"],["mine","직접 분석"]];
 let selNow="",curTab="up",mvAll=false,mvMode="all";
@@ -561,10 +561,10 @@ function viewMarket(){
  const rowMv=(m,i)=>`<button class="cr${m.t===sel?" sel":""}" data-go="${esc(m.t)}"><span class="kk num">${i+1}</span><span class="tt">${esc(m.t)}</span><span class="n">${esc(m.name||"")}</span><span class="v num">${px(m.price)}</span><span class="p num ${cls(m.pct)}">${sgn(m.pct)}</span></button>`;
  const rowRk=(key)=>(r,i)=>`<button class="cr${r.t===sel?" sel":""}" data-go="${esc(r.t)}"><span class="kk num">${i+1}</span><span class="tt">${esc(r.t)}</span><span class="n">${esc(r.n||"")}</span><span class="v num">${key==="vol"?volS(r.v):"$"+bigM(r.v)}</span><span class="p num ${cls(r.pct)}">${r.pct!=null?sgn(r.pct):""}</span></button>`;
  const rowRisk=r=>{const inner=`<span class="kk"></span><span class="tt">${esc(r.t||"—")}</span><span class="n" style="grid-column:auto"><b style="color:var(--${r.c==="희석"?"warn":"down"})">${esc(r.c)}</b> · ${esc(r.d||"")} · ${esc(r.s)}</span>`;
-  return r.t?`<button class="cr rk2${r.t===sel?" sel":""}" data-go="${esc(r.t)}"><span class="tt">${esc(r.t)}</span><span class="z" style="font-size:11.5px">${esc(r.c)} ${esc(r.d||"")}</span><span class="s">${esc(r.s)}</span></button>`:`<a class="cr rk2" href="${esc(r.u||"#")}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><span class="tt">${esc(r.n||"—").slice(0,8)}</span><span class="z" style="font-size:11.5px">${esc(r.c)} ${esc(r.d||"")}</span><span class="s">${esc(r.s)}</span></a>`};
+  return r.t?`<button class="cr rk2${r.t===sel?" sel":""}" data-go="${esc(r.t)}"><span class="tt">${esc(r.t)}</span><span class="z" style="font-size:11.5px">${esc(r.c)} ${esc(r.d||"")}</span><span class="s">${esc(r.s.split(/(?<=[.다])\s/)[0])}</span></button>`:`<a class="cr rk2" href="${esc(r.u||"#")}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><span class="tt">${esc(r.n||"—").slice(0,8)}</span><span class="z" style="font-size:11.5px">${esc(r.c)} ${esc(r.d||"")}</span><span class="s">${esc(r.s)}</span></a>`};
  const P=(title,cap,rows)=>`<section class="pn"><h2>${title}<small>${cap}</small></h2><div class="pb">${rows||`<div class="empty">자료 없음</div>`}</div></section>`;
  const up=mvList(1),dn=mvList(-1),risk=(RK.risk||[]).filter(r=>r.c!=="희석"),dil=(RK.risk||[]).filter(r=>r.c==="희석");
- const grid=`<div class="pgrid">${P("급상승","12/04 마감 · 상위 20",up.map(rowMv).join(""))}${P("급하락","12/04 마감 · 상위 20",dn.map(rowMv).join(""))}${P("거래량","12/04 · 확인된 "+RK.vol.length+"개",RK.vol.map(rowRk("vol")).join(""))}${P("거래대금","12/04 · 후보 안 순위",RK.val.map(rowRk("val")).join(""))}${P("상폐·위험","11/15~12/06 · "+risk.length+"건",risk.map(rowRisk).join(""))}${P("희석 위험","11/15~12/06 · "+dil.length+"건",dil.map(rowRisk).join(""))}</div>`;
+ const grid=`<div class="pgrid">${P("급상승","12/04 마감",up.slice(0,10).map(rowMv).join(""))}${P("급하락","12/04 마감",dn.slice(0,10).map(rowMv).join(""))}${P("거래량","12/04",RK.vol.slice(0,10).map(rowRk("vol")).join(""))}${P("거래대금","12/04",RK.val.slice(0,10).map(rowRk("val")).join(""))}${P("상폐·위험","최근 3주",risk.slice(0,10).map(rowRisk).join(""))}${P("희석 위험","최근 3주",dil.slice(0,10).map(rowRisk).join(""))}</div>`;
  return grid;
 }
 function route(){
@@ -572,9 +572,9 @@ function route(){
   const tab=isDet?curTab:(TABS.some(x=>x[0]===h)?h:"up");
   if(!isDet){curTab=tab;if(MK.some(x=>x[0]===tab))mkLast=tab}
   const desk=innerWidth>=980,isMK=MK.some(x=>x[0]===tab);
-  if(desk&&isMK&&!isDet){
+  if(desk&&isMK){
     const wide=false;
-    selNow="";
+    selNow=isDet?cleanT(h.slice(2)):(wide?(mvList(1)[0]||{}).t||"":"");
     const pane=selNow?`<aside class="pane" aria-label="종목 상세">${wide?"":`<a class="xbtn" href="#${curTab}">닫기 ✕</a>`}${detailBody(selNow)}</aside>`:"";
     const y0=scrollY,pb=[...document.querySelectorAll(".pb")].map(e=>e.scrollTop);
     $("#app").className="app d";
@@ -584,7 +584,7 @@ function route(){
     return}
   const canSplit=["acc"].includes(tab),split=canSplit&&desk;
   if(isDet&&!split){const tk=cleanT(h.slice(2));selNow=tk;const s=S.find(x=>x.t===tk);
-    $("#app").className="app"+(desk?" dd":"");$("#app").innerHTML=`<div class="pad"><a class="back" href="#${curTab}">← ${MK.some(x=>x[0]===curTab)?"홈":"목록"}</a></div><main class="pad">${desk?`<div class="cols">${detailBody(tk)}</div>`:detailBody(tk)}</main>`;if(s)mountChart(s);window.scrollTo(0,0);return}
+    $("#app").className="app";$("#app").innerHTML=`<div class="pad"><a class="back" href="#${curTab}">← 목록</a></div><main class="pad">${detailBody(tk)}</main>`;if(s)mountChart(s);window.scrollTo(0,0);return}
   selNow=split?(isDet?cleanT(h.slice(2)):firstOf(tab)||""):"";
   let inner=tab==="vol"||tab==="val"?viewRank(tab):tab==="risk"?viewRisk(0):tab==="dil"?viewRisk(1):tab==="acc"?viewAcc():tab==="up"?viewMov(1):tab==="down"?viewMov(-1):tab==="news"?viewNews():tab==="ev"?viewEv():tab==="mna"?viewDeal():tab==="sq"?viewSq():viewMine();
   if(desk&&["news","ev","mna","sq","mine"].includes(tab))inner=`<div class="cols">${inner}</div>`;
