@@ -93,7 +93,7 @@ import os
 if os.environ.get('ACC','1')=='1':
     _rd=lambda f:open(f,encoding='utf8').read().rstrip('\n')
     rep('</section>${listBlock(arr,"acc")}<p class="note">종목을 선택하면',_rd('acc_form.txt'))
-    rep('addEventListener("hashchange",route);','addEventListener("hashchange",route);document.addEventListener("submit",e=>{if(e.target.id!=="aform")return;e.preventDefault();$("#ares").innerHTML=aqRes($("#aq").value)});')
+    rep('addEventListener("hashchange",route);','addEventListener("hashchange",route);const aqGo=()=>{const i=$("#aq"),r=$("#ares");if(i&&r)r.innerHTML=aqRes(i.value)};document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#abtn"))aqGo()});document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="aq"){e.preventDefault();aqGo()}});')
     rep('const tkL=(t,inner)=>',_rd('acc_fn.js.txt')+'\nconst tkL=(t,inner)=>')
     rep('.dcols .back{font-size:15px}',_rd('acc_css.txt'))
 
