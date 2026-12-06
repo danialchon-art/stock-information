@@ -1,3 +1,23 @@
-const aqRes=v=>{const t=cleanT(v);if(!t)return `<div class="card aqr"><div class="aqn"><p>티커를 입력해 주세요.</p></div></div>`;const s=S.find(x=>x.t===t);
-  if(s){const a=s.a;return `<div class="card aqr"><div class="aqs"><b class="big">${a.score}</b><span>점 / 100</span><span class="pill s${lvl(a.score)}" style="margin:0">${esc(a.label)}</span></div><div class="aqn"><b>${esc(s.t)}</b> <span class="z">${esc(s.name)}</span><p>${a.tags.slice(0,3).map(x=>esc(x[1])).join(" · ")||"뚜렷한 특징이 없습니다."}</p><a href="#s-${esc(s.t)}">차트와 점수 근거 보기 →</a></div></div>`}
-  const nm=allNames().get(t);return `<div class="card aqr"><div class="aqn"><b>${esc(t)}</b>${nm?` <span class="z">${esc(nm)}</span>`:""}<p>${nm?"이 종목은 일봉(날짜별 가격·거래량) 자료가 사이트에 없어 매집 점수를 계산하지 못했습니다.":"사이트에 수록되지 않은 티커입니다."} 일봉을 붙여 넣으면 직접 계산할 수 있습니다.</p><a href="#mine">직접 분석으로 계산하기 →</a>${nm?` · <a href="#s-${esc(t)}">종목 상세 →</a>`:""}</div></div>`};
+const tdKey=()=>{try{return localStorage.getItem("tdkey")||""}catch(e){return ""}};
+const aqBox=(inner)=>`<div class="card aqr"><div class="aqn">${inner}</div></div>`;
+const aqScore=(t,name,a,extra)=>`<div class="card aqr"><div class="aqs"><b class="big">${a.score}</b><span>점 / 100</span><span class="pill s${lvl(a.score)}" style="margin:0">${esc(a.label)}</span></div><div class="aqn"><b>${esc(t)}</b> <span class="z">${esc(name||"")}</span><p>${a.tags.slice(0,3).map(x=>esc(x[1])).join(" · ")||"뚜렷한 특징이 없습니다."}</p>${extra}</div></div>`;
+const aqLive=async t=>{
+  try{
+    const r=await fetch(`https://api.twelvedata.com/time_series?symbol=${encodeURIComponent(t)}&interval=1day&outputsize=60&apikey=${encodeURIComponent(tdKey())}`);
+    const j=await r.json();
+    if(j.status==="error"||!Array.isArray(j.values))return aqBox(`<b>${esc(t)}</b><p>시세 서비스 응답: ${esc(j.message||"데이터가 없습니다.")}</p>`);
+    const rows=parseRows(j.values.map(x=>[x.datetime,x.open,x.high,x.low,x.close,x.volume].join(",")).join("\n"));
+    const a=analyze(rows);
+    if(!a)return aqBox(`<b>${esc(t)}</b><p>받은 일봉이 ${rows.length}일뿐이라(최소 25일 필요) 점수를 계산하지 못했습니다.</p>`);
+    const last=rows[rows.length-1],age=Math.floor((Date.now()-new Date(last.d+"T21:00:00-05:00"))/864e5);
+    const dv=rows.slice(-20).reduce((s,x)=>s+x.c*x.v,0)/Math.min(20,rows.length);
+    const tb=rows.slice(-5).reverse().map(x=>`<tr><td>${esc(x.d)}</td><td>${px(x.c)}</td><td>${volS(x.v)}</td><td>$${bigM(x.c*x.v/1e6)}</td></tr>`).join("");
+    return aqScore(t,allNames().get(t)||"",a,`<p class="aqh">실시간 일봉(Twelve Data) ${rows.length}일 · 마지막 거래일 ${esc(last.d)}${age>7?" · 7일 넘게 지난 자료라 참고용":""} · 일평균 거래대금 $${bigM(dv/1e6)}</p><table class="aqt"><thead><tr><th>날짜</th><th>종가</th><th>거래량</th><th>거래대금</th></tr></thead><tbody>${tb}</tbody></table><a href="#s-${esc(t)}">종목 상세 →</a>`);
+  }catch(e){return aqBox(`<b>${esc(t)}</b><p>시세 서비스에 연결하지 못했습니다. 키와 네트워크를 확인해 주세요.</p>`)}
+};
+const aqRes=v=>{const t=cleanT(v);if(!t)return aqBox("<p>티커를 입력해 주세요.</p>");
+  const s=S.find(x=>x.t===t);
+  if(s)return aqScore(s.t,s.name,s.a,`<a href="#s-${esc(s.t)}">차트와 점수 근거 보기 →</a>`);
+  const nm=allNames().get(t);
+  if(tdKey())return aqLive(t);
+  return aqBox(`<b>${esc(t)}</b>${nm?` <span class="z">${esc(nm)}</span>`:""}<p>${nm?"이 종목은 저장된 일봉이 없습니다.":"사이트에 수록되지 않은 티커입니다."} 위 칸에 시세 API 키(무료)를 저장하면 어떤 종목이든 일봉을 받아 바로 점수를 계산합니다. 일봉을 붙여 넣어 직접 계산할 수도 있습니다.</p><a href="#mine">직접 분석으로 계산하기 →</a>${nm?` · <a href="#s-${esc(t)}">종목 상세 →</a>`:""}`)};
