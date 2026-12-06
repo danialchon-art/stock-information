@@ -1,0 +1,36 @@
+A|1|POLA|Polar Power|0.371|88.65|323984338|3.06
+A|2|ABTS|Abits Group|0.0834|-7.33|258235061|0.296
+A|3|MIRA|MIRA Pharmaceuticals|0.156|4.27|208462786|6.56
+A|4|EVRL|Everli Global Holdings|1.240|170.03|191411714|29.38
+A|5|VWAV|VisionWave Holdings|0.0085|-25.44|154920009|0.012
+A|6|SRTM|Stratum Holdings|0.165|6.39|105640211|0.108
+A|7|PLAG|Planet Green Holdings|0.400|0.25|101983849|7.00
+A|8|INV|Innventure|0.131|-52.47|90925736|13.68
+A|9|BFLR|BlueFlare|0.0135|-24.16|89138392|1.24
+A|10|BTBT|Bit Digital|0.570|-12.39|73119001|205.74
+A|11|RETO|ReTo Eco-Solutions|0.408|-96.07|66351774|0.382
+B|1|GOVX|GeoVax Labs|13.85|156.01|237.4|7.54
+B|2|EVRL|Everli Global Holdings|1.240|170.03|237.3|29.38
+B|3|POLA|Polar Power|0.371|88.65|120.2|3.06
+B|4|EHGO|Eshallgo International|3.100|58.97|110.2|2.93
+B|5|SXTC|China SXT Pharmaceuticals|3.860|24.52|86.4|0.051
+B|6|JAGX|Jaguar Health|8.12|54.67|76.7|4.33
+B|7|ELPW|Elong Power Holding|1.090|40.28|45.1|1.02
+B|8|BYND|Beyond Meat|8.14|25.23|43.6|152.67
+B|9|BTBT|Bit Digital|0.570|-12.39|41.7|205.74
+B|10|PLAG|Planet Green Holdings|0.400|0.25|40.8|7.00
+B|11|MIRA|MIRA Pharmaceuticals|0.156|4.27|32.5|6.56
+B|12|JEM|707 Cayman Holdings|1.140|-43.56|29.3|0.793
+B|13|DPU|Nexpu|1.070|30.82|27.1|3.22
+B|14|RETO|ReTo Eco-Solutions|0.408|-96.07|27.1|0.382
+B|15|SPWR|SunPower|3.820|64.66|24.5|22.79
+B|16|ABTS|Abits Group|0.0834|-7.33|21.5|0.296
+B|17|SRTM|Stratum Holdings|0.165|6.39|17.4|0.108
+B|18|VBIO|Valion Bio|1.540|-29.36|14.1|0.883
+B|19|INV|Innventure|0.131|-52.47|11.9|13.68
+B|20|HIHO|Highway Holdings|0.869|27.83|9.9|4.02
+B|21|PSNY|Polestar Automotive|2.820|28.18|6.0|463.27
+B|22|IZM|ICZOOM Group|0.619|33.70|5.1|1.49
+B|23|ZCMD|Zhongchao|0.0920|-82.31|1.6|0.408
+B|24|VWAV|VisionWave Holdings|0.0085|-25.44|1.3|0.012
+B|25|BFLR|BlueFlare|0.0135|-24.16|1.2|1.24

@@ -1,0 +1,71 @@
+<title>소형주 호재 레이더</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* 레이아웃: 머리말, 세 페이지 탭, 판단 중심 순위 목록 */
+:root{--bg:#eef2f6;--panel:#fff;--fg:#14212e;--mute:#586777;--line:#d3dce5;--accent:#1357c4;--warn:#a15c00}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1720;--panel:#17222e;--fg:#e4ebf2;--mute:#97a7b7;--line:#2b3a4a;--accent:#76a9ff;--warn:#e6a64c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1720;--panel:#17222e;--fg:#e4ebf2;--mute:#97a7b7;--line:#2b3a4a;--accent:#76a9ff;--warn:#e6a64c;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.65 system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding-block:24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{margin:0;font-size:24px}.mute{color:var(--mute);font-size:13px}
+nav{display:flex;gap:8px;margin:16px 0;flex-wrap:wrap}
+nav a{padding:8px 12px;border:1px solid var(--line);background:var(--panel);color:var(--fg);text-decoration:none}
+nav a[aria-current]{background:var(--accent);color:var(--panel)}
+article{background:var(--panel);border-bottom:1px solid var(--line);padding:16px}
+article p{margin:6px 0}.top{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.t{font:700 20px ui-monospace,monospace}.g{margin-left:auto;font-weight:700;color:var(--accent)}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0}
+dt{color:var(--mute);font-size:12px}dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.warn{color:var(--warn)}a{color:var(--accent)}
+</style>
+<main>
+<h1>소형주 호재 레이더</h1>
+<p class="mute">나스닥 · 미국 12월 3일 발표 뉴스 · 자동 갱신 없음 · 전 종목이 아닌 확인한 3종목</p>
+<nav><a href="#news">호재 강도</a><a href="#cap">시총 대비</a><a href="#diluted">희석 시총 대비</a><a href="#more">후보 시총 확인</a></nav>
+<p class="mute" id="how"></p>
+<div id="list"></div>
+<p class="mute">순위와 등급은 공식이 아닌 Claude의 판단입니다. 주가 상승 확률이나 매수 추천이 아닙니다. 희석 주식에는 아래 적은 항목만 넣었고, 앞으로 새로 발행할 수 있는 한도는 빠져 있습니다.</p>
+</main>
+<script>
+const S="https://www.sec.gov/Archives/edgar/data/";
+const D={
+LINK:{n:"Interlink Electronics",h:"제조업체 EMP를 최대 2,000만 달러에 인수하는 확정 계약 (현금 500만 + 주식 500만 + 성과급 최대 1,000만)",
+cap:"약 $68.7M (발표 전 약 $45M)",full:"약 $72M (추정)",price:"$4.36 (12월 3일 장중, 전일 $2.88)",sh:"1,575만 → 약 1,656만 주",inc:"RSU 약 5만 주, 인수대금 주식 약 76만 주(추정)",
+news:["매우 강함","EMP의 2026 회계연도 예상 매출 4,600만 달러 이상, EBITDA 500만 달러 이상입니다. Interlink의 분기 매출 약 306만 달러와 비교하면 회사 규모가 달라지는 거래입니다."],
+c:["매우 큼","사들이는 회사의 연 매출이 발표 전 시총과 비슷합니다."],
+f:["큼","희석을 넣어도 거래 규모가 큽니다. 자금 조달 조건이 남아 있어 한 단계 낮춰 봅니다."],
+w:"인수 자금 조달이 되어야 완료되며 조달처는 공개되지 않았습니다. 9월 말 현금은 약 226만 달러입니다. 발표 당일 이미 장중 약 51% 올랐습니다.",
+src:[["발표문","https://www.globenewswire.com/news-release/2026/12/03/3414780/0/en/interlink-electronics-signs-definitive-agreement-to-acquire-electro-mechanical-products-inc.html"],["10-Q",S+"0000828146/000110465926126198/link-20260930x10q.htm"],["주가","https://www.stocktitan.net/overview/LINK/"]]},
+MBRX:{n:"Moleculin Biotech",h:"백혈병 임상 중간 자료: FLT3 변이 환자 8명 중 3명(38%) 완전관해",
+cap:"약 $7.7M",full:"약 $26M (추정)",price:"$7.22 (기준일 미확인)",sh:"106만 → 약 361만 주",inc:"워런트 약 241만, 10월 부여 옵션 11만, RSU 3만 주",
+news:["약함~보통","눈길을 끄는 수치지만 환자가 8명뿐이고, 대조군까지 섞인 눈가림 상태의 예비 자료라 약 효과를 아직 알 수 없습니다."],
+c:["보통","시총이 작아 주가 반응은 클 수 있으나 근거가 약합니다."],
+f:["약함","워런트 등을 넣으면 주식이 3배 이상입니다."],
+w:"계속기업 존속에 중대한 의문이 있고 추가 자금이 많이 필요합니다. 10월에 1대20 주식병합을 했습니다. 기존 옵션 총량은 확인하지 못했습니다.",
+src:[["임상 발표",S+"1659617/000143774926038745/ex_1053565.htm"],["10-Q",S+"0001659617/000143774926036901/mbrx20260930_10q.htm"],["주가","https://www.stocktitan.net/news/MBRX/moleculin-reports-complete-remissions-of-38-n-8-flt3-mutated-aml-gsn4sc35a2gn.html"]]},
+CODX:{n:"Co-Diagnostics",h:"인도 합작사가 핵산 추출 키트의 인도 내 제조·판매 허가 획득 (승인일 11월 30일, 발표 12월 3일)",
+cap:"약 $14.8M (계산값)",full:"약 $22.2M",price:"$1.41 (기준일 미확인)",sh:"1,051만 → 1,573만 주",inc:"워런트 501만, 옵션 3만, RSU 18만 주",
+news:["약함","FDA 승인이 아니고 미국에서는 팔 수 없습니다. 매출 전망 금액도 없습니다."],
+c:["약함","합작사 제품이라 회사 몫이 얼마인지 알 수 없습니다."],
+f:["약함","희석이 약 50%이고 자금 사정이 나쁩니다."],
+w:"계속기업 존속에 중대한 의문이 있고 9월 말 현금은 약 71만 달러입니다. 발표 당일 주가는 6.86% 내렸습니다.",
+src:[["발표문","https://www.prnewswire.com/news-releases/co-diagnostics-joint-venture-cosara-diagnostics-receives-cdsco-clearance-to-manufacture-and-sell-saragene-nucleic-acid-extraction-kit-in-india-302956582.html"],["10-Q",S+"0001692415/000149315226050963/form10-q.htm"],["주가","https://www.stocktitan.net/news/CODX/co-diagnostics-joint-venture-co-sara-diagnostics-receives-cdsco-dp5t78c5keed.html"]]}};
+const V={"#news":["news","시총과 상관없이 뉴스 자체가 회사에 얼마나 큰 일인지 판단했습니다."],"#cap":["c","현재 발행주식 기준 시총에 견주어 뉴스가 얼마나 큰지 판단했습니다."],"#diluted":["f","워런트·옵션·전환증권까지 넣은 시총에 견주고, 추가 발행 위험도 함께 봤습니다."]};
+const order=["LINK","MBRX","CODX"];
+const M=[["시총 1억 달러 미만 확인됨",[
+["CALC","임상 시작 예정","$8.3M (11/24)"],["POLA","DFNS와 방산 업무협약 (수주 아님)","$3.0M (10/20)"],["DFNS","POLA와 방산 업무협약 (수주 아님)","$14.1M (10/19)"],["NCRA","일본 AI 데이터센터 시장 진출","$3.5M (11/10)"],["MEGL","구속력 없는 협력 틀 안에서 첫 목재 거래","$7.6M (11/25)"],["EVRL","Visa와 독점 파트너십","$25.8M (11/23, 그날 주가 80% 하락 표시, 확인 필요)"],["BCTX","3상 목표 환자 모집 달성 (같은 날 공모 소식 있음)","$37.2M (9/28)"],["CAST","무선 플랫폼 서비스 계약","$46.3M (12/3)"],["AMCI","4족 로봇 생산 시작","$70.3M (9/15)"],["VRCA","3상 환자 모집 완료","$79.2M (9/16)"],["PECE","SPAC 합병 계약 (신탁금 수준인 주가 약 $10)","$85.1M (12/4)"],["NTHI","이스라엘 보건부 임상 시작 승인","$92.0M (11/9)"],["IBG","BlockFuel Energy 인수 합병 (구조상 합병 후 회사가 크게 바뀜)","$1.4M (10/21, 이후 증자 가능)"]]],
+["1억 달러 이상이라 제외",[["HLP","Xell Energy 지분 20% 인수","약 $228M (10/16)"],["ZENA","2027년 추가 매출 목표","약 $125M (9/9)"]]],
+["확인 불가",[["CHAR","KEPCO KDN과 업무협약 (SPAC 합병 대상)","출처마다 $96M~$120M, 신뢰 어려움"]]]];
+function draw(){
+if(location.hash==="#more"){
+document.querySelectorAll("nav a").forEach(a=>a.hash==="#more"?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+document.getElementById("how").textContent="12월 3일 뉴스 목록의 나머지 후보 16개의 시총을 확인했습니다. 괄호는 시총 기준일이고 대부분 12월 3일보다 오래된 값입니다. 뉴스 원문과 희석은 확인하지 않아 호재 순위는 매기지 않았습니다.";
+document.getElementById("list").innerHTML=M.map(([g,r])=>`<article><b>${g}</b>${r.map(([t,h,c])=>`<p><span class="t">${t}</span> ${h} <span class="warn">· ${c}</span></p>`).join("")}</article>`).join("")+'<p class="mute"><a href="https://www.stocktitan.net/news/2026-12-03/" target="_blank" rel="noopener">뉴스 목록 출처</a></p>';
+return}
+const hash=V[location.hash]?location.hash:"#news",[k,how]=V[hash];
+document.querySelectorAll("nav a").forEach(a=>a.hash===hash?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+document.getElementById("how").textContent=how;
+document.getElementById("list").innerHTML=order.map((t,i)=>{const d=D[t];return`<article><div class="top"><b>${i+1}위</b><span class="t">${t}</span><span class="mute">${d.n}</span><span class="g">${d[k][0]}</span></div><p>${d.h}</p><p>${d[k][1]}</p><dl><div><dt>주가</dt><dd>${d.price}</dd></div><div><dt>시총</dt><dd>${d.cap}</dd></div><div><dt>희석 시총</dt><dd>${d.full}</dd></div><div><dt>주식수</dt><dd>${d.sh}</dd></div></dl><p class="mute">희석 포함 항목: ${d.inc}</p><p class="warn">${d.w}</p><p class="mute">${d.src.map(([a,u])=>`<a href="${u}" target="_blank" rel="noopener">${a}</a>`).join(" · ")}</p></article>`}).join("");
+}
+addEventListener("hashchange",draw);draw();
+</script>
