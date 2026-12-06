@@ -80,6 +80,15 @@ rep('<div class="sq"><div class="hd"><span class="av" style="--h:${hue(t)}">${t.
 rep('<div class="cand"><b class="t">${r[0]}</b> <b>${esc(r[1])}</b>','<div class="cand">${tkL(r[0],`<b class="t">${r[0]}</b>`)} <b>${esc(r[1])}</b>')
 rep('<div class="cand"><b class="t">${t}</b> <span class="z">${esc(h)}</span>','<div class="cand">${tkL(t,`<b class="t">${t}</b>`)} <span class="z">${esc(h)}</span>')
 rep('.dcols .back{font-size:15px}','.dcols .back{font-size:15px}.tl{color:inherit;text-decoration:none}.tl:hover b{text-decoration:underline}.tl:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:6px}')
+old_item=t[t.index('${L.filter(r=>r.c===c).map(r=>`<div class="fd">'):]
+old_item=old_item[:old_item.index('.join("")}</div>`).join("")')+len('.join("")}')]
+new_item='${L.filter(r=>r.c===c).map((r,i)=>`<div class="row rr"${r.t?` data-go="${esc(r.t)}" tabindex="0" role="link"`:""}><span class="rk num">${i+1}</span>${av({t:r.t||"?"})}<span class="nm"><b>${esc(r.t||"티커 미확인")} <span class="z" style="font-weight:500;font-size:13px">${esc(r.n||"")}</span></b><small>${esc(r.c||"")} · ${esc(r.d||"날짜 미확인")}</small></span><span class="rt num"><b>위험 ${esc(r.lv||"")}</b></span><span class="rd">${esc(r.s)}${r.u?` <a href="${esc(r.u)}" target="_blank" rel="noopener">원문</a>`:""}</span></div>`).join("")}'
+assert t.count(old_item)==1
+t=t.replace(old_item,new_item)
+rep('  if(t.dataset.go){location.hash="s-"+t.dataset.go;return}','  if(e.target.closest("a[target]"))return;\n  if(t.dataset.go){location.hash="s-"+t.dataset.go;return}')
+rep('addEventListener("hashchange",route);','addEventListener("hashchange",route);document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches&&e.target.matches("div[data-go]"))e.target.click()});')
+rep('.dcols .back{font-size:15px}','.dcols .back{font-size:15px}.rr{cursor:pointer}.wgrid .rr .rt b,.rr .rt b{font-size:13px;color:var(--warn);font-weight:700}.rr:hover{background:color-mix(in srgb,var(--acc) 6%,transparent)}.rr .rd{grid-column:3/-1;font-size:12.5px;color:var(--sub);line-height:1.55;margin-top:-4px;padding-bottom:4px}.rr .rd a{margin-left:6px;white-space:nowrap}')
+
 import re
 t=re.sub(r'<br>(?=[^<`]*</h1>)','<br> ',t)
 open('template15.html','w',encoding='utf8').write(t)
