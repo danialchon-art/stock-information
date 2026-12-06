@@ -23,9 +23,9 @@ dash=r'''
 const dRow=(i,t,name,a,b,pct)=>`<button class="dr${t===selNow?" sel":""}" data-go="${esc(t)}"><span class="num k">${i+1}</span><span class="nm"><b>${esc(t)}</b><small>${esc(name||"")}</small></span><span class="num r"><b>${a}</b><small class="${cls(pct)}">${b}</small></span></button>`;
 const dPanel=(title,key,rows)=>`<section class="dp" aria-label="${title}"><div class="dh"><b>${title}</b><a href="#${key}">전체 보기 →</a></div>${rows||`<div class="empty">자료 없음</div>`}</section>`;
 function viewDash(){
-  const N=10,mv=d=>mvList(d).slice(0,N).map((m,i)=>dRow(i,m.t,m.name,px(m.price),sgn(m.pct),m.pct)).join("");
-  const rk=k=>(RK[k]||[]).slice(0,N).map((r,i)=>dRow(i,r.t,r.n,k==="vol"?volS(r.v):"$"+bigM(r.v),r.pct!=null?sgn(r.pct):"",r.pct)).join("");
-  const rs=dil=>(RK.risk||[]).filter(r=>dil?r.c==="희석":r.c!=="희석").slice(0,N).map((r,i)=>r.t?dRow(i,r.t,r.n,esc(r.c||""),r.lv?"위험 "+esc(r.lv):"",null):`<div class="dr" style="cursor:default"><span class="num k">${i+1}</span><span class="nm"><b>—</b><small>${esc(r.n||"")}</small></span><span class="num r"><b>${esc(r.c||"")}</b></span></div>`).join("");
+  const N=7,mv=d=>mvList(d).slice(0,N).map((m,i)=>mvRow(m,i)).join("");
+  const rk=k=>(RK[k]||[]).slice(0,N).map((r,i)=>rkRow(r,i,k)).join("");
+  const rs=dil=>(RK.risk||[]).filter(r=>dil?r.c==="희석":r.c!=="희석").slice(0,N).map((r,i)=>`<${r.t?`button data-go="${esc(r.t)}"`:'div'} class="row${r.t===selNow?" sel":""}"><span class="rk num">${i+1}</span>${av({t:r.t||"?"})}<span class="nm"><b>${esc(r.t||"티커 미확인")} <span class="z" style="font-weight:500;font-size:13px">${esc(r.n||"")}</span></b><small>${esc(r.c||"")}${r.d?" · "+esc(r.d):""}</small></span><span class="rt num"><b>위험 ${esc(r.lv||"")}</b></span></${r.t?"button":"div"}>`).join("");
   return `<div class="dg">${dPanel("급상승","up",mv(1))}${dPanel("급하락","down",mv(-1))}${dPanel("거래량","vol",rk("vol"))}${dPanel("거래대금","val",rk("val"))}${dPanel("상폐·위험","risk",rs(0))}${dPanel("희석 위험","dil",rs(1))}</div>`;
 }
 '''
