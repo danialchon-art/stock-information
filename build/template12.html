@@ -1,0 +1,575 @@
+<title>소형주 호재 레이더</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<style>
+/* 레이아웃: 좁은 단일 열(최대 520px), 칩 탭, 흰 카드 목록, 종목 상세는 같은 열에서 전환 */
+:root{--bg:#f2f4f6;--card:#fff;--fg:#191f28;--sub:#4e5968;--mute:#8b95a1;--line:#e9ecef;--up:#f04452;--down:#3182f6;--acc:#2272eb;--warn:#e8890c;--chip:#e8ebef;--shadow:0 1px 2px rgba(25,31,40,.04)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1114;--card:#1a1d22;--fg:#f2f4f6;--sub:#b0b8c1;--mute:#7b8591;--line:#2a2e35;--up:#ff6471;--down:#5a9dff;--acc:#5a9dff;--warn:#f5a43a;--chip:#272b32;--shadow:none;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1114;--card:#1a1d22;--fg:#f2f4f6;--sub:#b0b8c1;--mute:#7b8591;--line:#2a2e35;--up:#ff6471;--down:#5a9dff;--acc:#5a9dff;--warn:#f5a43a;--chip:#272b32;--shadow:none;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 'Noto Sans KR',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+a{color:var(--acc)}
+.chip,.back{text-decoration:none}
+.num{font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.app{max-width:560px;margin:0 auto;padding-bottom:48px}.app.m{max-width:760px}.app.w{max-width:1200px}
+.wt{color:var(--warn)}.row.sel{background:color-mix(in srgb,var(--acc) 9%,transparent)}
+.split{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}.pane{min-width:0}
+@media (min-width:980px){.split{grid-template-columns:minmax(0,500px) minmax(0,1fr);align-items:start}.pane{position:sticky;top:calc(env(safe-area-inset-top,0px) + 124px);max-height:calc(100vh - 140px);overflow:auto;scrollbar-width:thin}.pane .card:last-child{margin-bottom:0}.hero h1 br{display:none}}
+.qbox{position:relative;flex:1;max-width:300px;min-width:0}.qbox input{padding:9px 12px;border-radius:999px;font-size:14px;background:var(--chip);border-color:transparent}
+.qr{position:absolute;left:0;right:0;top:calc(100% + 6px);background:var(--card);border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.18);padding:6px;z-index:40}.qr button{display:block;width:100%;text-align:left;padding:9px 10px;border-radius:8px;font-size:14px}.qr button:hover{background:var(--bg)}
+
+.pad{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);padding-top:14px;padding-bottom:10px}
+.brand{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.brand b{font-size:21px;font-weight:800;letter-spacing:-.02em}.brand span{font-size:12px;color:var(--mute)}
+.chips{display:flex;gap:8px;overflow-x:auto;margin-top:12px;scrollbar-width:none;padding-bottom:2px}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:8px 14px;border-radius:999px;background:var(--chip);color:var(--sub);font-weight:500;font-size:14px}
+.chip[aria-current]{background:var(--fg);color:var(--bg);font-weight:700}
+.chip:focus-visible,.row:focus-visible,.btn:focus-visible,.seg button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.hero{padding-top:18px;padding-bottom:14px}
+.hero h1{margin:0;font-size:23px;line-height:1.35;font-weight:800;letter-spacing:-.025em;text-wrap:balance}
+.hero p{margin:6px 0 0;color:var(--mute);font-size:13.5px}
+.card{background:var(--card);border-radius:20px;box-shadow:var(--shadow);margin-bottom:12px;overflow:hidden}
+.group{padding:18px 20px 6px;font-size:13px;font-weight:700;color:var(--mute);display:flex;justify-content:space-between;gap:8px}
+.row{display:grid;grid-template-columns:22px 42px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;padding:13px 20px;text-align:left}
+
+/* 컴팩트 */
+.row{padding:8px 14px;gap:10px;grid-template-columns:20px 32px minmax(0,1fr) auto}
+.av{width:32px;height:32px;font-size:11px}
+.nm b,.rt b{font-size:14px}.nm small{font-size:11.5px}.rt small{font-size:12px}
+.seg.mk{margin:10px 0 0}.seg.mk .segb{text-decoration:none;flex:1;text-align:center;padding:7px 4px;border-radius:9px;font-size:13px;font-weight:500;color:var(--sub);white-space:nowrap}.seg.mk .segb[aria-current]{background:var(--card);color:var(--fg);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.08)}.chips.sub{margin-top:6px}.chip.sm{padding:5px 11px;font-size:12.5px;background:transparent;border:1px solid var(--line)}.chip.sm[aria-current]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.hero{padding-top:8px;padding-bottom:6px}.hero h1{font-size:19px}.hero p{font-size:12.5px;margin-top:3px}
+.card{border-radius:14px;margin-bottom:8px}.group{padding:12px 14px 4px}
+.chip{padding:6px 12px;font-size:13px}.seg{margin-bottom:8px}.seg button{padding:6px 4px;font-size:13px}
+.row+.row{border-top:1px solid var(--line)}
+.row:active{background:var(--bg)}
+.row.old{opacity:.62}
+.rk{font-weight:800;color:var(--acc);font-size:15px;text-align:center}
+.av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;background:hsl(var(--h) 80% 55%/.16);color:hsl(var(--h) 70% 42%)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .av{color:hsl(var(--h) 80% 72%)}}
+:root[data-theme="dark"] .av{color:hsl(var(--h) 80% 72%)}
+.nm{min-width:0}.nm b{display:block;font-weight:700;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nm small{display:block;color:var(--mute);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rt{text-align:right}.rt b{display:block;font-weight:700;font-size:15.5px}.rt small{font-size:13px;font-weight:500}
+.u{color:var(--up)}.d{color:var(--down)}.z{color:var(--mute)}
+.pill{display:inline-block;padding:2px 8px;border-radius:6px;font-size:11.5px;font-weight:700;margin-right:6px;vertical-align:1px}
+.pill.s3{background:color-mix(in srgb,var(--up) 16%,transparent);color:var(--up)}
+.pill.s2{background:color-mix(in srgb,var(--up) 9%,transparent);color:var(--up)}
+.pill.s1{background:var(--chip);color:var(--sub)}
+.pill.s0{background:color-mix(in srgb,var(--down) 14%,transparent);color:var(--down)}
+.seg{display:flex;gap:4px;background:var(--chip);border-radius:12px;padding:4px;margin-bottom:12px}
+.seg button{flex:1;padding:8px 4px;border-radius:9px;font-size:13.5px;font-weight:500;color:var(--sub)}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--fg);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.note{color:var(--mute);font-size:12.5px;line-height:1.6;padding:6px 4px 0}
+.empty{padding:28px 20px;text-align:center;color:var(--mute)}
+/* 상세 */
+.back{display:flex;align-items:center;gap:6px;padding:14px 0 6px;font-weight:700;color:var(--sub)}
+.dt{padding:6px 20px 0}.dt .tk{display:flex;align-items:center;gap:10px}
+.dt h2{margin:0;font-size:19px;font-weight:800}.dt .px{font-size:32px;font-weight:800;margin-top:10px;letter-spacing:-.03em}
+.dt .ch{font-size:14.5px;font-weight:700}
+.ohlc{min-height:20px;font-size:12px;color:var(--mute);padding:6px 20px 0}
+.chartwrap{padding:0 8px 4px}.chartwrap svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.wk{display:flex;gap:6px;padding:0 20px 14px}.wk button{padding:6px 12px;border-radius:8px;background:var(--chip);font-size:13px;color:var(--sub);font-weight:500}.wk button[aria-pressed="true"]{background:var(--fg);color:var(--bg);font-weight:700}
+.sc{display:flex;align-items:center;gap:16px;padding:20px}
+.ring{position:relative;width:84px;height:84px;flex:none}.ring svg{width:84px;height:84px;transform:rotate(-90deg)}.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:24px;font-weight:800}
+.sc h3{margin:0;font-size:18px;font-weight:800}.sc p{margin:4px 0 0;color:var(--mute);font-size:13px}
+.why{list-style:none;margin:0;padding:0 20px 8px}.why li{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14px;color:var(--sub)}
+.why i{flex:none;width:8px;height:8px;border-radius:50%;margin-top:8px}
+.bar{padding:6px 20px}.bar div.l{display:flex;justify-content:space-between;font-size:13px;color:var(--sub)}.bar .t{height:6px;background:var(--chip);border-radius:3px;margin-top:5px;overflow:hidden}.bar .t span{display:block;height:100%;background:var(--acc);border-radius:3px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);margin-top:10px}.grid div{background:var(--card);padding:13px 20px}.grid small{display:block;color:var(--mute);font-size:12px}.grid b{font-weight:700;font-size:15px}
+.stale{margin:0 20px 14px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--warn) 13%,transparent);color:var(--warn);font-size:13px;font-weight:500}
+.sec{padding:18px 20px 4px;font-size:16px;font-weight:800}
+.pad20{padding:0 20px 16px}
+/* 폼 */
+label{display:block;font-size:12.5px;color:var(--mute);margin:12px 0 6px;font-weight:500}
+input,textarea{width:100%;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 12px}
+textarea{min-height:140px;font:12.5px/1.5 ui-monospace,monospace}
+.btn{display:block;width:100%;margin-top:14px;padding:14px;border-radius:14px;background:var(--acc);color:#fff;font-weight:700;font-size:15px;text-align:center}
+.btn.ghost{background:var(--chip);color:var(--sub)}
+.foot{color:var(--mute);font-size:12px;line-height:1.7;padding:14px 4px 0}
+.nws{padding:18px 20px}.nws .tp{display:flex;align-items:center;gap:10px}.nws .tp .gr{margin-left:auto;font-weight:800;color:var(--acc)}
+.nws p{margin:8px 0 0}.nws .w{color:var(--warn);font-size:13.5px}.nws .m{color:var(--mute);font-size:12.5px}
+.lk{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0 0;font-size:13px}
+.pb{margin:12px 0 4px}.pb .l{display:flex;justify-content:space-between;font-size:13px;color:var(--sub)}.pb .l b{font-size:15px;color:var(--fg)}.pb .t{height:8px;background:var(--chip);border-radius:4px;margin-top:6px;overflow:hidden}.pb .t span{display:block;height:100%;background:var(--acc);border-radius:4px}
+.ev{padding:18px 20px}.ev+.ev{border-top:1px solid var(--line)}.ev .hd{display:flex;align-items:center;gap:10px}.ev .hd>div{min-width:0}.ev .hd .dd{margin-left:auto;white-space:nowrap;flex:none;font-weight:800;color:var(--acc);font-size:13.5px;text-align:right}
+.ev h3{margin:10px 0 0;font-size:16px;line-height:1.45;font-weight:700}.ev p{margin:8px 0 0;font-size:14px;color:var(--sub)}.ev ul{margin:8px 0 0;padding-left:18px;font-size:14px;color:var(--sub)}.ev li{margin-top:4px}
+.ev .cp{font-size:12.5px;color:var(--mute)}.ev .rk2{color:var(--warn);font-size:13.5px}
+.kd{display:inline-block;padding:2px 8px;border-radius:6px;font-size:11.5px;font-weight:700;background:var(--chip);color:var(--sub)}
+.fd{padding:14px 20px}.fd+.fd{border-top:1px solid var(--line)}.fd .m{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--mute)}.fd b{display:block;margin-top:6px;font-size:14.5px;line-height:1.45}.fd p{margin:5px 0 0;font-size:13.5px;color:var(--sub)}
+.im{margin-left:auto;font-weight:700;color:var(--acc)}
+.sq{padding:16px 20px}.sq+.sq{border-top:1px solid var(--line)}.sq .hd{display:flex;align-items:center;gap:10px}.sq .hd .gr{margin-left:auto}.sq p{margin:8px 0 0;font-size:13.5px;color:var(--sub)}
+.sqg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.sqg div{background:var(--bg);border-radius:12px;padding:10px 12px}.sqg small{display:block;color:var(--mute);font-size:11.5px}.sqg b{font-size:15px}
+.nws+.nws,.cand+.cand{border-top:1px solid var(--line)}.cand{padding:16px 20px}.cand p{margin:6px 0 0;font-size:14px}.cand b.t{font:800 15px ui-monospace,monospace}
+@media (prefers-reduced-motion:no-preference){.row{transition:background .12s}}
+</style>
+<div class="app" id="app"></div>
+<script>
+/*__DATA__*/
+/*__ENGINE__*/
+/*__NEWS__*/
+const SEC=S;
+(function(){
+"use strict";
+const $=s=>document.querySelector(s);
+const load=k=>{try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return []}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const px=p=>"$"+(p>=1?p.toFixed(2):p.toFixed(3));
+const money=x=>x>=1e6?"$"+(x/1e6).toFixed(1)+"M":x>=1e3?"$"+Math.round(x/1e3)+"K":"$"+Math.round(x);
+const sgn=v=>(v>0?"+":"")+v.toFixed(1)+"%";
+const cls=v=>v>0.05?"u":v<-0.05?"d":"z";
+const hue=t=>{let h=0;for(const c of t)h=(h*31+c.charCodeAt(0))%360;return h};
+const md=d=>d.slice(5).replace("-","/");
+const MS=864e5;
+
+const lk=t=>`<p class="lk"><a href="https://www.stocktitan.net/news/${t}/" target="_blank" rel="noopener">Stock Titan 뉴스</a><a href="https://www.stocktitan.net/sec-filings/${t}/" target="_blank" rel="noopener">공시 목록</a><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=${t}&amp;owner=include&amp;count=40" target="_blank" rel="noopener">SEC EDGAR</a></p>`;
+const srcs=a=>a&&a.length?`<p class="lk">${a.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(n)}</a>`).join("")}</p>`:"";
+const pb=(l,p)=>`<div class="pb"><div class="l"><span>${l}</span><b class="num">${p}%</b></div><div class="t"><span style="width:${p}%"></span></div></div>`;
+const gcls=g=>g==="높음"?"s3":g==="중간"?"s2":"s1";
+/* 공매도 잔고: [유통주식 대비 %, 청산 소요일, 유통주식, 기준일, 가능성, 판단 근거]. 출처는 Stock Titan·stockanalysis 저장본이며 종목마다 기준일이 다름 */
+const SI={
+MBRX:[24.4,0.17,"약 84만 주","10/23","중간","비율은 가장 높고 유통주식이 84만 주뿐이라 적은 매수에도 움직일 수 있습니다. 반면 청산 소요일이 0.17일이라 숏이 쉽게 정리되는 구조이고, 워런트 약 241만 주와 계속기업 의문이 있어 주식 공급이 늘 수 있습니다. 기준일이 오래돼 지금은 다를 수 있습니다."],
+CALC:[8.5,1.1,"379만 주","9/7","낮음","비율이 8%대로 높지 않고 기준일이 석 달 전입니다."],
+NCRA:[7.7,0.03,"163만 주","9/14","낮음","청산 소요일이 0.03일로 거래량에 비해 숏이 아주 작습니다."],
+CODX:[6.8,1.7,"613만 주","10/15","낮음","비율이 낮고, 희석이 약 50%에 자금 사정이 나빠 매도 쪽 유인이 큽니다."],
+CAST:[5.4,2.0,"2,781만 주","10/17","낮음","청산에 2일이 걸리지만 유통주식이 많고 비율이 낮습니다."],
+SNOA:[1.5,1.2,"504만 주","12/5","낮음","공매도 비율이 1%대입니다."],
+HHS:[0.9,0.4,"394만 주","10/17","낮음","Stran이 $4.60 현금으로 인수하기로 해 주가 상단이 인수가에 묶여 있습니다."],
+TOMZ:[0.2,0.5,"638만 주","11/25","낮음","공매도가 거의 없습니다."]};
+/* 종목별 기사·공시. [날짜, 구분, 제목, 판단, 영향, 링크]. 영향은 Claude의 판단 */
+const F10=SEC+"0000828146/000110465926126198/link-20260930x10q.htm";
+const FEED={
+LINK:[["12/03","보도자료","EMP를 최대 2,000만 달러에 인수하는 확정 계약","EMP의 예상 매출 4,600만 달러 이상은 Interlink 분기 매출의 약 4배(연 환산)입니다. 조달처 미공개가 가장 큰 변수입니다.","매우 큼","https://www.globenewswire.com/news-release/2026/12/03/3414780/0/en/interlink-electronics-signs-definitive-agreement-to-acquire-electro-mechanical-products-inc.html"],[null,"10-Q","2026년 9월 분기보고서","현금 약 226만 달러로, 인수 자금을 밖에서 구해야 합니다.","확인할 것",F10]],
+MBRX:[[null,"임상","FLT3 변이 급성골수성백혈병 8명 중 3명 완전관해","환자 수가 적고 눈가림 상태의 예비 자료입니다. 95% 신뢰구간이 약 9~76%로 넓습니다.","보통",SEC+"1659617/000143774926038745/ex_1053565.htm"],[null,"10-Q","2026년 9월 분기보고서","계속기업 존속에 중대한 의문이 있습니다.","나쁨",SEC+"0001659617/000143774926036901/mbrx20260930_10q.htm"]],
+CODX:[["12/03","보도자료","인도 합작사가 핵산 추출 키트 제조·판매 허가","미국 판매 불가, 매출 전망 없음. 발표일 주가 6.86% 하락.","약함","https://www.prnewswire.com/news-releases/co-diagnostics-joint-venture-cosara-diagnostics-receives-cdsco-clearance-to-manufacture-and-sell-saragene-nucleic-acid-extraction-kit-in-india-302956582.html"],[null,"10-Q","2026년 9월 분기보고서","현금 약 71만 달러, 계속기업 존속 의문.","나쁨",SEC+"0001692415/000149315226050963/form10-q.htm"]],
+CALC:[[null,"일정","폐고혈압 임상을 2027년 1분기에 시작, 첫 결과는 2027년 중반","임상 시작과 결과는 다른 사건입니다. 시작만으로는 큰 호재가 아닙니다.","약함","https://www.stocktitan.net/news/CALC/"]],
+HHS:[[null,"합병","Stran이 주당 $4.60 현금으로 인수, 2027년 1분기 완료 예정","Star Equity와의 합병 계약을 해지하고 더 좋은 조건의 Stran과 계약했습니다. 주주투표일은 공개 전입니다.","보통","https://www.stocktitan.net/news/HHS/"]],
+CAST:[["12/03","계약","무선 플랫폼 서비스 계약","계약 금액이 확인되지 않아 규모를 판단하지 못했습니다.","판단 보류","https://www.stocktitan.net/news/CAST/"]],
+RETO:[["12/04","공모","1,000만 달러 등록직접공모 가격 결정 (주당 $2.00, 워런트 포함, 12/7 마감 예정)","발행주식 약 91.6만 주의 5배가 넘는 신주와 행사가 $11.55 워런트가 붙어 희석이 극단적입니다.","나쁨 (희석)","https://www.tradingview.com/news/benzinga:1315cdbda094b:0-reto-eco-solutions-stock-crashes-after-10m-offering-sparks-dilution-fears/"],["11/18","6-K","상반기 실적: 총이익률 30%로 개선, 순손실 확대","","보통","https://www.stocktitan.net/overview/RETO/"],["11/13","6-K","주식 매각 계약의 최저가 $16를 주식병합 두 번 뒤 낮춤","재무 조달 조건이 계속 나빠지고 있다는 신호입니다.","나쁨","https://www.stocktitan.net/overview/RETO/"],["10/29","주식","주식병합 발표 (당일 -21.03%)","9월에도 두 번 발표했습니다.","나쁨","https://www.stocktitan.net/overview/RETO/"]],
+INV:[["12/02","파산","Chapter 11 신청, 363조 자산 매각 절차 추진 (스토킹호스 없음)","보통주에 돌아갈 몫이 밝혀지지 않았고, 하위 자회사 두 곳은 자금이 없으면 정리될 수 있다고 경고했습니다.","나쁨","https://finviz.com/news/429306/innventure-inc-commences-voluntary-chapter-11-cases-to-conduct-court-supervised-sale-process"]],
+NXAT:[["10/06","합병","미국 방산기술 회사와 5억 달러 규모 역합병 독점 협상 서명","최종 계약이 아닙니다. 시총이 약 $1M대라 5억 달러라는 숫자는 주주 몫과 다릅니다.","보통","https://stockanalysis.com/stocks/nxat/"],["10/05","자금","Anson 채권·워런트 재조정 합의","","정보","https://stockanalysis.com/stocks/nxat/"],["09/08","사명","K Wave Media에서 Nexus Advanced Technologies로 사명·티커 변경","","정보","https://stockanalysis.com/stocks/nxat/"],["07/30","주식","1대30 주식병합","","나쁨","https://stockanalysis.com/stocks/nxat/"]],
+ZCMD:[["09/30","주식","1대2 주식병합 발표","올해 네 번째 병합입니다(2월 1대8, 6월 1대31, 6월 1대3).","나쁨","https://stockanalysis.com/stocks/zcmd/"],["07/23","공모","500만 달러 등록직접공모","","나쁨","https://stockanalysis.com/stocks/zcmd/"],["05/29","공모","500만 달러 공모 가격 결정","","나쁨","https://stockanalysis.com/stocks/zcmd/"]],
+NTHI:[[null,"임상","이스라엘 보건부가 Neo100·Neo212 임상 시작 승인","임상 시작 승인이고 효과 입증이 아닙니다.","약함","https://finviz.com/news/429675/neonc-technologies-receives-approval-from-israeli-ministry-of-health-to-begin-clinical-studies-of-neo100-and-neo212"]],
+EVRL:[["12/03","제휴","Visa와 이탈리아 매장 결제 독점 제휴","결제 제휴이고 금액이나 매출 전망이 없습니다. 당일 +4.36%.","약함","https://www.stocktitan.net/news/EVRL/"],["11/30","지분","최대주주 Palella가 상장 보너스 50만 달러를 주당 $1.00에 Class A 50만 주로 수령","현금 대신 주식을 받아 약한 신뢰 신호이나 규모가 작습니다.","약함","https://finviz.com/news/427887/everlis-majority-stockholder-converts-bonus-into-everli-shares"],["11/25","제휴","Revolut Pay·RevPoints 이탈리아 제휴","결제 편의 기능입니다. 당일 -23.06%.","약함","https://www.stocktitan.net/news/EVRL/"],["11/24","제휴","Klarna 무이자 할부·캐시백 제휴","당일 -58.19%.","약함","https://www.stocktitan.net/news/EVRL/"],["11/23","자금","나스닥 상장, Yorkville 계열 펀드와 최대 2억 달러 주식 공급 약정","시총의 약 7배 규모의 매도 가능 물량이라 주가에 상시 부담입니다. 실제 발행 시점과 수량은 회사가 정합니다.","나쁨 (희석)","https://www.stocktitan.net/news/EVRL/"],["11/23","제휴","쇼퍼 카드를 Stripe로 이전, 매장 결제 수익 배분","","약함","https://www.stocktitan.net/news/EVRL/"],["11/20","합병","Melar Acquisition Corp. I와 사업결합 완료","SPAC 합병 직후 상장 종목은 변동성이 큽니다.","정보","https://www.stocktitan.net/news/EVRL/"]],
+POLA:[["12/03","업무협약","T3 Defense와 방산 공동 수주 업무협약(MOU)","구속력이 없고 금액이 없습니다. 이 소식 다음 날 주가가 88.65% 올랐습니다.","약함","https://finviz.com/news/429954/t3-defense-and-polar-power-sign-strategic-memorandum-of-understanding-to-jointly-pursue-defense-contracts-in-the-us-israel-and-allied-markets"]],
+JAGX:[["11/24","제조","Napo가 crofelemer 분말 제조 검증 배치 완료 (신약 허가 신청 2027년 중반 목표)","허가 신청 준비 단계의 진전입니다.","약함","https://finviz.com/news/427297/jaguar-health-shares-fall-188-following-109-rally-after-reverse-stock-split"],["11/24","주식","1대25 주식병합 시행, 당일 +109%","병합 직후 유통주식이 줄어 변동이 큰 구간입니다.","정보","https://finviz.com/news/427297/jaguar-health-shares-fall-188-following-109-rally-after-reverse-stock-split"]],
+NCRA:[["11/10","보도자료","일본 AI 데이터센터 시장 진출","시총이 매우 작아 반응은 클 수 있으나 구체적 수주가 아닙니다.","약함","https://www.stocktitan.net/news/NCRA/"]]};
+const NX=/*__NX__*/{};
+const feedHTML=t=>{const f=(NX[t]||[]).map(([d,k,h,s,v,u])=>[d,k,h,s,v,u]).concat(FEED[t]||[]);if(!f.length)return `<div class="fd"><p>이 종목의 기사는 아직 정리하지 못했습니다(정리한 종목: 급상승·급하락 상위). 필요하면 아래 링크에서 확인하세요.</p></div>${lk(t)}`;
+  return f.map(([d,k,h,j,im,u])=>`<div class="fd"><div class="m"><span class="kd">${esc(k)}</span><span>${d?esc(d):"날짜 미확인"}</span><span class="im">${/^(호재|악재|중립)$/.test(im)?esc(im):"영향 "+esc(im)}</span></div><b>${esc(h)}</b><p>${esc(j)}</p><p class="lk"><a href="${esc(u)}" target="_blank" rel="noopener">원문</a></p></div>`).join("")+`<div class="fd">${lk(t).replace('<p class="lk">','<p class="lk" style="margin:0">')}</div>`};
+const sqCard=t=>{const x=SI[t];if(!x)return "";return `<div class="card"><div class="sec">공매도·숏스퀴즈</div><div class="pad20"><div class="sqg num"><div><small>유통주식 대비</small><b>${x[0]}%</b></div><div><small>청산 소요일</small><b>${x[1]}일</b></div><div><small>유통주식</small><b>${x[2]}</b></div></div><p style="margin:12px 0 0"><span class="pill ${gcls(x[4])}">숏스퀴즈 가능성 ${x[4]}</span> <span class="cp z" style="font-size:12.5px">${x[3]} 기준</span></p><p class="note" style="padding:6px 0 0">${esc(x[5])}</p></div></div>`};
+const EV=[
+{t:"VNDA",n:"Vanda Pharmaceuticals",k:"FDA 결정",d:"12월 12일",cap:"시총 미확인 (2025년 12월 주가 약 $7, 당시 공매도 8.5%). 10억 달러 미만인지 확인하지 못함",h:"imsidolimab(전신 고름 건선, GPP) 허가 여부",
+ g:["핵심 3상 GEMINI-1·2에서 4주차에 피부가 깨끗하거나 거의 깨끗해진 환자가 53%로 위약 13%보다 많았습니다(회사 발표).","약 2년 유지 투여 동안 악화가 없었고 안전성이 양호하며 항약물항체 발생이 적었다고 합니다(회사 발표).","희귀질환이고 유럽 희귀의약품 지정을 받았습니다."],
+ r:"12일은 토요일이라 결정이 11일(금)이나 다음 주 월요일에 나올 수 있습니다. 제조·품질 심사는 임상 자료로 알 수 없는 변수이고, Vanda는 과거 FDA와 이견이 잦았습니다.",p:["승인 확률",75],
+ s:[["Nasdaq·RTT 기사","https://www.nasdaq.com/articles/fda-accepts-vandas-bla-imsidolimab-generalized-pustular-psoriasis"],["12월 FDA 일정(제3자 추정 72%)","https://www.biopharmawatch.com/blog/fda-calendar-december-2026"]]},
+{t:"VRCA",n:"Verrica Pharmaceuticals",k:"임상 결과",d:"2027년 1분기",cap:"시총 약 $53.6M",h:"사마귀 치료제 3상 COVE-2 결과",
+ g:["3상 환자 모집을 마쳤고 COVE-2 결과는 2027년 1분기, COVE-3는 2027년 중반으로 안내했습니다.","2상 자료를 확인하지 못해 일반적인 3상 성공 가능성(절반 안팎)에서 크게 보정하지 못했습니다."],
+ r:"시총이 작아 3상이 실패하면 현금 대비 가치가 크게 줄 수 있습니다. 결과 시점은 회사 안내이며 미뤄질 수 있습니다.",p:["주요 평가변수 달성 확률",50],s:[["Stock Titan","https://www.stocktitan.net/news/VRCA/"]]},
+{t:"MBRX",n:"Moleculin Biotech",k:"임상 결과",d:"2027년 1분기",cap:"시총 약 $7.7M",h:"눈가림을 푼 급성골수성백혈병 임상 결과",
+ g:["지금 나온 자료는 8명 중 3명(38%) 완전관해입니다. 이 비율의 95% 신뢰구간은 약 9~76%라 실제 효과는 크게 불확실합니다.","적은 환자에서 좋게 나온 수치는 환자가 늘면 낮아지는 경우가 흔합니다."],
+ r:"계속기업 존속에 중대한 의문이 있어 자금 조달(워런트 약 241만 주 포함)이 먼저 올 수 있습니다.",p:["관해율이 30% 이상 유지될 확률",25],s:[["임상 발표",SEC+"1659617/000143774926038745/ex_1053565.htm"],["10-Q",SEC+"0001659617/000143774926036901/mbrx20260930_10q.htm"]]},
+{t:"CALC",n:"CalciMedica",k:"임상 시작",d:"2027년 1분기",cap:"시총 약 $8.3M (11/24)",h:"폐고혈압 임상 시작, 첫 결과는 2027년 중반",
+ g:["회사가 2027년 1분기 시작, 2027년 중반 첫 결과를 안내했습니다."],r:"시총이 매우 작아 임상 자금이 충분한지 확인하지 못했습니다. 시작 지연이나 증자가 먼저 올 수 있습니다.",p:["1분기 안에 시작할 확률",55],s:[["Stock Titan","https://www.stocktitan.net/news/CALC/"]]}];
+const EVX=[["MLYS","12/22 고혈압 신약 결정","시총 약 $1.32B(저장본 기준)로 상한 10억 달러 초과"],["CORT","12/17 쿠싱증후군 relacorilant","시총 미확인, 10억 달러를 넘을 가능성이 커 제외"],["GILD","12/23 다발골수종 anito-cel","대형주라 제외"],["PRAX","12/27 relutrigine","시총 미확인, 10억 달러를 넘을 가능성이 커 제외"],["VTRS","12/27 meloxicam 신제형","대형주라 제외"],["COGT","12/30 bezuclastinib","시총 미확인, 10억 달러를 넘을 가능성이 커 제외"]];
+const DEAL=[
+{t:"AYTU",n:"Aytu BioPharma",k:"체결·진행",d:"12월 16일 1차 마감",cap:"주당 $2.70 현금 × 기본 주식 1,141만 주 ≈ $31M (워런트 약 1,209만 주 별도)",h:"Rosemont Pharmaceuticals가 현금 공개매수로 인수",
+ g:["이사회 만장일치, 지분 약 23.2%가 공개매수에 응하기로 약정했습니다.","발표 전 종가(11/13)보다 51.7% 높은 가격이고, 30곳에 접촉한 뒤 맺은 계약이라 더 높은 가격이 나올 여지는 작습니다.","1차 마감 12월 16일, 연장되면 2027년 2월 14일이 종료일입니다."],
+ r:"과반 응모 외에 워런트의 85% 이상이 소멸·행사·약정되어야 합니다. 워런트 대상 주식 수(약 1,209만)가 발행주식(약 1,141만)보다 많아 이 조건이 변수입니다.",p:["완료 확률",90],
+ s:[["SC 14D-9","https://www.sec.gov/Archives/edgar/data/0001385818/000143774926038257/aytu20261124_sc14d9.htm"],["8-K","https://www.sec.gov/Archives/edgar/data/0001385818/000143774926037155/aytu20261113_8k.htm"],["인수 발표","https://finviz.com/news/423439/rosemont-pharmaceuticals-to-acquire-aytu-biopharma-in-all-cash-tender-offer"]]},
+{t:"HHS",n:"Harte Hanks",k:"체결·진행",d:"2027년 1분기 완료 예정",cap:"주당 $4.60 현금",h:"Stran & Company가 현금으로 인수",
+ g:["먼저 Star Equity와 합병하기로 했다가 입찰 과정에서 더 좋은 조건으로 판단한 Stran과 새로 계약하고 Star 계약을 해지했습니다.","현금 거래라 주가는 인수가 근처에 묶입니다."],
+ r:"주주투표일이 아직 공개되지 않았고, 계약 해지 비용과 자금 조달은 확인하지 못했습니다.",p:["완료 확률",85],s:[["Stock Titan","https://www.stocktitan.net/news/HHS/"]]},
+{t:"LINK",n:"Interlink Electronics",k:"인수자",d:"완료 시점 미공개",cap:"EMP 인수 최대 $20M (현금 $5M + 주식 $5M + 성과급 최대 $10M)",h:"EMP를 사들이는 쪽",
+ g:["EMP 예상 매출 4,600만 달러 이상, EBITDA 500만 달러 이상입니다."],
+ r:"자금 조달이 되어야 완료되는데 조달처가 공개되지 않았고 9월 말 현금은 약 226만 달러입니다. 발표 당일 이미 장중 약 51% 올랐습니다.",p:["완료 확률",60],s:[["발표문","https://www.globenewswire.com/news-release/2026/12/03/3414780/0/en/interlink-electronics-signs-definitive-agreement-to-acquire-electro-mechanical-products-inc.html"],["10-Q",F10]]},
+{t:"LGVN",n:"Longeveron",k:"예상",d:"2027년 1분기 안",cap:"시총 약 $6M",h:"매각·합병 발표 가능성",
+ g:["현금이 2027년 1분기까지만 버틸 수준이라 회사가 매각 등 대안을 검토 중입니다.","자금이 급한 회사의 매각은 주가를 올리는 호재가 아니라 역합병·청산 수준일 때가 많습니다."],
+ r:"발표가 나와도 주주 몫이 작을 수 있습니다.",p:["1분기 안에 발표될 확률",40],s:[["Stock Titan","https://www.stocktitan.net/news/LGVN/"]]}];
+const DEALX="INV, EHSI, RNAZ도 매각을 검토 중이라는 공시만 확인했습니다. 시총과 근거를 확인하지 못해 확률은 매기지 않았습니다.";
+
+const FDA=[
+["12-12","VNDA","imsidolimab","전신 농포성 건선","PDUFA","토요일. 파트너 ANAB"],
+["12-12","ANAB","imsidolimab(로열티)","전신 농포성 건선","PDUFA","Vanda가 BLA 보유"],
+["12-17","CORT","relacorilant(재제출)","쿠싱증후군","PDUFA",""],
+["12-18","CAMX.ST","CAM2029","말단비대증","PDUFA","스톡홀름 상장"],
+["12-19","HNSA.ST","imlifidase","신장이식 전 탈감작","PDUFA","가속승인 신청"],
+["12-22","MLYS","lorundrostat","고혈압","PDUFA",""],
+["12-23","ACLX","anito-cel","다발골수종","PDUFA","Gilead 공동"],
+["12-23","GILD","anito-cel","다발골수종","PDUFA","ACLX 파트너"],
+["12-27","VTRS","MR-107A-02","급성통증","PDUFA","일요일"],
+["12-27","PRAX","relutrigine","SCN2A/8A 뇌병증","PDUFA","3개월 연장분"],
+["12-30","COGT","bezuclastinib","비진행성 전신비만세포증","PDUFA","GIST는 11/24 승인"],
+["12월 중","ALVO","AVT05","골리무맙 바이오시밀러","PDUFA","정확한 날짜 미확인"],
+["12월 중","NVO","CagriSema","비만","PDUFA","정확한 날짜 미확인"],
+["12월 중","IMUX","vidofludimus","다발성경화증 3상","임상결과","회사 안내, 일자 없음"],
+["01-06","IBRX","ANKTIVA+BCG","방광암(적응증 미확인)","PDUFA",""],
+["01-21","DYN","DYNE-251","뒤셴 근이영양증","PDUFA","출처 기사 제목은 1/27"],
+["01-28","INSM","Arikayce","MAC 폐질환 확대","PDUFA","우선심사"],
+["01-29","PRAX","ulixacaltamide","본태성 떨림","PDUFA",""],
+["01-30","PHAR","Joenja 저용량","소아 APDS","PDUFA","우선심사"],
+["02-01","AGIO","mitapivat","겸상적혈구병","PDUFA","목표일 연장"],
+["02-04","BBIO","infigratinib","소아 연골무형성증","PDUFA","우선심사"],
+["02-07","VSTM","avutometinib+defactinib","적응증 미확인","PDUFA","우선심사"],
+["02-12","BLTE","tinlarebant","스타르가르트병","PDUFA","우선심사"],
+["02-23","ARQT","Zoryve 크림","영유아 아토피피부염","PDUFA",""],
+["02-27","CGEM","zipalertinib","EGFR ex20 폐암","PDUFA","파트너 Taiho"],
+["02-28","BMRN","Voxzogo","소아 연골무형성증","PDUFA","정식승인 전환"],
+["02-28","SRPT","Amondys45/Vyondys53","뒤셴 근이영양증","PDUFA","정식승인 전환"],
+["02-28","PVLA","QTORIN","미세낭성 림프관기형","PDUFA","우선심사"],
+["02-28","VRTX","povetacicept","IgA 신병증","PDUFA","11/30 연장됨"],
+["02-28","ZLAB","povetacicept","IgA 신병증","PDUFA","VRTX 파트너"]
+];
+const FDAR=[
+["12-04","ALVO","AVT06(Eylea 바이오시밀러)","승인"],["12-03","BIIB","litifilimab 3상","피부루푸스 달성·전신루푸스 미달"],
+["12-02","ARGX","empasiprubart 3상","1차 평가변수 충족"],["12-03","INCY","povorcitinib 3상","1차 평가변수 충족"],
+["11-30","ZBIO","obexelimab 2상","전신루푸스 실패"],["11-30","CHRS","Loqtorzi","제조시설 승인"]
+];
+const fdaRow=r=>`<div class="cand"><b class="t">${r[0]}</b> <a href="#s-${r[1].replace(/\..*/,"")}" style="font-weight:700;text-decoration:none">${esc(r[1])}</a> <span class="z">${esc(r[2])} · ${esc(r[3])}</span> <span class="kd">${esc(r[4])}</span>${r[5]?`<p>${esc(r[5])}</p>`:""}</div>`;
+const evCard=(x,mode)=>`<div class="ev"><div class="hd"><span class="av" style="--h:${hue(x.t)}">${x.t.slice(0,3)}</span><div><b>${x.t}</b> <span class="z">${esc(x.n)}</span></div><span class="dd">${esc(x.d)}</span></div><p style="margin:10px 0 0"><span class="kd">${esc(x.k)}</span></p><h3>${esc(x.h)}</h3><p class="cp">${esc(x.cap)}</p><p><b>근거</b></p><ul>${x.g.map(g=>`<li>${esc(g)}</li>`).join("")}</ul>${pb(x.p[0]+" (Claude 추정)",x.p[1])}<p class="rk2">${esc(x.r)}</p>${srcs(x.s)}${S.some(s=>s.t===x.t)?`<p class="lk"><a href="#s-${x.t}" style="text-decoration:none">차트와 매집 점수 보기 →</a></p>`:""}</div>`;
+function viewEv(){return `<section class="hero"><h1>임상·FDA 일정</h1><p>FDA 일정은 시총과 무관하게 모두 실었습니다. 아래 정밀 평가는 시총 조건에 맞는 종목이고 확률은 Claude의 추정입니다.</p></section><div class="card">${EV.map(x=>evCard(x)).join("")}</div><div class="card"><div class="group"><span>FDA·임상 전체 일정 (시총 무관)</span><span>${FDA.length}</span></div>${FDA.map(fdaRow).join("")}</div><div class="card"><div class="group"><span>최근 결과 (11/30~12/04)</span><span>${FDAR.length}</span></div>${FDAR.map(r=>`<div class="cand"><b class="t">${r[0]}</b> <b>${esc(r[1])}</b> <span class="z">${esc(r[2])} · ${esc(r[3])}</span></div>`).join("")}</div><div class="card"><div class="group"><span>12월 FDA 일정 중 제외한 종목</span><span>${EVX.length}</span></div>${EVX.map(([t,h,w])=>`<div class="cand"><b class="t">${t}</b> <span class="z">${esc(h)}</span><p>${esc(w)}</p></div>`).join("")}</div><p class="note">확률은 통계로 검증한 값이 아니라, 공개된 자료와 일반적인 성공률을 바탕으로 한 판단입니다. FDA 전체 일정은 Merlin·BiopharmaWatch·RTTNews 등 제3자 캘린더 저장본(12/05~06)이며 시총은 확인하지 않았고 회사 보도자료로 개별 재확인하지 못했습니다. 일정은 회사 발표나 제3자 캘린더이며 바뀔 수 있습니다. 12월 12일 이후 일정은 조회 시점에 이미 지났을 수 있으니 결과를 직접 확인하세요. 시총 10억 달러 미만 바이오를 전부 훑지는 못했고, 12월 FDA 캘린더와 앞서 본 종목에서 뽑았습니다.</p>`}
+function viewDeal(){return `<section class="hero"><h1>합병·인수</h1><p>체결된 거래의 완료 확률과 발표가 예상되는 종목을 구분해 정리했습니다.</p></section><div class="card"><div class="group"><span>체결·진행 중</span><span>${DEAL.filter(x=>x.k!=="예상").length}</span></div>${DEAL.filter(x=>x.k!=="예상").map(x=>evCard(x)).join("")}</div><div class="card"><div class="group"><span>발표 예상</span><span>${DEAL.filter(x=>x.k==="예상").length}</span></div>${DEAL.filter(x=>x.k==="예상").map(x=>evCard(x)).join("")}<div class="cand"><p style="margin:0">${DEALX}</p></div></div><p class="note">공개매수·합병의 시총은 인수가와 기본 주식 수로 계산했고 워런트·옵션은 제외했습니다. 확률은 근거를 붙인 Claude의 추정이며, 해당 사건이 이미 진행되었을 수 있습니다.</p>`}
+function viewSq(){const arr=Object.entries(SI).sort((a,b)=>b[1][0]-a[1][0]);return `<section class="hero"><h1>공매도 잔고와<br>숏스퀴즈 가능성</h1><p>유통주식 대비 공매도 비율 순이며, 기준일은 종목마다 다릅니다.</p></section><div class="card">${arr.map(([t,x])=>`<div class="sq"><div class="hd"><span class="av" style="--h:${hue(t)}">${t.slice(0,3)}</span><div><b>${t}</b></div><span class="gr"><span class="pill ${gcls(x[4])}" style="margin:0">가능성 ${x[4]}</span></span></div><div class="sqg num"><div><small>유통주식 대비</small><b>${x[0]}%</b></div><div><small>청산 소요일</small><b>${x[1]}일</b></div><div><small>${x[3]} 기준</small><b>${x[2]}</b></div></div><p>${esc(x[5])}</p>${S.some(s=>s.t===t)?`<p class="lk"><a href="#s-${t}" style="text-decoration:none">종목 보기 →</a></p>`:""}</div>`).join("")}</div><p class="note">LINK는 자료를 불러오지 못했습니다. 공매도 잔고는 거래소가 월 2회 발표해서 며칠 늦고, 이 자료는 저장본이라 더 오래됐을 수 있습니다. 가능성은 비율, 청산 소요일, 유통주식 수, 주식 공급 위험을 보고 판단한 것이며 실제 급등을 예측하지 않습니다.</p>`}
+
+let mine=load("mine");
+let S=[];
+function build(){
+  const src=Object.entries(RAW).map(([t,d])=>({t,name:d.name,cap:d.cap,src:d.src,rows:parseRows(d.rows)}))
+    .concat(mine.map(m=>({t:m.t,name:m.name||m.t,cap:"직접 입력",src:"",rows:parseRows(m.rows),own:true})));
+  S=src.map(s=>{const a=analyze(s.rows);if(!a)return null;const age=Math.floor((Date.now()-new Date(s.rows[s.rows.length-1].d+"T21:00:00-05:00"))/MS);return Object.assign(s,{a,age,fresh:age<=7})}).filter(Boolean);
+}
+const ordered=(arr,key,dir)=>{const f=(x,y)=>dir*(key(y)-key(x));return arr.filter(s=>s.fresh).sort(f).concat(arr.filter(s=>!s.fresh).sort(f))};
+const lvl=sc=>sc>=70?3:sc>=55?2:sc>=40?1:0;
+const av=s=>`<span class="av" style="--h:${hue(s.t)}">${esc(s.t.slice(0,3))}</span>`;
+function rowHTML(s,i,mode,old){
+  const a=s.a,l=s.a.last;let sub,right;
+  if(mode==="acc"){sub=`<span class="pill s${lvl(a.score)}">${a.score}점 ${a.label}</span>`;}
+  else sub=`거래량 ${a.m.volRatio1.toFixed(1)}배 · ${md(l.d)}`;
+  const v=mode==="acc"?a.m.ret1:mode==="r5"?a.m.ret5:mode==="r20"?a.m.ret20:a.m.ret1;
+  return `<button class="row${old?" old":""}${s.t===selNow?" sel":""}" data-go="${esc(s.t)}"><span class="rk num">${i+1}</span>${av(s)}<span class="nm"><b>${esc(s.t)}</b><small>${mode==="acc"?sub:esc(s.name)}${mode==="acc"?"":""}</small>${mode==="acc"?`<small>${esc(s.name)} · 거래대금 ${money(a.m.dollarVol)}</small>`:`<small>${sub}</small>`}</span><span class="rt num"><b>${px(l.c)}</b><small class="${cls(v)}">${sgn(v)}</small></span></button>`;
+}
+function listBlock(arr,mode){
+  const fresh=arr.filter(s=>s.fresh),old=arr.filter(s=>!s.fresh);let n=0,h="";
+  if(fresh.length)h+=`<div class="card"><div class="group"><span>최신 일봉 (7일 이내)</span><span>${fresh.length}종목</span></div>${fresh.map(s=>rowHTML(s,n++,mode,false)).join("")}</div>`;
+  if(old.length)h+=`<div class="card"><div class="group"><span>기준일이 오래된 종목 (참고용)</span><span>${old.length}종목</span></div>${old.map(s=>rowHTML(s,n++,mode,true)).join("")}</div>`;
+  return h||`<div class="card empty">표시할 종목이 없습니다.</div>`;
+}
+const MK=[["up","급상승"],["down","급하락"],["vol","거래량"],["val","거래대금"],["risk","상폐·위험"],["dil","희석"]];
+const MAIN=[["mk","시장"],["acc","매집 의심"],["news","호재"],["ev","이벤트"],["mna","합병"],["sq","공매도"],["mine","직접 분석"]];
+let mkLast="up";
+const TABS=[["up","급상승"],["down","급하락"],["vol","거래량"],["val","거래대금"],["risk","상폐·위험"],["dil","희석"],["acc","매집 의심"],["news","호재"],["ev","이벤트"],["mna","합병"],["sq","공매도"],["mine","직접 분석"]];
+let selNow="",curTab="up",mvAll=false,mvMode="all";
+function shell(tab,inner){
+  const asof=S.length?md(S.map(s=>s.a.last.d).sort().pop()):"";
+  return `<div class="top pad"><div class="brand"><b>소형주 호재 레이더</b><div class="qbox"><input id="q" type="search" placeholder="티커·종목명 검색" autocomplete="off" aria-label="종목 검색"><div id="qr" class="qr" hidden></div></div></div><nav class="chips" aria-label="메뉴">${MAIN.map(([k,n])=>{const on=k==="mk"?MK.some(x=>x[0]===tab):k===tab;return `<a class="chip" href="#${k==="mk"?mkLast:k}" ${on?'aria-current="page"':""}>${n}</a>`}).join("")}</nav>${MK.some(x=>x[0]===tab)?`<div class="seg mk" role="group" aria-label="시장 보기">${MK.map(([k,n])=>`<a class="segb" href="#${k}" ${k===tab?'aria-current="page"':""}>${n}</a>`).join("")}</div>`:""}</div><main class="pad">${inner}<p class="foot">급상승은 stockanalysis.com 2026-12-04 마감 상위 20위, 급하락은 WallStreetZen 12/04 마감 하락률 상위 50개를 담았고, 두 곳 이상에서 맞춰 본 값에는 교차 확인을 표시했습니다. 실시간이 아닙니다. 매집 점수는 일봉을 확보한 ${S.length}종목(가장 최근 일봉 ${asof})만 계산했습니다. 검색 가능한 종목은 ${allNames().size}개이며 나스닥 전체가 아닙니다. 기사·공시·이벤트는 확인한 종목만 담았습니다. 빨강은 상승·매집, 파랑은 하락·매도입니다. 규칙과 판단에 따른 참고 정보이며 투자 권유가 아닙니다.</p></main>`;
+}
+let rng="r1";
+function viewAcc(){
+  const arr=ordered(S,s=>s.a.score,1),n=S.filter(s=>s.a.score>=55).length;
+  return `<section class="hero"><h1>매집 정황이 두드러진<br>종목 순위</h1><p>최근 20거래일 일봉의 매수 압력·거래량·변동폭을 점수화했습니다. 매집 의심 이상 ${n}종목</p></section>${listBlock(arr,"acc")}<p class="note">종목을 선택하면 차트와 점수 산출 근거를 확인할 수 있습니다.</p>`;
+}
+
+const toNum=s=>{const m=/^([\d.]+)([KMB]?)$/.exec(s.trim());return +m[1]*({"":1,K:1e3,M:1e6,B:1e9}[m[2]])};
+const parseMV=txt=>txt.trim().split("\n").map(l=>{const p=l.split("|");return{t:p[0],name:p[1],pct:+p[2],price:+p[3],vol:toNum(p[4]),cap:p[5]===""||p[5]===undefined?null:+p[5],bio:p[6]==="b",st:p[7]==="*",x:p[8]==="x"}});
+/* 급상승: stockanalysis.com 상위 급등 1페이지(2026-12-04 마감). 형식: 티커|이름|등락%|종가|거래량|시총(백만 달러)|b=바이오 */
+const MVU=parseMV(`EVRL|Everli Global Holdings|170.03|1.24|191411714|29.38
+POLA|Polar Power|88.65|0.371|323984338|3.06
+EHGO|Eshallgo International|76.92|3.45|37282455|3.26
+FGL|Founder Group Limited|64.96|1.93|9558738|3.34
+JAGX|Jaguar Health|61.52|8.48|10232743|4.53|b
+SPWR|SunPower Inc.|55.17|3.60|7025209|21.48
+GSIW|Garden Stage Limited|55.16|14.43|289109|154.58
+GOVX|GeoVax Labs|53.60|8.31|18913249|4.52|b
+DPU|Nexpu Ltd.|49.16|1.22|26311555|3.67
+ELPW|Elong Power Holding|36.42|1.06|42677486|0.988
+VAI|Valor Energy|34.38|3.42|279031|68.54
+NCI|Neo-Concept International|30.70|4.13|648379|4.38
+UZX|Linkage Global|30.29|1.57|98474|5.58
+OXBR|Oxbridge Re Holdings|29.67|1.07|1229420|8.75
+FOFO|Hang Feng Technology Innovation|29.39|2.95|1279117|23.22
+PSNY|Polestar Automotive|28.64|2.83|2403893|464.91
+BZFD|BuzzFeed|28.60|0.60|1995791|62.59
+PASW|Ping An Biomedical|27.84|1.18|42770|3.69
+DAVI|Davion Healthcare|26.34|0.693|945203|17.33
+BDRX|Biodexa Pharmaceuticals|25.33|2.82|683620|0.363|b`);
+/* 급하락: WallStreetZen 급락 목록 상위 50개(2026-12-04 마감, 페이지 날짜 12/5). 형식: 티커|이름|등락%|종가|거래량|시총(백만 달러, 비어 있으면 미확인)|b=바이오|*=오래된 시총|x=다른 출처와 등락률 일치 */
+const MVD=parseMV(`RETO|ReTo Eco-Solutions|-96.07|0.41|66352000|0.07||*|x
+ZCMD|Zhongchao|-82.31|0.09|15570000|0.408|||
+INV|Innventure|-52.36|0.13|90926000|
+NXAT|Nexus Advanced Technologies|-48.35|0.44|1370000|1.07|||
+JEM|707 Cayman Holdings|-43.56|1.14|20966000|0.793|||
+NTHI|NeOnc Technologies|-40.95|1.99|1372000|55.26|b||
+WTF|Waton Financial|-40.84|0.85|391000|40.80|||
+RACC|Research Alliance Corp. III|-35.56|10.31|2152000|93.81|||x
+SST|System1|-35.48|0.20|93000|1.78|||
+CETX|Cemtrex|-35.34|0.38|352000|0.645|||
+IPXG|Inflection Point Acquisition VII (ELRY)|-32.76|3.90|221000|122.19|||x
+WFF|WF Holding|-31.90|0.72|6022000|3.66|||
+QCLS|Q/C Technologies|-31.87|0.31|3043000|2.67|||
+ZYN|PTL Ltd|-30.51|0.25|2606000|1.55|||
+YOUL|YouLife Group|-30.04|0.19|676000|15.49|||
+CURV|Torrid Holdings|-29.57|1.62|654000|161.67|||
+VBIO|Valion Bio|-29.36|1.54|9187000|0.883|b||
+AKAN|Akanda|-29.22|2.18|2290000|5.74|||x
+BCTX|BriaCell Therapeutics|-28.66|2.29|3459000|19.96|b||
+LOOP|Loop Industries|-28.64|0.15|10129000|7.43|||
+CHSN|Chanson International|-28.05|3.95|222000|2.86|||x
+CIIT|Tianci International|-27.95|1.16|52000|1.37|||
+BFLR|BlueFlare|-27.78|0.01|78865000|
+OLOX|Olenox Industries|-27.64|0.18|1815000|
+BLNE|Beeline Holdings|-27.43|0.25|1776000|9.00|||
+CIRC|Circle8 Group|-27.06|0.38|4740000|44.70|||
+JLHL|Julong Holding|-25.97|4.23|101000|103.34|||x
+NIVF|NewGenIVF Group|-25.61|0.58|760000|0.307|||
+SMX|SMX (Security Matters)|-25.54|3.47|1036000|3.12|||x
+FRHC|Freedom Holding|-25.40|131.01|1428000|8360|||x
+NCPL|Netcapital|-25.39|0.76|1587000|5.97|||
+VCIG|VCI Global|-25.36|2.34|89000|1.25|||x
+CYAB|Cyabra|-24.64|1.59|352000|
+GNS|Genius Group|-24.53|0.57|589000|9.72||*|
+LICN|Lichen International|-24.30|1.62|960000|
+QNME|Quanome Technologies|-23.31|0.10|7288000|
+BGLC|BioNexus Gene Lab|-23.01|0.87|113000|
+UFG|Uni-Fuels Holdings|-22.79|1.05|117000|
+SLGB|Smart Logistics Global|-22.49|0.16|1636000|
+RAYA|Erayak Power Solution|-22.46|0.47|201000|
+FTHM|Fathom Holdings|-22.39|0.05|16777000|
+TWG|Top Wealth Group|-22.37|1.70|527000|
+AMOD|Alpha Modus Holdings|-21.74|0.07|15988000|
+TRUG|TruGolf Holdings|-21.39|1.36|475000|
+ZSTK|ZeroStack|-21.28|1.48|18500|
+WHLR|Wheeler REIT|-20.95|0.52|782000|
+BLIV|BeLive Holdings|-20.92|2.42|1600|26.29|||x
+CRMN|Skyline Builders Group|-20.79|0.64|229000|
+DDC|DDC Enterprise|-20.71|1.11|474000|
+INTZ|Intrusion|-20.42|0.19|968000|`);
+const MV=new Map(MVU.concat(MVD).map(m=>[m.t,m]));
+const known=m=>m.cap!=null;
+const inRange=m=>known(m)&&(m.cap<100||(m.bio&&m.cap<1000));
+const capS=(c,st)=>c==null?"미확인":(c>=1000?"$"+(c/1000).toFixed(2)+"B":c>=1?"$"+c.toFixed(1)+"M":c>=0.1?"$"+Math.round(c*1000)+"K":"$"+Math.round(c*1000)+"K")+(st?"*":"");
+const fv=v=>v>=1e6?(v/1e6).toFixed(1)+"M":v>=1e3?Math.round(v/1e3)+"K":String(v);
+const turn=m=>known(m)?m.price*m.vol/(m.cap*1e6):null;
+/* 급등락 종목별 확인된 사실. 원인을 찾지 못한 종목은 찾지 못했다고 적음 */
+const MI={
+EVRL:{day:{o:1.47,h:1.83,l:1.05,c:1.24,prev:0.4592,ah:1.06},why:["12월 4일에 해당하는 회사 뉴스는 찾지 못했습니다. 가장 최근 뉴스는 12월 3일의 Visa 결제 제휴(당일 +4.36%)이고 금액이나 매출 전망은 없습니다. 급등 원인은 확인하지 못했습니다.","11월 23일에 상장한 SPAC 합병 직후 종목입니다. 11월 24일 -58%, 25일 -23%로 급락한 뒤 12월 2일 최저 $0.3775까지 내려갔다가 12월 4일에 반등했습니다.","장중 고가 $1.83에서 -32%인 $1.24로 마감했고 시간외에서 $1.06(-14.8%)까지 내렸습니다."],
+ warn:"Yorkville 계열 펀드와 최대 2억 달러 주식 공급 약정이 있습니다. 시총(약 $29~35M)의 약 7배라, 오를 때 회사가 주식을 팔아 자금을 모을 수 있어요. 시총과 유통주식은 사이트마다 다릅니다(시총 $29.4M~$35.1M, 유통주식 950만~1,743만 주)."},
+POLA:{why:["12월 3일 장 마감 뒤(오후 4시 5분) T3 Defense(DFNS)와 방산 공동 수주 업무협약(MOU)을 발표했고, 다음 날 +88.65%, 거래량 3.2억 주였습니다.","MOU는 구속력이 없고(비밀유지·독점 조항만 구속) 금액이 없으며 최종 계약, 이사회·주주 승인이 필요하다고 회사가 밝혔습니다."],warn:"시총 약 $3M 종목에 3.2억 주(거래대금 약 $1.2억)가 거래돼 시총의 40배 가까이 돌았습니다. 급등 폭에 비해 근거가 약합니다."},
+RETO:{day:null,why:["12월 4일 1,000만 달러 규모 등록직접공모 가격을 결정했습니다. 주당 $2.00에 500만 주(또는 선지급 워런트)입니다. 이는 11월 초 1대8 주식병합 뒤 발행주식 약 91.6만 주의 5배가 넘습니다.","공모와 함께 주당 $11.55에 행사하는 워런트 500만 개가 붙었고, 워런트 1개당 최대 9주까지 무현금 행사가 가능해 이론상 약 4,500만 주가 늘 수 있습니다(Benzinga).","직전 종가는 약 $10.30으로 계산되고(기사 기준 역산), 12월 4일 종가 $0.41(-96%), 시간외 $0.2376(-41.8%)까지 내렸습니다. 한 달 동안 -89.7%입니다."],warn:"공모 마감은 12월 7일 예정이고 30일 안에 같은 조건으로 1,000만 달러를 더 살 수 있는 권리가 있습니다. 9월 이후 주식병합을 여러 번 했고, 11월 12일에는 주식 매각 계약의 최저가($16)를 낮췄습니다. 시총 $0.07M은 Stock Titan이 표시한 값으로 발행주식 수가 표시되지 않아 정확하지 않습니다."},
+INV:{why:["12월 2일 Innventure와 자회사 2곳이 델라웨어 파산법원에 챕터 11을 신청했고, 핵심 자산을 매각하는 절차(363조)를 법원 승인 후 진행하겠다고 밝혔습니다. 스토킹호스(우선 인수자)는 아직 없습니다.","발표문은 보통주주가 받을 몫을 밝히지 않았습니다. 챕터 11 자산 매각에서는 보통 채권자가 먼저 변제받아 보통주에 남는 가치가 없을 수 있습니다.","12월 4일 -52.36%, 거래량 약 9,100만 주, 종가 $0.13입니다. Finviz 화면 기준 일부 시점에서는 -61%로 표시됩니다."],warn:"시총은 확인하지 못했습니다. 상장 유지 요건 미충족 가능성도 있습니다."},
+ZCMD:{why:["12월 4일 급락 원인은 확인하지 못했습니다. 종가 $0.09(-82.31%), 거래량 약 1,557만 주입니다.","올해 주식병합을 4번 했습니다(2월 1대8, 6월 4일 1대31, 6월 25일 1대3, 9월 30일 1대2). 5월과 7월에 각각 500만 달러 공모도 했고, 10월에는 거래정지·뉴스 대기 표시가 있었습니다."],warn:"시총 $5.95M은 10월 21일 값이라 지금과 다릅니다."},
+NXAT:{why:["12월 4일 급락 원인은 확인하지 못했습니다. 종가 $0.44(-48.35%).","K Wave Media에서 사명을 바꿨고(9월 8일), 7월 30일 1대30 주식병합, 10월 5일 Anson 채권·워런트 재조정, 10월 6일 미국 방산기술 회사와 5억 달러 규모 역합병 독점 협상을 발표했습니다. 최종 계약은 확인하지 못했습니다."],warn:"시총 $1.19M은 10월 16일 값입니다."},
+JEM:{why:["12월 4일 급락 원인은 확인하지 못했습니다. 종가 $1.14(-43.56%), 거래량 약 2,100만 주.","11월 30일 종가 $1.85에서 12월 1일 장전에 $3.81까지 올랐다가 12월 4일 $1.14로 내려왔습니다(저장본 기준). IPO 때 시총 $87.8M에서 11월 말 $1.28M까지 줄어든 종목입니다."],warn:"시총은 11월 30일 값입니다."},
+NTHI:{why:["12월 4일 급락 원인은 확인하지 못했습니다. 종가 $1.99(-40.95%), 거래량 약 137만 주.","가장 최근에 확인한 소식은 이스라엘 보건부가 Neo100·Neo212 임상 시작을 승인했다는 것입니다(날짜 확인 못 함)."],warn:"지금 시총을 확인하지 못했습니다. 11월 9일 시총 $92.0M이라는 값만 있어 오래된 값입니다."},
+JAGX:{why:["12월 4일 급등 원인은 찾지 못했습니다.","11월 24일 1대25 주식병합을 시행한 날 +109% 올랐다가 다음 날 장전에서 -18.8%였습니다. 같은 날 자회사 Napo가 crofelemer 제조 검증 배치를 마쳤고, 신약 허가 신청은 2027년 중반이 목표입니다."],warn:"병합 직후라 유통주식이 적어 변동이 큽니다."},
+GOVX:{why:["12월 4일 급등 원인은 찾지 못했습니다.","최근 약 592만 달러를 조달해 엠폭스 백신 3상 자금으로 쓴다는 기사가 있습니다(날짜 확인 못 함)."],warn:"시총이 작아 증자 한 번에 주식 수가 크게 늘 수 있습니다."}};
+Object.assign(MI,{
+FGL:{why:["12월 4일 GlobeNewswire로 '최대 1억 달러 규모 태양광 자산 투자 프로그램(제안)'을 발표했습니다(헤드라인만 확인). 시총 약 $3.3M의 30배에 달하는 금액이지만 제안 단계이고 조달 방식은 확인하지 못했습니다.","장 마감 후에는 약 -15%로 반납했습니다."],warn:"시총에 비해 지나치게 큰 금액의 '제안'은 실행 가능성을 따로 따져야 합니다."},
+DPU:{why:["12월 4일 'AI 지식베이스 소프트웨어 개발 계약'을 발표했으나 계약 금액은 확인하지 못했습니다.","12월 2일에는 DPU-D2 컴패니언 앱 설계 업데이트가 있었습니다."]},
+ELPW:{why:["12월 4일 오전 9시(ET) 연 2,550만 달러 판매 프레임워크 계약 아래 누적 납품 230만 달러를 발표했습니다. 신규 계약이 아니라 기존 계약의 이행 현황입니다."],warn:"올해 공모 3회와 1대45 주식병합이 있었고 계속기업 의문이 명시되어 있습니다."},
+FOFO:{why:["12월 4일 오후 3시(ET) 로봇 학습 데이터 계약 최대 300만 달러(확정 1단계 100만 달러)를 발표했습니다.","12월 2일에는 홍콩 패밀리오피스에 주당 $4.00으로 600만 달러 사모 발행했고, XOX Technology 지분 30% 비구속 MOU도 냈습니다."],warn:"상대방이 OTCQB 기업이고 확정 물량이 작으며 사모 발행으로 주식 수가 늘었습니다."},
+DAVI:{why:["12월 3일 지식재산 포트폴리오 분사(스핀오프) 제안을 발표했습니다(보유주 5주당 신규 4주)."]},
+GOVX:{why:["12월 4일 592만 달러 규모 상향 공모 가격 결정을 발표했고, 공모 직후 종가가 급등했습니다. 공모와 급등의 인과는 확정하지 못했습니다.","12월 2·3일에 변동성 거래정지와 재개가 있었습니다."],warn:"공모로 주식 수가 늘었습니다. 사이트가 표시한 시총이 가격과 맞지 않을 수 있습니다."},
+NCI:{why:["12월 4일 15:09 변동성 거래정지, 15:19 재개가 확인됩니다. 급등 원인 뉴스는 확인하지 못했습니다."]},
+JAGX:{why:["12월 4일 11:06 변동성 거래정지, 11:15 재개가 확인됩니다. 급등 원인 뉴스는 확인하지 못했습니다.","11월 24일 1대25 주식병합 당일 +109%, 이튿날 장전 -18.8%였고, 같은 날 자회사 Napo가 crofelemer 제조 검증 배치를 마쳤습니다(신약 허가 신청은 2027년 중반 목표)."],warn:"병합 직후라 유통주식이 적어 변동이 큽니다."},
+EHGO:{why:["직접 확인된 호재는 없습니다. 12월 1일 케이맨에서 BVI로의 이전 공시와 10월 21일 1대5 주식병합 이력만 확인했습니다. 급등 원인은 확인하지 못했습니다."]},
+SPWR:{why:["12월 4일 급등 원인 뉴스는 확인하지 못했습니다. 11월 16일 1대35 주식병합 발표, 11월 27일 10-Q 지연에 따른 Nasdaq 결함 통지가 있었습니다(모두 12월 1일 이전)."]},
+VAI:{why:["12월 1~4일 해당하는 뉴스를 찾지 못했습니다. 가장 최근은 11월 16일 오하이오 18MW 컴퓨팅센터 인수 완료입니다."]},
+UZX:{why:["12월 1~4일 해당하는 뉴스를 찾지 못했습니다. 원인은 확인하지 못했습니다."]},
+OXBR:{why:["12월 1~4일 해당하는 뉴스를 찾지 못했습니다. 원인은 확인하지 못했습니다."],warn:"시총 값이 사이트마다 달라 정확하지 않을 수 있습니다."},
+BZFD:{why:["12월 1~4일 해당하는 뉴스를 찾지 못했습니다. 가장 최근은 11월 5일 3분기 실적입니다."]},
+PASW:{why:["12월 1~4일 해당하는 뉴스를 찾지 못했습니다. 가장 최근은 11월 4일 특허 매입입니다."]},
+BDRX:{why:["12월 1~4일 해당하는 뉴스를 찾지 못했습니다. 가장 최근은 11월 9일 R&D 업데이트입니다."]},
+BCTX:{why:["12월 3일 약 640만 달러(320만 주, 주당 $2.00) 공모를 가격 결정했고, 전일 시간외에서 약 -37%였습니다(RTTNews). 12월 4일 종가는 $2.29(-28.66%)입니다."],warn:"공모가 부근에서 마감해 공모 물량이 시장에 풀린 영향으로 보이나, 인과는 단정하지 못했습니다."},
+ZCMD:{why:["12월 4일 300만 달러 등록 공모(600만 유닛, 주당 $0.50) 가격 결정을 발표했습니다.","올해 주식병합을 4번(2월 1대8, 6월 1대31, 6월 1대3, 9월 1대2) 했고 5월·7월에도 각각 500만 달러 공모를 했습니다."],warn:"주가가 $0.09로 공모가($0.50)를 크게 밑돌아 상장 유지 요건도 위험합니다."},
+CURV:{why:["12월 3일 3분기 실적에서 매출과 조정 EBITDA가 가이던스에 못 미쳤고 FY26 가이던스를 낮췄습니다(EPS -6센트, 컨센서스 +1센트). 실적 부진·가이던스 하향 후 약 25% 하락했다는 보도(TheFly)가 있습니다."],warn:"시총 약 $161.7M로 시총 조건(1억 달러 미만)을 넘습니다."},
+NXAT:{why:["12월 4일 급락 원인은 확인하지 못했습니다. 11월 17일 Nasdaq 상장폐지 결정 통지를 받았고, 11월 25일 공동 CEO를 선임했습니다(모두 12월 1일 이전).","10월 6일 미국 방산기술 회사와 5억 달러 규모 역합병 독점 협상, 10월 5일 Anson 채권·워런트 재조정, 7월 30일 1대30 주식병합이 있었습니다."],warn:"상장폐지 절차가 진행 중입니다."},
+JEM:{why:["급락 원인 직접 근거는 없습니다. 12월 2~3일 변동성 거래정지가 두 번 있었고, 12월 3일 Lingcrest 의류 공급망 펀드 MOU, 12월 2일 Cheng Media 파일럿 계약 발표가 있었습니다.","11월 30일 종가 $1.85에서 12월 1일 장전 $3.81까지 올랐다가 12월 4일 $1.14로 내려왔습니다(저장본 기준)."]},
+NTHI:{why:["12월 4일 CEO 주주서한이 나왔습니다(최근 주식 매도 관련이라는 요약, TheFly). 12월 3일에는 이스라엘 보건부의 Neo100·Neo212 임상 시작 승인 발표가 있었습니다. 하락과의 직접 인과는 확인하지 못했습니다."]},
+SST:{why:["12월 4일 직전 뉴스는 없고, 약 11월 30일경 NYSE에서 OTCQB로 이전한다는 발표가 있었던 것으로 보입니다(날짜는 상대 표기에서 역산한 추정)."]},
+VBIO:{why:["약 12월 2일경 CDMO 사업(자회사 Velocity Bioworks) 중단·매각 구조조정을 발표한 것으로 보입니다(날짜 추정). 하락과의 인과는 확정하지 못했습니다."]},
+YOUL:{why:["12월 1일 '임베디드 AI 데이터 사업 개시'를 발표했습니다. 12월 4일 하락 원인은 확인하지 못했습니다."]},
+LOOP:{why:["약 12월 2일 Infinite Loop Europe pre-FEED 엔지니어링 계약을 발표했습니다. 12월 4일 하락 원인은 확인하지 못했습니다."]},
+QCLS:{why:["12월 2일경 광학 DAC 개발 시작과 프록시 제출이 있었습니다. 12월 4일 하락 원인은 확인하지 못했습니다."]},
+WTF:{why:["12월 1~4일 해당하는 뉴스를 찾지 못했습니다. 원인은 확인하지 못했습니다."]},
+CETX:{why:["12월 1~4일 해당하는 뉴스를 찾지 못했습니다. 원인은 확인하지 못했습니다."]},
+WFF:{why:["12월 1~4일 해당하는 뉴스를 찾지 못했습니다. 약 5주 전 1대25 주식병합이 있었습니다."]},
+ZYN:{why:["12월 1~4일 해당하는 뉴스를 찾지 못했습니다. 2월 24일 1대80 주식병합이 있었습니다."]},
+CIIT:{why:["12월 1~4일 해당하는 뉴스를 찾지 못했습니다."]},
+BLNE:{why:["12월 1~4일 해당하는 뉴스를 찾지 못했습니다."]},
+CIRC:{why:["12월 1일 TipRanks의 주목 페니스톡 목록에 올랐을 뿐 직접 원인은 확인하지 못했습니다. 재무 구조조정 완료는 11월 말입니다."]},
+NIVF:{why:["12월 1~4일 해당하는 뉴스를 찾지 못했습니다. 11월 27일경 거래정지, 11월 25일 K25.ai 지분 6% 취득이 있었습니다."]},
+NCPL:{why:["12월 1~4일 해당하는 뉴스를 찾지 못했습니다. 11월 9일 Nasdaq 정기보고 준수 기간 연장이 있었습니다."]}
+});
+const mvCard=(m)=>{const i=MI[m.t]||{},d=i.day,tn=turn(m),ok=inRange(m),up=m.pct>0;
+  return `<div class="card"><div class="dt"><div class="tk">${av(m)}<div><h2>${esc(m.t)}</h2><span class="z" style="font-size:13px">${esc(m.name)}</span></div></div><div class="px num">${px(m.price)}</div><div class="ch num ${cls(m.pct)}">${sgn(m.pct)} <span class="z" style="font-weight:500">12/04 마감</span></div></div>
+  ${d?`<div class="bar" style="padding-top:16px"><div class="l num"><span>저가 ${px(d.l)}</span><span>고가 ${px(d.h)}</span></div><div class="t"><span style="width:${((d.c-d.l)/(d.h-d.l)*100).toFixed(0)}%"></span></div><div class="l num" style="margin-top:6px"><span>시가 ${px(d.o)}</span><span>전일 종가 ${px(d.prev)}</span></div></div>`:""}
+  <div class="grid num"><div><small>거래량</small><b>${fv(m.vol)}</b></div><div><small>거래대금</small><b>${money(m.price*m.vol)}</b></div><div><small>시가총액 (사이트 표시)</small><b>${capS(m.cap,m.st)}</b></div><div><small>거래대금 ÷ 시총</small><b class="${tn>5?"wt":""}">${tn==null?"—":tn.toFixed(1)+"배"}</b></div></div>
+  ${ok?"":`<div class="stale" style="margin-top:14px">${known(m)?"시총 조건(1억 달러 미만, 바이오 10억 달러 미만) 밖입니다.":"시총을 확인하지 못해 조건 충족 여부를 알 수 없습니다."}</div>`}
+  <div class="sec">${up?"상승 사유":"하락 사유"}</div><ul class="why">${(i.why||["원인을 확인하지 못했습니다. 아래 Stock Titan 기사에서 직접 확인해 주세요."]).map(x=>`<li><i style="background:var(--mute)"></i><span>${esc(x)}</span></li>`).join("")}${i.warn?`<li><i style="background:var(--warn)"></i><span class="wt">${esc(i.warn)}</span></li>`:""}</ul>
+  <div class="pad20"><p class="note" style="padding:0">${up?"시세와 시총은 stockanalysis.com 12/04 마감 목록 값이고 등락률은 Longbridge 순위와 일치합니다.":"시세는 WallStreetZen 12/04 마감 급락 목록(페이지 날짜 12/05) 값입니다."}${m.x?" 다른 출처와 등락률이 같아 교차 확인했습니다.":up?"":" 이 종목은 다른 출처로 등락률을 맞춰 보지 못했습니다."} 시총의 *는 오래됐거나 정확하지 않은 값입니다. 거래대금÷시총이 5배를 넘으면 한 번 사고판 금액이 회사 가치를 몇 번 넘는다는 뜻이라 변동이 극단적입니다.</p></div></div>`};
+const nCard=t=>{const d=D[t];if(!d)return "";return `<div class="card"><div class="sec">호재 평가 (Claude 판단)</div><div class="pad20"><p style="margin:0 0 8px"><b>${esc(d.h)}</b></p><div class="sqg" style="grid-template-columns:repeat(3,1fr)"><div><small>호재 강도</small><b>${esc(d.news[0])}</b></div><div><small>시총 대비</small><b>${esc(d.c[0])}</b></div><div><small>희석 시총 대비</small><b>${esc(d.f[0])}</b></div></div><p class="note" style="padding:10px 0 0">${esc(d.news[1])}</p><p class="wt" style="font-size:13.5px;margin:8px 0 0">${esc(d.w)}</p><p class="note" style="padding:8px 0 0">시총 ${esc(d.cap)} · 희석 시총 ${esc(d.full)} · 주식수 ${esc(d.sh)}</p></div></div>`};
+const evCards=t=>{const a=EV.concat(DEAL).filter(x=>x.t===t);return a.length?`<div class="card">${a.map(x=>evCard(x)).join("")}</div>`:""};
+
+const FS=/*__FS__*/{};const HX=/*__HX__*/{};
+const nf=x=>x==null||x===""?"—":(x>=1e9?(x/1e9).toFixed(2)+"B":x>=1e6?(x/1e6).toFixed(1)+"M":x>=1e3?Math.round(x/1e3)+"K":String(x));
+const ratio=x=>x==null||x===""?"—":(isNaN(+x)?esc(String(x)):(+x).toFixed(2));
+const mm=x=>x==null||x===""?"—":"$"+(x>=1000?(x/1000).toFixed(2)+"B":(+x).toFixed(1)+"M");
+function chartSvg(h){if(!h||h.length<5||h[h.length-1][0]<"2026-10-01")return "";const W=640,H=190,P=8,n=h.length,cl=h.map(r=>r[1]),mx=Math.max(...cl),mn=Math.min(...cl),vm=Math.max(...h.map(r=>r[2]||0))||1;
+ const X=i=>P+i*(W-2*P)/(n-1),Y=v=>P+(H-70-P)*(1-(v-mn)/((mx-mn)||1));
+ const up=cl[n-1]>=cl[0],col=up?"var(--up)":"var(--down)";
+ const pts=cl.map((v,i)=>X(i).toFixed(1)+","+Y(v).toFixed(1)).join(" ");
+ const bars=h.map((r,i)=>{const bh=(r[2]||0)/vm*48;return `<rect x="${(X(i)-2.5).toFixed(1)}" y="${(H-P-bh).toFixed(1)}" width="5" height="${bh.toFixed(1)}" fill="var(--mute)" opacity=".45"/>`}).join("");
+ return `<div class="pad20"><div class="sec" style="padding-left:0">최근 ${n}거래일 종가·거래량</div><svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="종가 추이"><polyline points="${pts}" fill="none" stroke="${col}" stroke-width="2"/>${bars}<text x="${P}" y="${Y(mx)-3}" font-size="11" fill="var(--mute)">$${mx.toPrecision(3)}</text><text x="${P}" y="${Y(mn)+12}" font-size="11" fill="var(--mute)">$${mn.toPrecision(3)}</text></svg><p class="note" style="padding:4px 0 0">${esc(h[0][0].slice(5))} ~ ${esc(h[n-1][0].slice(5))}. 선은 종가, 아래 막대는 거래량입니다.</p>${h[n-1][0]<"2026-11-25"?`<p class="note wt" style="padding:4px 0 0">이 이력은 저장본이라 최근 거래일까지 이어지지 않습니다. 주식병합 전후 가격이 그대로 섞여 있을 수 있어 해석에 주의하세요.</p>`:""}</div>`}
+function fsCard(t){const f=FS[t],h=HX[t];const u=UNI.get(t),m=MV.get(t);
+ if(!f&&!h)return "";
+ const g=(l,v)=>`<div><small>${l}</small><b>${v}</b></div>`;
+ const sh=f&&f.sh?nf(f.sh):"—";
+ return `<div class="card"><div class="sec">투자 지표</div><div class="grid num">${g("발행 주식수",sh)}${g("시가총액",m?capS(m.cap,m.st):f&&f.cap!=null?mm(f.cap):u?capS(u.cap):"—")}${g("PER",f?ratio(f.pe):"—")}${g("PBR",f?ratio(f.pb):"—")}${g("PSR",f?ratio(f.ps):"—")}${g("ROE",f&&f.roe!=null&&f.roe!==""?(isNaN(+f.roe)?esc(f.roe):(+f.roe).toFixed(1)+"%"):"—")}${g("현금",f?mm(f.cash):"—")}${g("총부채",f?mm(f.debt):"—")}${g("공매도 잔고",f&&f.si?nf(f.si)+(f.sp?` (${(+f.sp).toFixed(1)}%)`:""):"—")}${g("거래량",m?fv(m.vol):h&&h.length?nf(h[h.length-1][2]):"—")}</div>${f&&f.wt?`<div class="pad20" style="padding-top:12px"><p style="margin:0;font-size:13.5px"><b>워런트·희석성 증권</b><br>${esc(f.wt)}</p></div>`:`<div class="pad20" style="padding-top:12px"><p class="note" style="padding:0">워런트 정보는 확인하지 못했습니다.</p></div>`}<div class="pad20" style="padding-top:0"><p class="note" style="padding:0">${f&&f.as?`통계 기준일 ${esc(f.as)}. `:""}${f&&f.sa?`공매도 기준일 ${esc(f.sa)}. `:""}페이지에 표시된 값만 옮겼고 빈 칸(—)은 확인하지 못한 값입니다. 적자 기업은 PER이 '해당없음'입니다.</p></div></div>${chartSvg(h)?`<div class="card">${chartSvg(h)}</div>`:""}`}
+function detailBody(t){
+  t=cleanT(t);
+  const s=S.find(x=>x.t===t);
+  if(s){const f=viewDetail(t);return f.slice(f.indexOf('<main class="pad">')+18,f.lastIndexOf("</main>"))+fsCard(t)+newsCards(t)+nCard(t)+evCards(t)}
+  const m=MV.get(t);
+  const has=m||NX[t]||FEED[t]||SI[t]||D[t]||UNI.has(t)||EV.concat(DEAL).some(x=>x.t===t);
+  const rest=newsCards(t)+nCard(t)+evCards(t)+(has?sqCard(t)+`<div class="card"><div class="sec">최근 기사·공시</div>${feedHTML(t)}</div>`:"");
+  if(!has&&!newsFor(t).length)return `<div class="card"><div class="sec">${esc(t)||"종목"}</div><div class="pad20"><p style="margin:0">이 사이트에 수록되지 않은 종목입니다. 시총이 조건(1억 달러 미만, 바이오 10억 달러 미만) 밖이거나 아직 수집하지 못했습니다.</p>${t?lk(t):""}</div></div>`;
+  return (m?mvCard(m):uniCard(t))+fsCard(t)+rest;
+}
+const allNames=()=>{const m=new Map();UNI.forEach((u,t)=>m.set(t,u.name));S.forEach(s=>m.set(s.t,s.name));MV.forEach((x,t)=>m.set(t,x.name));EV.concat(DEAL).forEach(x=>m.set(x.t,x.n));Object.entries(D).forEach(([t,d])=>m.set(t,d.n));return m};
+const mvRow=(m,i)=>{const tn=turn(m);return `<button class="row${inRange(m)?"":" old"}${m.t===selNow?" sel":""}" data-go="${esc(m.t)}"><span class="rk num">${i+1}</span>${av(m)}<span class="nm"><b>${esc(m.t)} <span class="z" style="font-weight:500;font-size:13px">${esc(m.name)}</span></b><small>거래량 ${fv(m.vol)} · 시총 ${capS(m.cap,m.st)} · <span class="${tn>5?"wt":""}">회전 ${tn==null?"—":tn.toFixed(1)+"배"}</span></small></span><span class="rt num"><b>${px(m.price)}</b><small class="${cls(m.pct)}">${sgn(m.pct)}</small></span></button>`};
+const mvList=dir=>{const L=(dir>0?MVU:MVD).slice().sort((a,b)=>dir*(b.pct-a.pct));return (mvMode==="all"?L:mvMode==="unk"?L.filter(m=>!known(m)):L.filter(inRange)).slice(0,20)};
+function viewMov(dir){
+  const all=dir>0?MVU:MVD,arr=mvList(dir),ok=all.filter(inRange).length,unk=all.filter(m=>!known(m)).length;
+  const seg=`<div class="seg" role="group" aria-label="범위"><button data-all="ok" aria-pressed="${mvMode==="ok"}">조건 충족 ${ok}</button>${unk?`<button data-all="unk" aria-pressed="${mvMode==="unk"}">시총 미확인 ${unk}</button>`:""}<button data-all="all" aria-pressed="${mvMode==="all"}">전체 ${all.length}</button></div>`;
+  const sub=dir>0?`2026-12-04 마감 기준 상승률 상위 20개입니다. 등락률은 두 출처에서 일치합니다.`:`2026-12-04 마감 기준 하락률 상위 20개입니다.`;
+  return `<section class="hero"><h1>${dir>0?"상승률 상위 20 <br>소형주":"하락률 상위 20 <br>소형주"}</h1><p>${sub}</p></section><div class="card">${arr.length?arr.map((m,i)=>mvRow(m,i)).join(""):`<div class="empty">표시할 종목이 없습니다.</div>`}</div><p class="note">조건: 시총 1억 달러 미만, 바이오는 10억 달러 미만. 시총은 사이트 표시값이고 *는 오래됐거나 부정확한 값입니다. 시총을 확인하지 못한 종목은 조건 충족 여부를 모르므로 따로 모았습니다. 회전은 거래대금÷시총입니다. 순위는 상위 20개까지만 표시합니다.</p>`}
+
+const RK=/*__RK__*/{vol:[],val:[],risk:[]};
+const bigM=x=>x==null||x===""?"—":(+x>=1000?(x/1000).toFixed(2)+"B":(+x).toFixed(1)+"M");
+const volS=x=>x==null||x===""?"—":(x>=1e6?(x/1e6).toFixed(1)+"M":x>=1e3?Math.round(x/1e3)+"K":String(x));
+function rkRow(r,i,key){const big=key==="vol"?"거래량 "+volS(r.v):"거래대금 $"+bigM(r.v);
+ return `<button class="row${r.t===selNow?" sel":""}" data-go="${esc(r.t)}"><span class="rk num">${i+1}</span>${av({t:r.t})}<span class="nm"><b>${esc(r.t)} <span class="z" style="font-weight:500;font-size:13px">${esc(r.n||"")}</span></b><small>${big}${r.cap?` · 시총 ${capS(r.cap)}`:""}</small></span><span class="rt num"><b>${r.p!=null?px(r.p):"—"}</b><small class="${cls(r.pct)}">${r.pct!=null?sgn(r.pct):""}</small></span></button>`}
+function viewRank(key){const L=RK[key]||[];const nm=key==="vol"?"거래량":"거래대금";
+ return `<section class="hero"><h1>${nm} 상위 <br>소형주</h1><p>2026-12-04 정규장 기준 나스닥 소형주(시총 10억 달러 미만) ${nm} 순위입니다. 시총이 확인되지 않은 종목은 시총을 비워 두었습니다.</p></section><div class="card">${L.length?L.map((r,i)=>rkRow(r,i,key)).join(""):`<div class="empty">확인된 자료가 없습니다.</div>`}</div><p class="note">출처가 공개한 순위를 그대로 옮겼으며, 거래대금은 종가×거래량으로 계산한 값이 섞여 있습니다. 거래량과 거래대금이 큰 종목은 주가가 급변할 위험도 큽니다.</p>`}
+const RKC={"상폐확정":"s0","파산":"s0","상장요건미달":"s1","계속기업의문":"s1","희석":"s2"};
+function viewRisk(dil){const L=(RK.risk||[]).filter(r=>dil?r.c==="희석":r.c!=="희석");
+ const cats=[...new Set(L.map(r=>r.c))];
+ return `<section class="hero"><h1>${dil?"주식 희석 위험이 큰<br>종목":"상장폐지·퇴출 위험<br>종목"}</h1><p>${dil?"공모·ATM·전환사채·워런트·반복 주식병합으로 주식 수가 늘어나는 종목입니다.":"상장폐지 결정, 요건 미달 통지, 파산보호, 계속기업 의문이 공시된 종목입니다."} 11월 15일~12월 6일 확인분 ${L.length}건.</p></section>${cats.map(c=>`<div class="card"><div class="group"><span>${esc(c)}</span><span>${L.filter(r=>r.c===c).length}</span></div>${L.filter(r=>r.c===c).map(r=>`<div class="fd"><div class="m"><span class="kd">${esc(r.d||"날짜 미확인")}</span><span class="im">위험 ${esc(r.lv||"")}</span></div><b>${r.t?`<a href="#s-${esc(r.t)}" style="text-decoration:none">${esc(r.t)}</a>`:"티커 미확인"} <span class="z" style="font-weight:500">${esc(r.n||"")}</span></b><p>${esc(r.s)}</p>${r.u?`<p class="lk"><a href="${esc(r.u)}" target="_blank" rel="noopener">원문</a></p>`:""}</div>`).join("")}</div>`).join("")||`<div class="card"><div class="empty">확인된 자료가 없습니다.</div></div>`}<p class="note">공시·보도자료에서 확인한 사실만 옮겼고, 위험도는 수집 당시 판단입니다. 목록에 없다고 안전하다는 뜻은 아닙니다. 투자 판단의 근거로 단독 사용하지 마세요.</p>`}
+const firstOf=tab=>(tab==="vol"||tab==="val")?(RK[tab][0]||{}).t:tab==="acc"?(ordered(S,s=>s.a.score,1)[0]||{}).t:(mvList(tab==="up"?1:-1)[0]||{}).t;
+
+
+const NEWS24=/*__NEWS24__*/[];
+const NEWS7=/*__NEWS7__*/[];
+const UNI=new Map((/*__UNI__*/[]).map(r=>[r[0],{t:r[0],name:r[1],cap:r[2],price:r[3],bio:r[4]==="b",asof:r[5]}]));
+const GR={S:["매우 큼","s3"],A:["큼","s3"],B:["보통","s2"],C:["약함","s1"],D:["호재 아님","s0"]};
+const GO={S:0,A:1,B:2,C:3,D:4};
+const cleanT=x=>String(x||"").toUpperCase().replace(/[^A-Z0-9.\-]/g,"").slice(0,10);
+const newsCard=(n,i)=>{const g=GR[n.g]||GR.C;return `<div class="nws"><div class="tp"><span class="rk num" style="width:22px">${i==null?"":i+1}</span>${av(n)}<div style="min-width:0"><b>${esc(n.t)}</b> <span class="z">${esc(n.name)}</span><div class="cp" style="font-size:12.5px;color:var(--mute)">${esc(n.cap||"시총 미확인")} · ${esc(n.when||"")}</div></div><span class="pill ${g[1]}" style="margin:0 0 0 auto;flex:none">${g[0]}</span></div><p><b>${esc(n.h)}</b></p>${n.fig?`<p class="m">${esc(n.fig)}</p>`:""}<p>${esc(n.why)}</p>${n.risk?`<p class="w">${esc(n.risk)}</p>`:""}${n.ret?`<p class="m">발표 후 주가: ${esc(n.ret)}</p>`:""}<p class="lk"><a href="#s-${esc(cleanT(n.t))}" style="text-decoration:none">종목 정보</a>${n.src&&/^https:\/\//.test(n.src)?`<a href="${esc(n.src)}" target="_blank" rel="noopener">원문</a>`:""}</p></div>`};
+const newsFor=t=>NEWS24.map(n=>[n,"24시간"]).concat(NEWS7.map(n=>[n,"1주일"])).filter(([n])=>n.t===t);
+const newsCards=t=>{const a=newsFor(t);return a.length?`<div class="card"><div class="sec">최근 호재 평가 (Claude 판단)</div>${a.map(([n,k])=>newsCard(n,null)).join("")}</div>`:""};
+const uniCard=t=>{const u=UNI.get(t);if(!u)return "";const ok=u.cap<1000;return `<div class="card"><div class="dt"><div class="tk">${av(u)}<div><h2>${esc(u.t)}</h2><span class="z" style="font-size:13px">${esc(u.name)}</span></div></div>${u.price!=null?`<div class="px num">${px(u.price)}</div>`:""}</div><div class="grid num"><div><small>시가총액</small><b>${capS(u.cap)}</b></div><div><small>분류</small><b>${u.bio?"바이오·제약":"일반"}</b></div><div><small>시총 조건</small><b>${ok?"충족":"초과"}</b></div><div><small>기준일</small><b>${esc(u.asof||"미확인")}</b></div></div><div class="pad20" style="padding-top:12px"><p class="note" style="padding:0">시총과 주가는 저장된 목록 값이라 현재와 다를 수 있습니다. 기사와 공시는 아래 링크에서 확인하세요.</p>${lk(u.t)}</div></div>`};
+
+const VIEWS={};
+function viewNews(){
+  const seg=`<div class="seg" role="group" aria-label="기간">${[["24","24시간 이내",NEWS24.length],["7","1주일 이내",NEWS7.length],["eval","정밀 평가",order.length]].map(([k,n,c])=>`<button data-sub="${k}" aria-pressed="${newsSub===k}">${n} ${c}</button>`).join("")}</div>`;
+  const srt=a=>a.map((n,i)=>[n,i]).sort((x,y)=>(GO[x[0].g]-GO[y[0].g])||(x[1]-y[1])).map(x=>x[0]);
+  let body;
+  if(newsSub==="eval")body=order.map(t=>nCard(t)).join("")+`<p class="note">LINK, MBRX, CODX는 희석 주식까지 반영한 시총과 대조해 따로 평가했습니다. 순위와 등급은 공식이 아니라 Claude의 판단입니다.</p>`;
+  else{const L=srt(newsSub==="7"?NEWS7:NEWS24);
+    body=L.length?`<div class="card">${L.map((n,i)=>newsCard(n,i)).join("")}</div>`:`<div class="card empty">해당 기간에 확인된 호재가 없습니다.</div>`;
+    body+=`<p class="note">${newsSub==="7"?"2026-11-30(월)부터 12-04(금) 장 마감까지 발표된 소식입니다.":"주말이라 12-04(금) 장 마감 이후부터 현재까지 발표된 소식을 담았습니다."} 등급은 회사 규모에 견준 Claude의 판단이며(예: 시총 대비 계약 규모, 인수 프리미엄, 희석 위험), 통계로 검증한 값이 아닙니다. 원문을 읽고 판단했으나 다른 출처로 모두 교차 확인하지는 못했습니다.</p>`}
+  return `<section class="hero"><h1>호재 평가</h1><p>시총 1억 달러 미만(바이오 10억 달러 미만) 나스닥 종목의 공시·보도자료를 회사 규모에 견주어 평가했습니다.</p></section>${seg}${body}`;
+}
+let newsSub="24";
+function viewMine(){
+  const list=mine.length?`<div class="card"><div class="group"><span>내가 추가한 종목</span><span>${mine.length}</span></div>${mine.map(m=>`<div class="row" style="grid-template-columns:42px minmax(0,1fr) auto"><span class="av" style="--h:${hue(m.t)}">${esc(m.t.slice(0,3))}</span><span class="nm"><b>${esc(m.t)}</b><small>${esc(m.name||"")}</small></span><button class="chip" data-del="${esc(m.t)}">삭제</button></div>`).join("")}</div>`:"";
+  return `<section class="hero"><h1>보유한 일봉으로<br>직접 분석</h1><p>증권사 앱이나 사이트에서 내려받은 일봉을 붙여 넣으면 동일한 방식으로 점수를 산출합니다.</p></section>
+  <form class="card" id="f" style="padding:4px 20px 20px"><label for="ft">티커</label><input id="ft" maxlength="8" required placeholder="예: ABCD" autocomplete="off"><label for="fn">이름 (선택)</label><input id="fn" maxlength="40" autocomplete="off"><label for="fr">일봉 (한 줄에 하루: 날짜 시가 고가 저가 종가 거래량)</label><textarea id="fr" required placeholder="2026-12-04,1.54,1.61,1.45,1.46,51341&#10;2026-12-03,1.45,1.55,1.32,1.53,154661"></textarea><p class="note">날짜는 YYYY-MM-DD, 구분은 쉼표·탭·| 모두 됩니다. 최소 25일이 필요하고 40~60일을 권합니다. 거래량에 쉼표(1,234)를 넣지 마세요.</p><button class="btn" type="submit">분석하고 목록에 추가</button><p id="fm" class="note" aria-live="polite"></p></form>${list}`;
+}
+function viewDetail(t){
+  const s=S.find(x=>x.t===t);if(!s)return `<main class="pad"><a class="back" href="#acc">← 목록</a><div class="card empty">종목을 찾을 수 없습니다.</div></main>`;
+  const a=s.a,l=a.last,m=a.m;
+  const parts=[["매수 압력 (종가 위치 × 거래량)",a.parts.A,30],["상승일 거래량 비중",a.parts.B,25],["변동폭 축소",a.parts.C,20],["거래량 증가",a.parts.E,15],["저점 상승",a.parts.D,10]];
+  const col={good:"var(--up)",bad:"var(--down)",warn:"var(--warn)",mute:"var(--mute)"};
+  const circ=2*Math.PI*36;
+  return `<div class="pad"><a class="back" href="#acc">← 목록</a></div><main class="pad"><div class="card"><div class="dt"><div class="tk">${av(s)}<div><h2>${esc(s.t)}</h2><span class="z" style="font-size:13px">${esc(s.name)}</span></div></div><div class="px num">${px(l.c)}</div><div class="ch num ${cls(m.ret1)}">${sgn(m.ret1)} <span class="z" style="font-weight:500">${md(l.d)} 기준</span></div></div>
+  <div class="ohlc num" id="oh">차트를 선택하면 일자별 시세가 표시됩니다</div><div class="chartwrap" id="ch"></div>
+  <div class="wk"><button data-n="30" aria-pressed="${dn==30}">30일</button><button data-n="50" aria-pressed="${dn==50}">전체</button></div></div>
+  <div class="card">${s.fresh?"":`<div style="height:16px"></div><div class="stale">이 종목의 가장 최근 일봉은 ${s.age}일 전(${l.d})입니다. 현재 상태와 다를 수 있습니다.</div>`}
+  <div class="sc"><div class="ring"><svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="36" fill="none" stroke="var(--chip)" stroke-width="8"/><circle cx="42" cy="42" r="36" fill="none" stroke="${lvl(a.score)>=2?"var(--up)":lvl(a.score)==1?"var(--mute)":"var(--down)"}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${(circ*a.score/100).toFixed(1)} ${circ.toFixed(1)}"/></svg><b class="num">${a.score}</b></div><div><h3>${a.label}</h3><p>최근 20거래일 일봉으로 계산한 100점 만점 점수</p></div></div>
+  <div class="sec" style="padding-top:0">판단 근거</div><ul class="why">${a.tags.length?a.tags.map(([k,x])=>`<li><i style="background:${col[k]}"></i><span>${esc(x)}</span></li>`).join(""):'<li><span>뚜렷한 특징이 없습니다.</span></li>'}</ul>
+  <div class="sec">점수 구성</div>${parts.map(([n,v,mx])=>`<div class="bar"><div class="l"><span>${n}</span><span class="num">${v.toFixed(0)} / ${mx}</span></div><div class="t"><span style="width:${v/mx*100}%"></span></div></div>`).join("")}${a.parts.pen?`<div class="bar"><div class="l"><span>감점</span><span class="num d">${a.parts.pen}</span></div></div>`:""}
+  <div class="grid num"><div><small>5일 등락</small><b class="${cls(m.ret5)}">${sgn(m.ret5)}</b></div><div><small>20일 등락</small><b class="${cls(m.ret20)}">${sgn(m.ret20)}</b></div><div><small>일평균 거래대금(20일)</small><b>${money(m.dollarVol)}</b></div><div><small>당일 거래량</small><b>평균의 ${m.volRatio1.toFixed(1)}배</b></div><div><small>시가총액</small><b>${esc(s.cap)}</b></div><div><small>20일 변동폭</small><b>${m.range20.toFixed(0)}%</b></div></div>
+  <div class="pad20" style="padding-top:14px"><p class="note" style="padding:0">일봉 거래량과 가격만으로 계산한 규칙 기반 점수입니다. 호가·체결 내역이나 보유자 정보는 보지 않으므로 세력이 있다는 증거가 아니라, 그런 흐름과 비슷한 모양이라는 뜻입니다. ${s.src?`<a href="${s.src}" target="_blank" rel="noopener">자료 출처</a>`:""}</p></div></div>${sqCard(s.t)}<div class="card"><div class="sec">최근 기사·공시</div>${feedHTML(s.t)}</div></main>`;
+}
+let dn=50;
+function chartSVG(rows,ma,n){
+  const R=rows.slice(-n),M=ma.slice(-n),W=360,H=262,pl=6,pr=48,top=8,ph=156,vt=186,vh=48;
+  const hi0=Math.max(...R.map(r=>r.h)),lo0=Math.min(...R.map(r=>r.l)),pd=(hi0-lo0)*.07||hi0*.03,hi=hi0+pd,lo=lo0-pd;
+  const y=p=>top+(hi-p)/(hi-lo)*ph,bw=(W-pl-pr)/R.length,cx=i=>pl+bw*(i+.5);
+  const vs=[...R.map(r=>r.v)].sort((a,b)=>a-b),vcap=Math.max(vs[vs.length>>1]*5,1),vm=Math.min(Math.max(...R.map(r=>r.v)),vcap);
+  let g="",c="",v="",ml="";
+  for(let k=0;k<=3;k++){const p=lo+(hi-lo)*k/3,yy=y(p);g+=`<line x1="${pl}" x2="${W-pr}" y1="${yy.toFixed(1)}" y2="${yy.toFixed(1)}" stroke="var(--line)" stroke-width="1"/><text x="${W-pr+5}" y="${(yy+3.5).toFixed(1)}" font-size="10" fill="var(--mute)">${p>=1?p.toFixed(2):p.toFixed(3)}</text>`}
+  R.forEach((r,i)=>{const up=r.c>=r.o,k=up?"var(--up)":"var(--down)",x=cx(i),bt=y(Math.max(r.o,r.c)),bh=Math.max(1,Math.abs(y(r.o)-y(r.c)));
+    c+=`<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${y(r.h).toFixed(1)}" y2="${y(r.l).toFixed(1)}" stroke="${k}" stroke-width="1"/><rect x="${(x-bw*.32).toFixed(1)}" y="${bt.toFixed(1)}" width="${(bw*.64).toFixed(1)}" height="${bh.toFixed(1)}" fill="${k}"/>`;
+    const vh2=Math.min(r.v,vcap)/vm*vh;v+=`<rect x="${(x-bw*.32).toFixed(1)}" y="${(vt+vh-vh2).toFixed(1)}" width="${(bw*.64).toFixed(1)}" height="${vh2.toFixed(1)}" fill="${k}" opacity=".5"/>`});
+  const pts=M.map((q,i)=>q==null?null:`${cx(i).toFixed(1)},${y(q).toFixed(1)}`).filter(Boolean);
+  if(pts.length>1)ml=`<polyline points="${pts.join(" ")}" fill="none" stroke="var(--warn)" stroke-width="1.4" opacity=".9"/>`;
+  const lab=[0,R.length>>1,R.length-1].map((i,k)=>`<text x="${cx(i).toFixed(1)}" y="${H-6}" font-size="10" fill="var(--mute)" text-anchor="${k==0?"start":k==2?"end":"middle"}">${md(R[i].d)}</text>`).join("");
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${n}일 일봉 차트"><text x="${pl}" y="${vt-4}" font-size="9.5" fill="var(--mute)">거래량 (이상치는 잘라서 표시)</text>${g}${v}${c}${ml}${lab}<line id="xh" y1="${top}" y2="${vt+vh}" stroke="var(--mute)" stroke-dasharray="3 3" visibility="hidden"/><rect id="hv" x="0" y="0" width="${W}" height="${H}" fill="transparent"/></svg>`;
+}
+function mountChart(s){
+  const box=$("#ch");if(!box)return;const n=Math.min(dn,s.rows.length);
+  box.innerHTML=chartSVG(s.rows,s.a.ma,n);
+  const svg=box.querySelector("svg"),R=s.rows.slice(-n),W=360,pl=6,pr=48,bw=(W-pl-pr)/R.length;
+  const show=e=>{const b=svg.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*W,i=Math.max(0,Math.min(R.length-1,Math.floor((x-pl)/bw))),r=R[i],xh=svg.querySelector("#xh");
+    xh.setAttribute("x1",pl+bw*(i+.5));xh.setAttribute("x2",pl+bw*(i+.5));xh.setAttribute("visibility","visible");
+    $("#oh").textContent=`${r.d}  시 ${r.o}  고 ${r.h}  저 ${r.l}  종 ${r.c}  거래량 ${r.v.toLocaleString()}`};
+  svg.addEventListener("pointermove",show);svg.addEventListener("pointerdown",show);
+}
+function route(){
+  const h=location.hash.slice(1)||"up",isDet=h.startsWith("s-");
+  const tab=isDet?curTab:(TABS.some(x=>x[0]===h)?h:"up");
+  if(!isDet){curTab=tab;if(MK.some(x=>x[0]===tab))mkLast=tab}
+  const canSplit=["up","down","acc","vol","val"].includes(tab),split=canSplit&&innerWidth>=980;
+  if(isDet&&!split){const tk=cleanT(h.slice(2));selNow=tk;const s=S.find(x=>x.t===tk);
+    $("#app").className="app";$("#app").innerHTML=`<div class="pad"><a class="back" href="#${curTab}">← 목록</a></div><main class="pad">${detailBody(tk)}</main>`;if(s)mountChart(s);window.scrollTo(0,0);return}
+  selNow=split?(isDet?cleanT(h.slice(2)):firstOf(tab)||""):"";
+  let inner=tab==="vol"||tab==="val"?viewRank(tab):tab==="risk"?viewRisk(0):tab==="dil"?viewRisk(1):tab==="acc"?viewAcc():tab==="up"?viewMov(1):tab==="down"?viewMov(-1):tab==="news"?viewNews():tab==="ev"?viewEv():tab==="mna"?viewDeal():tab==="sq"?viewSq():viewMine();
+  if(split)inner=`<div class="split"><div>${inner}</div><aside class="pane" aria-label="종목 상세">${selNow?detailBody(selNow):""}</aside></div>`;
+  const y=scrollY;
+  $("#app").className="app"+(split?" w":innerWidth>=760?" m":"");
+  $("#app").innerHTML=shell(tab,inner);
+  const s=S.find(x=>x.t===selNow);if(split&&s)mountChart(s);
+  if(isDet)scrollTo(0,y);
+}
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-go],[data-rng],[data-sub],[data-n],[data-del],[data-all]");if(!t)return;
+  if(t.dataset.go){location.hash="s-"+t.dataset.go;return}
+  if(t.dataset.all!==undefined){mvMode=t.dataset.all;const y=scrollY;route();scrollTo(0,y);return}
+  if(t.dataset.rng){rng=t.dataset.rng;const y=scrollY;route();scrollTo(0,y);return}
+  if(t.dataset.sub){newsSub=t.dataset.sub;const y=scrollY;route();scrollTo(0,y);return}
+  if(t.dataset.n){dn=+t.dataset.n;const s=S.find(x=>x.t===selNow);document.querySelectorAll(".wk button").forEach(b=>b.setAttribute("aria-pressed",b===t));mountChart(s);return}
+  if(t.dataset.del){mine=mine.filter(m=>m.t!==t.dataset.del);save("mine",mine);build();route()}
+});
+document.addEventListener("submit",e=>{
+  if(e.target.id!=="f")return;e.preventDefault();
+  const t=$("#ft").value.trim().toUpperCase().replace(/[^A-Z0-9.]/g,""),txt=$("#fr").value,rows=parseRows(txt),fm=$("#fm");
+  if(!t){fm.textContent="티커를 입력해 주세요.";return}
+  if(rows.length<25){fm.textContent=`읽은 일봉이 ${rows.length}일입니다. 형식을 확인하고 최소 25일을 넣어 주세요.`;return}
+  mine=mine.filter(m=>m.t!==t);mine.push({t,name:$("#fn").value.trim(),rows:txt});save("mine",mine);build();location.hash="s-"+t;
+});
+document.addEventListener("input",e=>{if(e.target.id!=="q")return;const v=e.target.value.trim().toLowerCase(),box=$("#qr");if(!v){box.hidden=true;return}
+  const hits=[...allNames()].filter(([t,n])=>t.toLowerCase().includes(v)||n.toLowerCase().includes(v)).slice(0,8);
+  box.innerHTML=hits.length?hits.map(([t,n])=>`<button data-go="${esc(t)}"><b>${esc(t)}</b> <span class="z">${esc(n)}</span></button>`).join(""):`<p class="note">일치하는 종목이 없습니다. 티커를 입력하고 Enter를 누르면 외부 링크를 열 수 있는 화면으로 이동합니다.</p>`;box.hidden=false});
+let rz=0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(document.activeElement&&document.activeElement.id==="q")return;route()},200)});
+document.addEventListener("keydown",e=>{if(e.target.id!=="q"||e.key!=="Enter")return;const v=cleanT(e.target.value),all=allNames();
+  if(!v)return;if(all.has(v)){location.hash="s-"+v;return}
+  const q=e.target.value.trim().toLowerCase(),hit=[...all].find(([k,n])=>k.toLowerCase().includes(q)||n.toLowerCase().includes(q));
+  location.hash="s-"+(hit?hit[0]:v)});
+addEventListener("hashchange",route);
+build();route();
+})();
+</script>
