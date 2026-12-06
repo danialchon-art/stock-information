@@ -34,6 +34,14 @@ a{color:var(--acc)}
 .card{background:var(--card);border-radius:20px;box-shadow:var(--shadow);margin-bottom:12px;overflow:hidden}
 .group{padding:18px 20px 6px;font-size:13px;font-weight:700;color:var(--mute);display:flex;justify-content:space-between;gap:8px}
 .row{display:grid;grid-template-columns:22px 42px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;padding:13px 20px;text-align:left}
+
+/* 컴팩트 */
+.row{padding:8px 14px;gap:10px;grid-template-columns:20px 32px minmax(0,1fr) auto}
+.av{width:32px;height:32px;font-size:11px}
+.nm b,.rt b{font-size:14px}.nm small{font-size:11.5px}.rt small{font-size:12px}
+.hero{padding-top:8px;padding-bottom:6px}.hero h1{font-size:19px}.hero p{font-size:12.5px;margin-top:3px}
+.card{border-radius:14px;margin-bottom:8px}.group{padding:12px 14px 4px}
+.chip{padding:6px 12px;font-size:13px}.seg{margin-bottom:8px}.seg button{padding:6px 4px;font-size:13px}
 .row+.row{border-top:1px solid var(--line)}
 .row:active{background:var(--bg)}
 .row.old{opacity:.62}
@@ -648,8 +656,47 @@ const DEAL=[
  g:["현금이 2027년 1분기까지만 버틸 수준이라 회사가 매각 등 대안을 검토 중입니다.","자금이 급한 회사의 매각은 주가를 올리는 호재가 아니라 역합병·청산 수준일 때가 많습니다."],
  r:"발표가 나와도 주주 몫이 작을 수 있습니다.",p:["1분기 안에 발표될 확률",40],s:[["Stock Titan","https://www.stocktitan.net/news/LGVN/"]]}];
 const DEALX="INV, EHSI, RNAZ도 매각을 검토 중이라는 공시만 확인했습니다. 시총과 근거를 확인하지 못해 확률은 매기지 않았습니다.";
+
+const FDA=[
+["12-12","VNDA","imsidolimab","전신 농포성 건선","PDUFA","토요일. 파트너 ANAB"],
+["12-12","ANAB","imsidolimab(로열티)","전신 농포성 건선","PDUFA","Vanda가 BLA 보유"],
+["12-17","CORT","relacorilant(재제출)","쿠싱증후군","PDUFA",""],
+["12-18","CAMX.ST","CAM2029","말단비대증","PDUFA","스톡홀름 상장"],
+["12-19","HNSA.ST","imlifidase","신장이식 전 탈감작","PDUFA","가속승인 신청"],
+["12-22","MLYS","lorundrostat","고혈압","PDUFA",""],
+["12-23","ACLX","anito-cel","다발골수종","PDUFA","Gilead 공동"],
+["12-23","GILD","anito-cel","다발골수종","PDUFA","ACLX 파트너"],
+["12-27","VTRS","MR-107A-02","급성통증","PDUFA","일요일"],
+["12-27","PRAX","relutrigine","SCN2A/8A 뇌병증","PDUFA","3개월 연장분"],
+["12-30","COGT","bezuclastinib","비진행성 전신비만세포증","PDUFA","GIST는 11/24 승인"],
+["12월 중","ALVO","AVT05","골리무맙 바이오시밀러","PDUFA","정확한 날짜 미확인"],
+["12월 중","NVO","CagriSema","비만","PDUFA","정확한 날짜 미확인"],
+["12월 중","IMUX","vidofludimus","다발성경화증 3상","임상결과","회사 안내, 일자 없음"],
+["01-06","IBRX","ANKTIVA+BCG","방광암(적응증 미확인)","PDUFA",""],
+["01-21","DYN","DYNE-251","뒤셴 근이영양증","PDUFA","출처 기사 제목은 1/27"],
+["01-28","INSM","Arikayce","MAC 폐질환 확대","PDUFA","우선심사"],
+["01-29","PRAX","ulixacaltamide","본태성 떨림","PDUFA",""],
+["01-30","PHAR","Joenja 저용량","소아 APDS","PDUFA","우선심사"],
+["02-01","AGIO","mitapivat","겸상적혈구병","PDUFA","목표일 연장"],
+["02-04","BBIO","infigratinib","소아 연골무형성증","PDUFA","우선심사"],
+["02-07","VSTM","avutometinib+defactinib","적응증 미확인","PDUFA","우선심사"],
+["02-12","BLTE","tinlarebant","스타르가르트병","PDUFA","우선심사"],
+["02-23","ARQT","Zoryve 크림","영유아 아토피피부염","PDUFA",""],
+["02-27","CGEM","zipalertinib","EGFR ex20 폐암","PDUFA","파트너 Taiho"],
+["02-28","BMRN","Voxzogo","소아 연골무형성증","PDUFA","정식승인 전환"],
+["02-28","SRPT","Amondys45/Vyondys53","뒤셴 근이영양증","PDUFA","정식승인 전환"],
+["02-28","PVLA","QTORIN","미세낭성 림프관기형","PDUFA","우선심사"],
+["02-28","VRTX","povetacicept","IgA 신병증","PDUFA","11/30 연장됨"],
+["02-28","ZLAB","povetacicept","IgA 신병증","PDUFA","VRTX 파트너"]
+];
+const FDAR=[
+["12-04","ALVO","AVT06(Eylea 바이오시밀러)","승인"],["12-03","BIIB","litifilimab 3상","피부루푸스 달성·전신루푸스 미달"],
+["12-02","ARGX","empasiprubart 3상","1차 평가변수 충족"],["12-03","INCY","povorcitinib 3상","1차 평가변수 충족"],
+["11-30","ZBIO","obexelimab 2상","전신루푸스 실패"],["11-30","CHRS","Loqtorzi","제조시설 승인"]
+];
+const fdaRow=r=>`<div class="cand"><b class="t">${r[0]}</b> <a href="#s-${r[1].replace(/\..*/,"")}" style="font-weight:700;text-decoration:none">${esc(r[1])}</a> <span class="z">${esc(r[2])} · ${esc(r[3])}</span> <span class="kd">${esc(r[4])}</span>${r[5]?`<p>${esc(r[5])}</p>`:""}</div>`;
 const evCard=(x,mode)=>`<div class="ev"><div class="hd"><span class="av" style="--h:${hue(x.t)}">${x.t.slice(0,3)}</span><div><b>${x.t}</b> <span class="z">${esc(x.n)}</span></div><span class="dd">${esc(x.d)}</span></div><p style="margin:10px 0 0"><span class="kd">${esc(x.k)}</span></p><h3>${esc(x.h)}</h3><p class="cp">${esc(x.cap)}</p><p><b>근거</b></p><ul>${x.g.map(g=>`<li>${esc(g)}</li>`).join("")}</ul>${pb(x.p[0]+" (Claude 추정)",x.p[1])}<p class="rk2">${esc(x.r)}</p>${srcs(x.s)}${S.some(s=>s.t===x.t)?`<p class="lk"><a href="#s-${x.t}" style="text-decoration:none">차트와 매집 점수 보기 →</a></p>`:""}</div>`;
-function viewEv(){return `<section class="hero"><h1>임상·FDA 일정</h1><p>시총 1억 달러 미만, 바이오는 10억 달러 미만. 확률은 근거를 달아 Claude가 추정한 값입니다.</p></section><div class="card">${EV.map(x=>evCard(x)).join("")}</div><div class="card"><div class="group"><span>12월 FDA 일정 중 제외한 종목</span><span>${EVX.length}</span></div>${EVX.map(([t,h,w])=>`<div class="cand"><b class="t">${t}</b> <span class="z">${esc(h)}</span><p>${esc(w)}</p></div>`).join("")}</div><p class="note">확률은 통계로 검증한 값이 아니라, 공개된 자료와 일반적인 성공률을 바탕으로 한 판단입니다. 일정은 회사 발표나 제3자 캘린더이며 바뀔 수 있습니다. 12월 12일 이후 일정은 조회 시점에 이미 지났을 수 있으니 결과를 직접 확인하세요. 시총 10억 달러 미만 바이오를 전부 훑지는 못했고, 12월 FDA 캘린더와 앞서 본 종목에서 뽑았습니다.</p>`}
+function viewEv(){return `<section class="hero"><h1>임상·FDA 일정</h1><p>FDA 일정은 시총과 무관하게 모두 실었습니다. 아래 정밀 평가는 시총 조건에 맞는 종목이고 확률은 Claude의 추정입니다.</p></section><div class="card">${EV.map(x=>evCard(x)).join("")}</div><div class="card"><div class="group"><span>FDA·임상 전체 일정 (시총 무관)</span><span>${FDA.length}</span></div>${FDA.map(fdaRow).join("")}</div><div class="card"><div class="group"><span>최근 결과 (11/30~12/04)</span><span>${FDAR.length}</span></div>${FDAR.map(r=>`<div class="cand"><b class="t">${r[0]}</b> <b>${esc(r[1])}</b> <span class="z">${esc(r[2])} · ${esc(r[3])}</span></div>`).join("")}</div><div class="card"><div class="group"><span>12월 FDA 일정 중 제외한 종목</span><span>${EVX.length}</span></div>${EVX.map(([t,h,w])=>`<div class="cand"><b class="t">${t}</b> <span class="z">${esc(h)}</span><p>${esc(w)}</p></div>`).join("")}</div><p class="note">확률은 통계로 검증한 값이 아니라, 공개된 자료와 일반적인 성공률을 바탕으로 한 판단입니다. FDA 전체 일정은 Merlin·BiopharmaWatch·RTTNews 등 제3자 캘린더 저장본(12/05~06)이며 시총은 확인하지 않았고 회사 보도자료로 개별 재확인하지 못했습니다. 일정은 회사 발표나 제3자 캘린더이며 바뀔 수 있습니다. 12월 12일 이후 일정은 조회 시점에 이미 지났을 수 있으니 결과를 직접 확인하세요. 시총 10억 달러 미만 바이오를 전부 훑지는 못했고, 12월 FDA 캘린더와 앞서 본 종목에서 뽑았습니다.</p>`}
 function viewDeal(){return `<section class="hero"><h1>합병·인수</h1><p>체결된 거래의 완료 확률과 발표가 예상되는 종목을 구분해 정리했습니다.</p></section><div class="card"><div class="group"><span>체결·진행 중</span><span>${DEAL.filter(x=>x.k!=="예상").length}</span></div>${DEAL.filter(x=>x.k!=="예상").map(x=>evCard(x)).join("")}</div><div class="card"><div class="group"><span>발표 예상</span><span>${DEAL.filter(x=>x.k==="예상").length}</span></div>${DEAL.filter(x=>x.k==="예상").map(x=>evCard(x)).join("")}<div class="cand"><p style="margin:0">${DEALX}</p></div></div><p class="note">공개매수·합병의 시총은 인수가와 기본 주식 수로 계산했고 워런트·옵션은 제외했습니다. 확률은 근거를 붙인 Claude의 추정이며, 해당 사건이 이미 진행되었을 수 있습니다.</p>`}
 function viewSq(){const arr=Object.entries(SI).sort((a,b)=>b[1][0]-a[1][0]);return `<section class="hero"><h1>공매도 잔고와<br>숏스퀴즈 가능성</h1><p>유통주식 대비 공매도 비율 순이며, 기준일은 종목마다 다릅니다.</p></section><div class="card">${arr.map(([t,x])=>`<div class="sq"><div class="hd"><span class="av" style="--h:${hue(t)}">${t.slice(0,3)}</span><div><b>${t}</b></div><span class="gr"><span class="pill ${gcls(x[4])}" style="margin:0">가능성 ${x[4]}</span></span></div><div class="sqg num"><div><small>유통주식 대비</small><b>${x[0]}%</b></div><div><small>청산 소요일</small><b>${x[1]}일</b></div><div><small>${x[3]} 기준</small><b>${x[2]}</b></div></div><p>${esc(x[5])}</p>${S.some(s=>s.t===t)?`<p class="lk"><a href="#s-${t}" style="text-decoration:none">종목 보기 →</a></p>`:""}</div>`).join("")}</div><p class="note">LINK는 자료를 불러오지 못했습니다. 공매도 잔고는 거래소가 월 2회 발표해서 며칠 늦고, 이 자료는 저장본이라 더 오래됐을 수 있습니다. 가능성은 비율, 청산 소요일, 유통주식 수, 주식 공급 위험을 보고 판단한 것이며 실제 급등을 예측하지 않습니다.</p>`}
 
