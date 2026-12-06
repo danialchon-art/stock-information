@@ -39,6 +39,7 @@ a{color:var(--acc)}
 .row{padding:8px 14px;gap:10px;grid-template-columns:20px 32px minmax(0,1fr) auto}
 .av{width:32px;height:32px;font-size:11px}
 .nm b,.rt b{font-size:14px}.nm small{font-size:11.5px}.rt small{font-size:12px}
+.chips.sub{margin-top:6px}.chip.sm{padding:5px 11px;font-size:12.5px;background:transparent;border:1px solid var(--line)}.chip.sm[aria-current]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .hero{padding-top:8px;padding-bottom:6px}.hero h1{font-size:19px}.hero p{font-size:12.5px;margin-top:3px}
 .card{border-radius:14px;margin-bottom:8px}.group{padding:12px 14px 4px}
 .chip{padding:6px 12px;font-size:13px}.seg{margin-bottom:8px}.seg button{padding:6px 4px;font-size:13px}
@@ -724,11 +725,14 @@ function listBlock(arr,mode){
   if(old.length)h+=`<div class="card"><div class="group"><span>기준일이 오래된 종목 (참고용)</span><span>${old.length}종목</span></div>${old.map(s=>rowHTML(s,n++,mode,true)).join("")}</div>`;
   return h||`<div class="card empty">표시할 종목이 없습니다.</div>`;
 }
+const MK=[["up","급상승"],["down","급하락"],["vol","거래량"],["val","거래대금"],["risk","상폐·위험"],["dil","희석"]];
+const MAIN=[["mk","시장"],["acc","매집 의심"],["news","호재"],["ev","이벤트"],["mna","합병"],["sq","공매도"],["mine","직접 분석"]];
+let mkLast="up";
 const TABS=[["up","급상승"],["down","급하락"],["vol","거래량"],["val","거래대금"],["risk","상폐·위험"],["dil","희석"],["acc","매집 의심"],["news","호재"],["ev","이벤트"],["mna","합병"],["sq","공매도"],["mine","직접 분석"]];
 let selNow="",curTab="up",mvAll=false,mvMode="ok";
 function shell(tab,inner){
   const asof=S.length?md(S.map(s=>s.a.last.d).sort().pop()):"";
-  return `<div class="top pad"><div class="brand"><b>소형주 호재 레이더</b><div class="qbox"><input id="q" type="search" placeholder="티커·종목명 검색" autocomplete="off" aria-label="종목 검색"><div id="qr" class="qr" hidden></div></div></div><nav class="chips" aria-label="메뉴">${TABS.map(([k,n])=>`<a class="chip" href="#${k}" ${k===tab?'aria-current="page"':""}>${n}</a>`).join("")}</nav></div><main class="pad">${inner}<p class="foot">급상승은 stockanalysis.com 2026-12-04 마감 상위 20위, 급하락은 WallStreetZen 12/04 마감 하락률 상위 50개를 담았고, 두 곳 이상에서 맞춰 본 값에는 교차 확인을 표시했습니다. 실시간이 아닙니다. 매집 점수는 일봉을 확보한 ${S.length}종목(가장 최근 일봉 ${asof})만 계산했습니다. 검색 가능한 종목은 ${allNames().size}개이며 나스닥 전체가 아닙니다. 기사·공시·이벤트는 확인한 종목만 담았습니다. 빨강은 상승·매집, 파랑은 하락·매도입니다. 규칙과 판단에 따른 참고 정보이며 투자 권유가 아닙니다.</p></main>`;
+  return `<div class="top pad"><div class="brand"><b>소형주 호재 레이더</b><div class="qbox"><input id="q" type="search" placeholder="티커·종목명 검색" autocomplete="off" aria-label="종목 검색"><div id="qr" class="qr" hidden></div></div></div><nav class="chips" aria-label="메뉴">${MAIN.map(([k,n])=>{const on=k==="mk"?MK.some(x=>x[0]===tab):k===tab;return `<a class="chip" href="#${k==="mk"?mkLast:k}" ${on?'aria-current="page"':""}>${n}</a>`}).join("")}</nav>${MK.some(x=>x[0]===tab)?`<nav class="chips sub" aria-label="시장 보기">${MK.map(([k,n])=>`<a class="chip sm" href="#${k}" ${k===tab?'aria-current="page"':""}>${n}</a>`).join("")}</nav>`:""}</div><main class="pad">${inner}<p class="foot">급상승은 stockanalysis.com 2026-12-04 마감 상위 20위, 급하락은 WallStreetZen 12/04 마감 하락률 상위 50개를 담았고, 두 곳 이상에서 맞춰 본 값에는 교차 확인을 표시했습니다. 실시간이 아닙니다. 매집 점수는 일봉을 확보한 ${S.length}종목(가장 최근 일봉 ${asof})만 계산했습니다. 검색 가능한 종목은 ${allNames().size}개이며 나스닥 전체가 아닙니다. 기사·공시·이벤트는 확인한 종목만 담았습니다. 빨강은 상승·매집, 파랑은 하락·매도입니다. 규칙과 판단에 따른 참고 정보이며 투자 권유가 아닙니다.</p></main>`;
 }
 let rng="r1";
 function viewAcc(){
@@ -981,7 +985,7 @@ function mountChart(s){
 function route(){
   const h=location.hash.slice(1)||"up",isDet=h.startsWith("s-");
   const tab=isDet?curTab:(TABS.some(x=>x[0]===h)?h:"up");
-  if(!isDet)curTab=tab;
+  if(!isDet){curTab=tab;if(MK.some(x=>x[0]===tab))mkLast=tab}
   const canSplit=["up","down","acc","vol","val"].includes(tab),split=canSplit&&innerWidth>=980;
   if(isDet&&!split){const tk=cleanT(h.slice(2));selNow=tk;const s=S.find(x=>x.t===tk);
     $("#app").className="app";$("#app").innerHTML=`<div class="pad"><a class="back" href="#${curTab}">← 목록</a></div><main class="pad">${detailBody(tk)}</main>`;if(s)mountChart(s);window.scrollTo(0,0);return}
