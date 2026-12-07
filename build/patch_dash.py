@@ -111,6 +111,12 @@ rep('<title>STOCKRADAR</title>','<meta charset="utf-8">\n<title>STOCKRADAR</titl
 
 t=t.replace('2026-12-04 마감 기준',open('asof.txt',encoding='utf8').read().strip())
 
+rep('const tkL=(t,inner)=>',_r2('feed.js.txt')+'\nconst tkL=(t,inner)=>')
+rep('.dcols .back{font-size:15px}','.dcols .back{font-size:15px}'+_r2('feed.css.txt'))
+rep('tab==="news"?viewNews():','tab==="news"?viewNews():tab==="bad"?viewBad():tab==="fil"?viewFil():')
+rep('const TABS=[["mk","시장"],','const TABS=[["bad","악재"],["fil","공시 모음"],["mk","시장"],')
+rep('const MAIN=[["mk","시장"],["acc","매집 의심"],["news","호재"],["ev","이벤트"]','const MAIN=[["mk","시장"],["acc","매집 의심"],["news","호재"],["bad","악재"],["fil","공시 모음"],["ev","이벤트"]')
+
 import re
 t=re.sub(r'<br>(?=[^<`]*</h1>)','<br> ',t)
 open('template15.html','w',encoding='utf8').write(t)

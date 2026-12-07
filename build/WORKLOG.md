@@ -16,3 +16,4 @@
 - 버그 수정: 화면 크기가 바뀔 때마다(핸드폰 키보드가 올라올 때 포함) 페이지가 다시 그려져 입력값·결과가 지워지던 문제 → 화면 폭 구간(1100/980px)이 바뀔 때만 다시 그림.
 - 매집 점수 확인창을 한 번 뺐다가 다시 넣음(폼 제출 방식 대신 버튼 클릭·Enter 방식으로 재구현).
 - 모든 종목 일봉: GitHub Actions(.github/workflows/bars.yml)가 매일 scripts/fetch_bars.py(yfinance)로 bars.json 생성 → 사이트가 불러와 전 종목 매집 점수 계산. 아직 Actions를 실제로 실행해 보지 못함(모의 데이터로만 사이트 쪽 검증).
+- 악재(#bad)·공시 모음(#fil) 탭 추가 (feed.js.txt/feed.css.txt, nx/rk/news 통합)
