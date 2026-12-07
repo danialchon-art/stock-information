@@ -155,6 +155,25 @@ def split_recent(t, days=10):
         return False
 
 
+def inconsistent(x):
+    """야후 등락률이 실제 일봉과 크게 어긋나는 종목(병합 직후 전일 종가 미보정 등) 판별: 일봉 기준 등락률의 1/3 미만이거나 부호가 다르면 제외"""
+    import yfinance as yf
+    if x.get("sess") not in ("마감", "정규장"):
+        return False
+    try:
+        c = yf.Ticker(x["t"].replace(".", "-")).history(period="10d")["Close"].dropna()
+        if len(c) < 2:
+            return False
+        calc = (c.iloc[-1] / c.iloc[-2] - 1) * 100
+        bad = abs(calc) < abs(x["pct"]) / 3 or calc * x["pct"] < 0
+        if bad:
+            print("불일치", x["t"], round(x["pct"]), round(calc))
+        return bad
+    except Exception as e:
+        print("hist", x["t"], repr(e)[:80], file=sys.stderr)
+        return False
+
+
 def per_ticker(movers):
     """급등락·거래량 상위 종목별 최근 기사(야후 뉴스)와 SEC 공시(야후 경유). SEC 사이트는 클라우드 IP를 막아 직접 받지 않는다."""
     import yfinance as yf
@@ -211,7 +230,7 @@ def main():
     dropped = []
     for lst in (gain, lose):
         for x in list(lst):
-            if abs(x["pct"]) >= 60 and split_recent(x["t"]):
+            if abs(x["pct"]) >= 60 and (split_recent(x["t"]) or inconsistent(x)):
                 lst.remove(x)
                 dropped.append(x["t"])
     print("병합·분할로 제외:", dropped)
