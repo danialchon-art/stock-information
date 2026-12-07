@@ -68,6 +68,8 @@ def norm(q):
 
 
 def keep(x):
+    if x.get("sa"):
+        return bool(x["t"] and x["pct"] is not None and x["price"] and (x["cap"] is None or x["cap"] < CAP_MAX))
     return x["t"] and x["pct"] is not None and x["price"] and x["cap"] and x["cap"] < CAP_MAX and "Nasdaq" in (x["x"] or "Nasdaq")
 
 
@@ -89,6 +91,32 @@ def stockanalysis_lists():
             except Exception as e:
                 print("sa", pre, path, repr(e)[:100], file=sys.stderr)
     return res
+
+
+def sa_session(sess):
+    """프리마켓/애프터마켓일 때 stockanalysis.com 의 해당 세션 급등·급락 표를 직접 사용(야후 스크리너는 정규장 등락률로만 정렬되기 때문)"""
+    import pandas as pd, io
+    pre = {"프리마켓": "premarket/", "애프터마켓": "afterhours/"}.get(sess)
+    out = {"gain": [], "lose": []}
+    if not pre:
+        return out
+    for key, path in (("gain", "gainers"), ("lose", "losers")):
+        try:
+            df = pd.read_html(io.StringIO(get(f"https://stockanalysis.com/markets/{pre}{path}/")))[0]
+            print("SA 열", pre, path, list(df.columns), len(df))
+            for _, r in df.iterrows():
+                try:
+                    pct = float(str(r.get("% Change")).replace("%", "").replace("+", "").replace(",", ""))
+                    price = num(str(r.get("Stock Price", r.get("Price", r.get("Pre-Market Price", r.get("After-Hours Price"))))).replace("$", "").replace(",", ""))
+                    vol = parse_cap(r.get("Volume"))
+                    cap = parse_cap(r.get("Market Cap"))
+                    out[key].append({"t": str(r["Symbol"]).upper().replace("-", "."), "name": str(r.get("Company Name", r.get("Company", ""))), "price": price, "pct": pct,
+                                     "vol": vol, "cap": cap, "sess": sess, "dv": (vol * price) if vol and price else None, "x": "Nasdaq", "sa": True})
+                except Exception as e:
+                    print("SA 행", repr(e)[:60], file=sys.stderr)
+        except Exception as e:
+            print("SA", path, repr(e)[:100], file=sys.stderr)
+    return out
 
 
 def parse_cap(s):
@@ -247,6 +275,14 @@ def main():
     uni = set(json.load(open(ROOT / "scripts" / "tickers.json")))
     y = yahoo_lists()
     lists = {k: [norm(q) for q in v] for k, v in y.items()}
+    sess0 = next((x["sess"] for v in lists.values() for x in v if x.get("sess")), "")
+    sa_s = sa_session(sess0)
+    for k in ("gain", "lose"):
+        have = {x["t"]: x for x in lists[k]}
+        for x in sa_s[k]:
+            have[x["t"]] = x
+        lists[k] = list(have.values())
+    print("세션", sess0, "SA 추가", {k: len(v) for k, v in sa_s.items()})
     print("normalized", {k: len(v) for k, v in lists.items()})
     lists = {k: [x for x in v if keep(x)] for k, v in lists.items()}
     print("kept", {k: len(v) for k, v in lists.items()})
@@ -254,7 +290,7 @@ def main():
         sa = stockanalysis_lists()
         print("stockanalysis", {k: len(v) for k, v in sa.items()})
         lists = {"gain": [x for x in map(norm, sa["gain"]) if keep(x)], "lose": [x for x in map(norm, sa["lose"]) if keep(x)], "act": lists.get("act", [])}
-    liquid = lambda x: (x["dv"] or 0) >= 50000
+    liquid = lambda x: (x["dv"] or 0) >= 20000
     gain = sorted([x for x in lists["gain"] if x["pct"] > 0 and liquid(x)], key=lambda x: -x["pct"])
     lose = sorted([x for x in lists["lose"] if x["pct"] < 0 and liquid(x)], key=lambda x: x["pct"])
     dropped = []
