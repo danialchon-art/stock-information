@@ -25,14 +25,23 @@ def num(x):
 
 def yahoo_lists():
     import yfinance as yf
+    from yfinance import EquityQuery as EQ
     res = {}
-    for key, name in (("gain", "day_gainers"), ("lose", "day_losers"), ("act", "most_actives")):
+    for key, field, asc in (("gain", "percentchange", False), ("lose", "percentchange", True), ("act", "dayvolume", False)):
+        quotes = []
         try:
-            q = yf.screen(name, count=250)
-            res[key] = q.get("quotes", [])
+            base = [EQ("eq", ["region", "us"]), EQ("is-in", ["exchange", "NMS", "NCM", "NGM"]),
+                    EQ("lt", ["intradaymarketcap", CAP_MAX]), EQ("gt", ["intradayprice", 0.2])]
+            if key == "gain":
+                base.append(EQ("gt", ["percentchange", 3]))
+            if key == "lose":
+                base.append(EQ("lt", ["percentchange", -3]))
+            q = yf.screen(EQ("and", base), sortField=field, sortAsc=asc, size=100)
+            quotes = q.get("quotes", [])
         except Exception as e:
-            print("yahoo", name, repr(e)[:150], file=sys.stderr)
-            res[key] = []
+            print("yahoo custom", key, repr(e)[:200], file=sys.stderr)
+        print("yahoo", key, len(quotes), (quotes[0].get("symbol"), quotes[0].get("marketCap"), quotes[0].get("marketState")) if quotes else "")
+        res[key] = quotes
     return res
 
 
@@ -135,9 +144,12 @@ def main():
     uni = set(json.load(open(ROOT / "scripts" / "tickers.json")))
     y = yahoo_lists()
     lists = {k: [norm(q) for q in v] for k, v in y.items()}
+    print("normalized", {k: len(v) for k, v in lists.items()})
     lists = {k: [x for x in v if keep(x)] for k, v in lists.items()}
+    print("kept", {k: len(v) for k, v in lists.items()})
     if not (lists["gain"] or lists["lose"]):
         sa = stockanalysis_lists()
+        print("stockanalysis", {k: len(v) for k, v in sa.items()})
         lists = {"gain": [x for x in map(norm, sa["gain"]) if keep(x)], "lose": [x for x in map(norm, sa["lose"]) if keep(x)], "act": lists.get("act", [])}
     gain = sorted([x for x in lists["gain"] if x["pct"] > 0], key=lambda x: -x["pct"])[:30]
     lose = sorted([x for x in lists["lose"] if x["pct"] < 0], key=lambda x: x["pct"])[:30]
