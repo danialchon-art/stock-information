@@ -177,12 +177,16 @@ def inconsistent(x):
 def sa_symbols():
     """stockanalysis.com 급등·급락 표(정규장·프리·애프터)에 오른 티커: 야후 자료의 병합 오류 교차검증용"""
     import pandas as pd, io
-    out = set()
+    out = {}
     for path in ("gainers", "losers"):
         for pre in ("", "premarket/", "afterhours/"):
             try:
                 df = pd.read_html(io.StringIO(get(f"https://stockanalysis.com/markets/{pre}{path}/")))[0]
-                out |= {str(v).upper().replace("-", ".") for v in df["Symbol"].tolist()}
+                for _, r in df.iterrows():
+                    try:
+                        out.setdefault(str(r["Symbol"]).upper().replace("-", "."), float(str(r["% Change"]).replace("%", "").replace("+", "").replace(",", "")))
+                    except Exception:
+                        pass
             except Exception as e:
                 print("sa_symbols", pre, path, repr(e)[:80], file=sys.stderr)
     return out
@@ -247,7 +251,7 @@ def main():
     if len(sa) >= 20:
         for lst in (gain, lose):
             for x in list(lst):
-                if abs(x["pct"]) >= 300 and x["t"] not in sa:
+                if abs(x["pct"]) >= 300 and not (x["t"] in sa and abs(sa[x["t"]] - x["pct"]) <= abs(x["pct"]) * 0.4):
                     lst.remove(x)
                     dropped.append(x["t"])
     for lst in (gain, lose):
