@@ -96,9 +96,9 @@ def stockanalysis_lists():
 def sa_session(sess):
     """프리마켓/애프터마켓일 때 stockanalysis.com 의 해당 세션 급등·급락 표를 직접 사용(야후 스크리너는 정규장 등락률로만 정렬되기 때문)"""
     import pandas as pd, io
-    pre = {"프리마켓": "premarket/", "애프터마켓": "afterhours/"}.get(sess)
+    pre = {"프리마켓": "premarket/", "애프터마켓": "afterhours/", "정규장": ""}.get(sess)
     out = {"gain": [], "lose": []}
-    if not pre:
+    if pre is None:
         return out
     for key, path in (("gain", "gainers"), ("lose", "losers")):
         try:

@@ -2,6 +2,9 @@
 
 사용자에게 질문하지 말고 끝까지 진행하며 한 번 실행은 20분 안에 끝낸다. 시세는 GitHub Actions(live.yml, 30분 간격)가 루트 live.json에 쓰고, 너는 live.json을 읽기만 한다.
 
+## 0단계: 시세 수집 직접 실행
+GitHub 자동 예약 실행이 불안정하므로, 시작하자마자 `gh api -X POST repos/danialchon-art/stock-information/actions/workflows/live.yml/dispatches -f ref=main`으로 수집 작업(live.yml)을 직접 실행한다. 4~6분 안에 `gh api repos/danialchon-art/stock-information/actions/workflows/live.yml/runs --jq '.workflow_runs[0]|[.status,.conclusion]'`가 completed가 될 때까지 기다린 뒤(Monitor의 until 루프 사용) `git pull --rebase origin main`으로 새 live.json을 받는다. 실패하거나 시간이 넘으면 기존 live.json으로 계속 진행한다.
+
 ## 구조
 - build/nx.json: 종목별 [날짜 MM/DD, 종류, 제목, 요약, 톤(호재/악재/중립), 원문URL] 목록
 - build/news.json: 호재 탭 (NEWS24=24시간, NEWS7=1주일)
