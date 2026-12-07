@@ -1,626 +1,666 @@
 {
-"ZCMD": [
-[
-"12/04",
-"보도자료",
-"300만 달러 등록공모 가격 결정",
-"6백만 유닛을 유닛당 0.50달러에 팔아 총수익 약 300만 달러를 조달한다. 유닛마다 보통주(또는 선행출자 워런트)와 주식 9주를 살 수 있는 워런트가 붙는다. 투자자는 30일 내 300만 달러를 추가로 살 수 있고 마감은 12/07경, 배정대리인은 Univest다.",
-"악재",
-"https://www.stocktitan.net/news/ZCMD/zhongchao-inc-announces-pricing-of-3-million-registered-ueypirjmfqzb.html"
-]
-],
-"INV": [
-[
-"12/02",
-"8-K/보도자료",
-"Innventure, 챕터11 파산보호 신청",
-"본사와 자회사 2곳이 델라웨어 파산법원에 자발적 챕터11을 신청했다(사건번호 26-11917). 유동성 문제로 Accelsius 지배지분 등 운영사 지분의 법원 감독 매각을 추진한다. 8-K 기준 대출 채무는 약 1,510만 달러이고, 증권 보유자는 투자금 전액을 잃을 수 있다고 밝혔다.",
-"악재",
-"https://finviz.com/news/429306/innventure-inc-commences-voluntary-chapter-11-cases-to-conduct-court-supervised-sale-process"
-]
-],
-"NXAT": [
-[
-"11/25",
-"보도자료",
-"신임 공동CEO로 Cheng Sin Yi 선임",
-"이사회가 11/21자로 Cheng Sin Yi를 공동CEO에 임명했다. 공동CEO Ted Kim은 내년 초 물러나고 Myungjong Kim은 11/21 사임했다. 신임 CEO는 재무 기반과 지배구조 강화, 나스닥 상장 요건 충족을 우선과제로 꼽았다.",
-"중립",
-"https://finviz.com/news/427434/nexus-advanced-technologies-inc-appoints-cheng-sin-yi-as-co-chief-executive-officer"
-],
-[
-"11/23",
-"공시",
-"6-K/A, 12/28 임시주총 소집통지 정정",
-"11/13 소집통지를 바로잡은 수정 6-K다. 임시주주총회는 12/28로 잡혀 있다. 세부 안건은 페이지에서 확인하지 못했다.",
-"중립",
-"https://www.stocktitan.net/sec-filings/NXAT/"
-],
-[
-"11/17",
-"공시/보도자료",
-"나스닥 직원, 상장폐지 결정 통보",
-"최소 매수호가 1달러 요건 미충족을 이유로 나스닥 직원이 상장폐지 결정을 내렸고, 이를 6-K로 공시했다. 이의제기 절차나 청문회 세부는 페이지에서 확인하지 못했다.",
-"악재",
-"https://www.stocktitan.net/news/NXAT/"
-]
-],
-"JEM": [
-[
-"12/03",
-"보도자료",
-"Lingcrest와 의류 공급망 투자펀드 MOU",
-"Lingcrest와 국제 의류 공급망 투자펀드 설립을 검토하는 구속력 없는 MOU를 맺었다. 기간은 6개월이고 펀드는 아직 설립되지 않았으며 JEM의 출자 약정도 없다. 같은 날 주가는 전일 대비 약 23.6% 하락해 24.40달러였다.",
-"중립",
-"https://www.stocktitan.net/news/JEM/707-cayman-holdings-nasdaq-jem-and-lingcrest-ltd-sign-non-binding-aczuqhnlwnfa.html"
-],
-[
-"12/02",
-"보도자료",
-"동남아·남미 의류 사업 180일 시범 협약",
-"Cheng International Media와 비독점 180일 시범 협약을 맺고 두 지역에서 각 1건의 기회를 찾는다. 양측 모두 자본 투입 약정은 없다. 페이지에 따르면 12/02 종가는 전일 대비 약 127.7% 올랐다.",
-"중립",
-"https://www.stocktitan.net/news/JEM/707-cayman-holdings-nasdaq-jem-signs-180-day-pilot-to-explore-iydcvqtvpuoq.html"
-],
-[
-"12/01",
-"보도자료",
-"AI·암호화폐 인프라 MOU 체결",
-"Precious Choice Global과 동남·중앙아시아 데이터센터 및 컴퓨팅 인프라 투자를 논의하는 구속력 없는 MOU를 맺었다. 상대방이 검토 중인 투자 규모는 약 5천만 달러이며 확정된 자금은 없다. 양측 모두 언제든 협의를 중단할 수 있다.",
-"중립",
-"https://www.stocktitan.net/news/JEM/707-cayman-holdings-nasdaq-jem-signs-mou-with-precious-choice-global-s3ar6isykzja.html"
-]
-],
-"NTHI": [
-[
-"11/24",
-"보도자료",
-"NEO212, FDA와 단일시험·가속승인 경로 합의",
-"11/23 FDA 회의에서 재발성 교모세포종 대상 경구 NEO212의 단일 무작위 대조시험에 합의했다고 밝혔다. 종양반응과 반응지속기간 중간분석에 기반한 가속승인 경로도 논의됐다. 회사는 FDA 공식 회의록이 우선이며 승인을 뜻하지 않는다고 단서를 달았다.",
-"호재",
-"https://finviz.com/news/426709/neonc-announces-fda-agreement-on-single-study-design-and-accelerated-approval-pathway-for-neo212"
-],
-[
-"11/19",
-"보도자료",
-"NEO212 FDA 종료 1상 회의, 11/23로 연기",
-"FDA가 NEO212 1상 종료 Type B 회의를 11/17에서 11/23로 옮겼다. 2상 설계, 환자군, 평가변수, 용량 및 규제 경로를 협의할 예정이다. 권장 2상 용량은 610mg이다.",
-"중립",
-"https://finviz.com/news/425439/neonc-technologies-announces-fda-rescheduled-neo212-end-of-phase-1-type-b-meeting-to-november-23"
-],
-[
-"11/17",
-"보도자료",
-"비강 NEO100 2a상, 부분반응 추가 확인",
-"중간분석에서 객관반응률이 12.5%(24명 중 3명)로 8월 8.3%보다 올랐다. 6개월 무진행생존율은 48.9%로 사전 기준 20%를 웃돌았다(p=0.0047). 중앙 전체생존기간은 26.1개월이다. 단일군 시험이라 최종 분석에서 바뀔 수 있다.",
-"호재",
-"https://www.stocktitan.net/news/NTHI/ne-onc-reports-additional-partial-response-in-phase-2a-study-of-vnjwpubmm1y8.html"
-],
-[
-"11/16",
-"보도자료",
-"CEO, 올해 장내매수 150만 달러 초과",
-"CEO가 11/13 자기자금으로 3만 주를 장내 매수했다. 올해 누적 매수는 37.1만 주, 150만 달러 이상이다. NEO100은 2027년 1월 초 FDA Type B 회의가 예정돼 있다.",
-"호재",
-"https://www.stocktitan.net/news/NTHI/ne-onc-ceo-amir-heshmatpour-s-2026-open-market-share-purchases-9kst1wovj0nl.html"
-]
-],
-"RACC": [
-[
-"11/16",
-"공시",
-"13G/A 다수 제출(ADAR1 등)",
-"ADAR1 Capital은 클래스A 767,000주(약 9.9%)를 보고했다. Trails Edge Biotechnology Master Fund는 822,500주(약 9.0%)를 보고했다. Perceptive Advisors는 9/30 기준 0주로 보고했다.",
-"중립",
-"https://www.stocktitan.net/sec-filings/RACC/"
-]
-],
-"SST": [
-[
-"11/20",
-"공시",
-"NYSE 상장폐지 Form 25 제출",
-"NYSE 상장 및 등록 말소를 알리는 Form 25가 제출됐다.",
-"악재",
-"https://www.stocktitan.net/sec-filings/SST/"
-]
-],
-"CETX": [
-[
-"11/20",
-"공시",
-"DEF 14C, 1대2~1대6 주식병합 안건",
-"정보성 위임장(DEF 14C)에서 1대2~1대6 범위의 주식병합 안을 제시했다. 병합 비율 확정이나 시행일은 확인하지 못했다.",
-"중립",
-"https://www.stocktitan.net/sec-filings/CETX/"
-],
-[
-"11/16",
-"보도자료",
-"AIS 약 210만 달러 신규 수주(폐수 인프라)",
-"자회사 AIS가 약 210만 달러 수주를 발표했다. 가장 큰 건은 중대서양 폐수처리장 개선용 제작 주문 약 84.5만 달러다. 펜실베이니아 그릿 제거 계약은 244,900달러다. Water Online에는 11/25로 재게재돼 있다.",
-"호재",
-"https://finviz.com/news/423082/cemtrexs-ais-secures-approximately-21-million-in-new-awards-expanding-its-position-in-wastewater-infrastructure"
-]
-],
-"QCLS": [
-[
-"12/03",
-"보도자료",
-"광학 DAC 'Q/C LightDAC' 개발 착수",
-"광 컴퓨팅 로드맵의 첫 소자인 광학 디지털-아날로그 변환기 개발을 시작했다. 5단계 로드맵이며 현금 약 1천만 달러로 2027년 이후까지 자금을 댄다고 밝혔다. AI 생태계 후보 파트너들과 NDA를 맺었고 Sandia 연구소와도 협업 중이다.",
-"호재",
-"https://www.stocktitan.net/news/QCLS/q-c-technologies-begins-development-of-the-q-c-light-dactm-an-5ezft5p0grim.html"
-],
-[
-"11/16",
-"보도자료",
-"현금·투자 1천만 달러 초과, 광프로세서 개발 자금",
-"3분기 말 현금과 시장성 증권이 1천만 달러를 넘는다고 밝혔다. 광학처리장치(OPU) 초기 설계를 올해 말까지 공개하고 2027년에 하드웨어 시연을 하겠다는 계획이다.",
-"호재",
-"https://finviz.com/news/423272/qc-technologies-reports-over-10-million-in-cash-and-investments-to-fund-development-of-its-optical-processing-unit"
-]
-],
-"YOUL": [
-[
-"12/01",
-"보도자료",
-"체화AI 데이터 사업 출범",
-"로봇과 AI 학습용 인간 동작 및 직무 데이터 수집 사업을 시작한다. 지안과 장먼에서 시범 운영하며 중국용 Lanyu Xingtu와 싱가포르 기반 해외용 Cyanharvest 브랜드를 쓴다. 지점은 국내 180곳, 파트너 기업은 1만 곳 이상이고, 수집망을 100개 이상 도시로 넓힐 계획이다.",
-"호재",
-"https://www.webull.com/news/16018627939673088"
-]
-],
-"CURV": [
-[
-"12/03",
-"8-K/실적",
-"Torrid 3분기 실적, 연간 가이던스 하향",
-"순매출은 2.197억 달러로 6.6% 감소했고, 순손실은 590만 달러(주당 -0.06달러)다. 조정 EBITDA는 760만 달러, 매장은 453개다. 연간 순매출 가이던스는 9.26~9.31억 달러, 조정 EBITDA는 5,400만~5,700만 달러로 낮췄다. 시간외 주가는 약 23% 하락했다.",
-"악재",
-"https://www.stocktitan.net/news/CURV/torrid-reports-third-quarter-2026-results-and-updates-fiscal-2026-zbgiz5tsd0mb.html"
-],
-[
-"11/19",
-"보도자료",
-"3분기 실적 발표일 공지",
-"3분기 2026 실적 발표 일정을 알리는 공지다. 세부 일정은 페이지 요약에서 확인하지 못했다.",
-"중립",
-"https://www.stocktitan.net/news/CURV/torrid-announces-reporting-date-for-third-quarter-2026-financial-smk18fcumcz0.html"
-]
-],
-"VBIO": [
-[
-"12/04",
-"보도자료",
-"CDMO 철수, 순수 바이오로직스로 전환",
-"자회사 Velocity Bioworks 운영을 종료하고 제조사업 매각을 모색한다. 연간 운영비를 약 1,900만 달러(50%) 줄일 것으로 예상한다. 9/30 현금은 82.7만 달러이고 주가는 이날 약 32% 하락했다.",
-"악재",
-"https://www.stocktitan.net/news/VBIO/valion-bio-accelerates-strategic-pivot-to-pure-play-biologics-6dzeslk6jxg3.html"
-],
-[
-"11/25",
-"보도자료",
-"1대4 주식병합 발표",
-"11/12 주총 승인을 받은 1대4 병합이 11/30 개장부터 적용된다. 티커는 VBIO로 유지되고 새 CUSIP은 918942301이다. 최소 주가 요건 충족이 목적이다. 8월 1대25 병합 이후에도 하루 21% 하락한 전례가 있다.",
-"악재",
-"https://www.stocktitan.net/news/VBIO/valion-bio-announces-1-for-4-reverse-stock-split-intended-to-broaden-1lr3tqcarnb7.html"
-],
-[
-"11/23",
-"보도자료",
-"방사선 대응제 Entolimod 개발 홍보",
-"우크라이나 원전 안전 경고를 언급하며 급성방사선증후군 치료제 후보 Entolimod를 부각했다. NIAID 지원 동물시험 톱라인 결과는 2026년 12월로 예상된다.",
-"중립",
-"https://www.stocktitan.net/news/VBIO/valion-bio-advancing-radiation-countermeasure-amid-heightened-9iy151gi6jnu.html"
-],
-[
-"11/19",
-"보도자료",
-"전 미 육군 규제 책임자 Balboni 박사를 자문위원으로 영입",
-"전 미 육군 규제 책임자 출신 바이오 CEO를 자문위원으로 영입했다고 알렸다. 세부 수치는 확인하지 못했다.",
-"중립",
-"https://www.stocktitan.net/news/VBIO/valion-bio-welcomes-former-u-s-army-regulatory-leader-and-biotech-8opsrqtnrrsz.html"
-],
-[
-"11/17",
-"보도자료",
-"Entolimod 200리터 생산 완료",
-"San Antonio 시설에서 200리터 생산 런을 마쳤다. 규모는 지난 1월 50리터의 약 4배이고, 생산성은 과거 자료보다 약 27% 높았다. 이 물질은 진행 중인 AFRRI 연구에 공급된다.",
-"호재",
-"https://www.stocktitan.net/news/VBIO/valion-bio-reports-completion-of-200-liter-entolimod-production-run-wmwqxdevr5le.html"
-]
-],
-"AKAN": [
-[
-"12/04",
-"뉴스",
-"1,200만 달러 우선주 공모 가격 결정",
-"Univest 단독 인수로 시리즈A 전환우선주 12,000주(주당 1,000달러)를 팔아 1,200만 달러를 조달한다. 배당은 연 10%이고 전환가 하한은 0.612달러다. 자금은 멕시코 통신 인프라 전환과 일부 부채 상환에 쓴다. 보도는 희석 우려를 지적했다.",
-"악재",
-"https://dealroom.co/news/178944-akanda-prices-12m-preferred-share-offering-to-fund-telecom-pivot/"
-],
-[
-"11/20",
-"공시",
-"F-1/A 제출(우선주 공모, 연 10% 배당)",
-"우선주 공모 관련 F-1 수정본을 냈고, 연 10% 배당 조건이 담겨 있다.",
-"악재",
-"https://www.stocktitan.net/sec-filings/AKAN/"
-]
-],
-"BCTX": [
-[
-"12/03",
-"보도자료",
-"공모 가격 결정, 640만 달러 조달",
-"보통주 320만 주를 주당 2.00달러에 최선노력 방식으로 판매해 총 640만 달러를 조달한다. 마감 예정은 12/07이고 배정대리인은 ThinkEquity다.",
-"악재",
-"https://www.stocktitan.net/news/BCTX/bria-cell-therapeutics-announces-pricing-of-public-lokc1x583ndy.html"
-],
-[
-"12/03",
-"보도자료",
-"3상 목표 환자 등록 달성",
-"유방암 3상 Bria-ABC가 목표인 354명(양 군 각 177명)을 채웠다. 사망 144건 시점에 사전 지정 중간 생존분석을 하며 시험은 계속 열려 있다. 이날 주가는 약 8.8% 하락했다.",
-"호재",
-"https://www.stocktitan.net/news/BCTX/bria-cell-achieves-target-enrollment-milestone-in-phase-3-vaccine-zh32564ll1dw.html"
-],
-[
-"12/03",
-"보도자료",
-"공모 추진 발표",
-"같은 날 공개 공모를 시작한다고 공지했다. 세부 조건은 가격 결정 발표에서 확정됐다.",
-"악재",
-"https://www.stocktitan.net/news/BCTX/bria-cell-therapeutics-announces-proposed-public-qtn0mz8sffsn.html"
-],
-[
-"11/24",
-"보도자료",
-"SABCS 2026 포스터 5건 발표 예정",
-"12/08~11 SABCS에서 3상 바이오마커 분석 등을 발표한다. 228명 풀링 분석에서 PD-L1 CPS 2 이상 환자의 중앙 생존기간은 11.5개월로 4.9개월보다 길었다(HR 0.30). 탐색적 분석이다.",
-"호재",
-"https://www.stocktitan.net/news/BCTX/bria-cell-to-present-five-clinical-posters-including-late-breaking-4sb5fu3cuvri.html"
-]
-],
-"LOOP": [
-[
-"12/02",
-"보도자료",
-"독일 첫 공장 사전 FEED 계약 체결",
-"합작사 Infinite Loop Europe가 Schwarzheide 공장 사전 FEED 계약을 맺었다. 연 7만 톤 PET, 기간 약 6개월, 가동 목표는 2031년이다. 계약 금액은 공개되지 않았고 투자 결정은 아직 남았다. 12/03 주가는 13.9% 상승했다.",
-"호재",
-"https://www.stocktitan.net/news/LOOP/loop-industries-signs-pre-feed-engineering-contract-for-the-first-4c7jeg8p7z51.html"
-],
-[
-"11/27",
-"보도자료",
-"11/30 기업 업데이트 콘퍼런스콜 개최 공지",
-"11/30 오전 8시 45분(ET)에 투자자 대상 콜을 연다는 안내다.",
-"중립",
-"https://www.stocktitan.net/news/LOOP/loop-industries-to-host-corporate-update-conference-call-on-monday-th5ubgkwcqxb.html"
-],
-[
-"11/25",
-"보도자료",
-"임시 CEO 선임, 590만 달러 조달",
-"Solomita CEO가 사임하고 Adel Essaddam이 임시 CEO로 선임됐다. ATM으로 약 3,560만 주를 팔아 590만 달러를 조달했다. 인도 합작 공장은 자본 1.46억 달러 규모이고 2029년 개장을 목표로 한다.",
-"중립",
-"https://www.stocktitan.net/news/LOOP/loop-industries-appoints-adel-essaddam-interim-ceo-raises-5-9-wbviiyom4g2u.html"
-]
-],
-"CHSN": [
-[
-"12/01",
-"보도자료",
-"100대1 주식병합 발표",
-"12/03 나스닥 개장 때부터 100대1 병합을 시행한다. 클래스A 주식은 약 7,241만 주에서 약 72.4만 주로 줄고 티커는 CHSN을 유지한다. 신규 CUSIP은 G2104U123이다.",
-"중립",
-"https://www.stocktitan.net/news/CHSN/chanson-international-holding-announces-100-for-1-share-a5x3vy6oqd4m.html"
-]
-],
-"RETO": [
-[
-"12/04",
-"보도자료",
-"1,000만 달러 등록직접공모 가격 결정",
-"클래스A 500만 주를 주당 2.00달러에 팔고 행사가 11.55달러 워런트 500만 개를 함께 준다. 총수익은 약 1,000만 달러이며, 투자자는 30일 내 1,000만 달러를 추가로 살 수 있다. 마감은 12/07경이고 배정대리인은 Univest다.",
-"악재",
-"https://www.thailand-business-news.com/?p=343961"
-]
-],
-"POLA": [
-[
-"12/03",
-"보도자료",
-"T3 디펜스와 방산 공동 진출 MOU 체결",
-"Polar Power가 T3 Defense와 미국·이스라엘·동맹국 방산 계약을 함께 추진하는 비구속 MOU를 맺었다. 이미 이스라엘 방산 입찰에 공동 응찰했으나 구속력은 기밀유지·독점 조항뿐이고 거래 금액은 공개되지 않았다.",
-"중립",
-"https://finviz.com/news/429954/t3-defense-and-polar-power-sign-strategic-memorandum-of-understanding-to-jointly-pursue-defense-contracts-in-the-us-israel-and-allied-markets"
-]
-],
-"FGL": [
-[
-"12/04",
-"보도자료",
-"말레이시아 태양광 자산에 최대 1억 달러 투자 구상",
-"Founder Group이 3년간 태양광 발전소 지분 인수·개발에 최대 1억 달러(대출 포함 총사업비 기준)를 투자하는 계획을 밝혔다. 다만 확보된 자금이나 계약 물량이 있는 것은 아니고 계획 목표 단계라고 명시했다.",
-"중립",
-"https://www.financialcontent.com/article/gnwcq-2026-12-4-founder-group-accelerates-solar-asset-ownership-strategy-with-proposed-us100-million-investment-program"
-]
-],
-"JAGX": [
-[
-"11/20",
-"보도자료",
-"1대25 주식병합 발표, 11/24 시행",
-"Jaguar Health가 1대25 주식병합을 발표했고 11/24 장 시작부터 병합 후 가격으로 거래된다. 주주총회 승인을 받은 조치이며 나스닥 상장 기준 충족이 목적이다.",
-"악재",
-"https://finviz.com/news/425784/jaguar-health-inc-announces-reverse-stock-split"
-],
-[
-"11/16",
-"실적",
-"2026년 3분기 실적, 매출 24% 감소",
-"3분기 매출은 234만 달러로 전년 308만 달러보다 24.0% 줄었다. 제품 매출이 55만 달러로 급감한 반면 라이선스·보조금 매출이 179만 달러로 늘었고, 순손실은 583만 달러로 960만 달러보다 줄었다.",
-"중립",
-"https://www.valuethemarkets.com/news/press-releases/jaguar-health-reports-third-quarter-2026-financials"
-]
-],
-"SPWR": [
-[
-"11/27",
-"8-K/보도자료",
-"3분기 10-Q 지연 제출로 나스닥 결격 통보",
-"SunPower가 11/23 나스닥으로부터 분기보고서(10-Q) 미제출에 따른 결격 통지를 받았다. 60일 이내에 회복 계획을 제출해야 하며 당장 상장 지위에는 영향이 없고 회사는 가능한 빨리 제출하겠다고 밝혔다.",
-"악재",
-"https://finviz.com/news/427631/sunpower-receives-notice-of-deficiency-from-nasdaq-related-to-delayed-filing-of-quarterly-report-on-form-10-q-for-third-quarter-2026"
-],
-[
-"11/19",
-"실적",
-"Q3 매출 6510만 달러, 전분기 대비 증가",
-"3분기 매출이 6510만 달러로 전분기보다 1020만 달러 늘었고, 비GAAP 영업손실은 490만 달러로 전분기 1780만 달러에서 줄었다. GAAP 영업손실은 5200만 달러이고 현금은 1310만 달러이며 4분기 매출 목표는 6180만 달러다.",
-"중립",
-"https://globenewswire.com/news-release/2026/11/19/3406438/0/en/sunpower-q3-26-financial-recovery.html"
-],
-[
-"11/17",
-"보도자료",
-"Q3 실적 웹캐스트를 11/19 개최한다고 공지",
-"SunPower가 11/19 오후 1시(미 동부) 3분기 실적 웹캐스트를 연다고 알렸다. 참석 등록 방법과 IR 연락처가 안내됐다.",
-"중립",
-"https://finviz.com/news/424346/sunpower-to-report-q326-results-november-19"
-],
-[
-"11/16",
-"보도자료",
-"1대35 주식병합 발표, 11/18 병합 후 거래",
-"SunPower가 1대35 주식병합을 발표했다. 11/17 장 마감 후 효력이 발생하고 11/18부터 병합 후 거래되며 발행주식은 약 3억 2740만 주에서 약 935만 주로 줄고 워런트 행사가는 11.50달러에서 402.50달러가 된다. 나스닥 최소 입찰가 요건 회복이 목적이다.",
-"악재",
-"https://globenewswire.com/news-release/2026/11/16/3403613/0/en/sunpower-announces-reverse-stock-split.html"
-]
-],
-"GOVX": [
-[
-"12/04",
-"뉴스",
-"증액된 592만 달러 공모 가격 결정",
-"GeoVax가 약 173만 6천 주(또는 사전출자 워런트)를 주당 3.408달러에 팔아 592만 달러를 조달하는 공모를 확정했다. 마감은 12/07 전후로 예상되고 회사 제출 서류상 현금은 2027년 1분기까지만 버틸 수 있다고 한다.",
-"악재",
-"https://dealroom.co/news/179069-geovax-raises-5-92m-to-fund-phase-3-mpox-vaccine-trial/"
-]
-],
-"ELPW": [
-[
-"12/04",
-"보도자료",
-"2550만 달러 유통 계약 이행, 누적 납품 230만 달러",
-"Elong Power가 연 2550만 달러 규모 옴니채널 판매 계약에서 주문 3건을 마쳐 누적 납품액이 230만 달러가 됐다고 밝혔다. 최초 주문 대비 매출총이익률이 수 배 개선됐다고 하나 구체 수치는 없고, 계약 총액 대비 납품 비중은 아직 작다.",
-"호재",
-"https://finviz.com/news/430239/elong-power-nasdaq-elpw-accelerates-global-distribution-strategy-us255-million-framework-agreement-continues-to-be-fulfilled-with-cumulative-us23-million-in-orders-delivered-and-earnings-quality-improved"
-]
-],
-"VAI": [
-[
-"11/16",
-"보도자료",
-"오하이오 18MW 컴퓨팅센터 인수 완료",
-"Valor Energy가 오하이오주 영스타운의 18MW 컴퓨팅센터를 보유한 Glorious Star LLC 지분 100% 인수를 마쳤다. AI·고성능 컴퓨팅 데이터센터로 전환하며 총 약 7억 달러(1단계 약 2억 달러)를 계획하지만 확정되지 않았고 자금 조달도 확보되지 않았다.",
-"중립",
-"https://www.financialcontent.com/article/gnwcq-2026-11-16-valor-energy-inc-closes-acquisition-of-18mw-computing-center-in-youngstown-ohio-accelerating-ai-data-center-expansion"
-]
-],
-"OXBR": [
-[
-"11/30",
-"보도자료",
-"AIGridWorks, 2027년 30MW 확보 목표",
-"Oxbridge의 자회사 AIGridWorks가 미국 3개 부지에서 개발을 진행 중이며 2027년 약 30MW, 이후 약 120MW까지 확대할 가능성이 있다고 밝혔다. 이 수치는 추정치이고 계약·승인 등 조건이 붙으며 블랙스톤의 AWS 데이터센터 인수와 직접 비교할 수 없다고 선을 그었다.",
-"중립",
-"https://finviz.com/news/427830/oxbridges-aigridworks-targets-30-mw-of-data-center-power-capacity-in-2027-with-line-of-sight-to-120-mw"
-]
-],
-"FOFO": [
-[
-"12/04",
-"보도자료",
-"로봇 학습 데이터 계약, 최대 3천만 달러",
-"FOFO의 싱가포르 자회사가 홍콩 건설서비스 그룹 AJVG와 1년간 최대 300만 달러(원문 표기 기준) 규모 로봇 훈련 데이터 계약을 맺었다. 1단계 확정 주문은 100만 달러이고 나머지 200만 달러는 후속 발주 시에만 구속력이 생긴다. 제목의 3천만 달러와 본문 300만 달러가 다르므로 원문 확인이 필요하다.",
-"호재",
-"https://finviz.com/news/430314/fofo-enters-embodied-ai-and-robotics-market-with-up-to-us30-million-robot-training-data-agreement"
-],
-[
-"12/02",
-"보도자료",
-"XOX 테크놀로지 지분 30% 인수 MOU",
-"FOFO가 XOX Technology 지분 30%를 642만 8571달러(투자 전 기업가치 1500만 달러)에 인수하는 비구속 MOU를 맺었다. 이사 5명 중 2명을 지명하고 12개월 내 51%까지 늘릴 옵션이 있으나 실사와 독립 평가, 최종 계약이 필요하다.",
-"중립",
-"https://finviz.com/news/429312/fofo-signs-non-binding-mou-for-proposed-30-investment-in-xox-technology-limited-a-technology-service-provider-to-a-decentralized-derivatives-platform"
-],
-[
-"12/02",
-"보도자료",
-"홍콩 패밀리오피스에 600만 달러 사모 발행",
-"FOFO가 홍콩 패밀리오피스 MVPI Citadel에 신주 150만 주를 주당 4.00달러에 발행해 총 600만 달러를 조달한다. 자금은 핀테크 전략 투자와 운영자금에 쓰이며 투자 건은 아직 확정 계약이 없고 나스닥 요건 등 마감 조건이 남아 있다.",
-"중립",
-"https://finviz.com/news/429308/fofo-announces-us60-million-private-placement-at-us400-per-share-with-hong-kong-family-office"
-]
-],
-"PSNY": [
-[
-"11/30",
-"뉴스",
-"폴스타 3분기 손실 4억 300만 달러, 미국 신차 판매 철수 계획",
-"electrive 보도에 따르면 3분기 순손실은 4억 300만 달러로 10.4% 늘었고 매출총이익률은 -18.1%였다. 미 상무부가 2027 모델 판매 승인을 거부해 재고 소진 후 미국 신차 판매에서 철수할 계획이며 2026년 판매 성장 가이던스는 한 자릿수 초중반으로 낮췄다.",
-"악재",
-"https://electrive.com/2026/11/30/polestar-reports-us403-million-quarterly-loss"
-],
-[
-"11/25",
-"실적",
-"2026년 3분기 및 9개월 선별 실적 발표",
-"3분기 매출은 6억 4200만 달러로 14.3% 감소했고 순손실 4억 300만 달러, 조정 EBITDA는 -2억 5100만 달러였다. 9월 말 현금은 6억 5300만 달러로 연초 11억 5900만 달러에서 줄었고, 지리 계열 4억 달러 주주대출 등 약 34억 달러 자금을 확보했다.",
-"악재",
-"https://finviz.com/news/427247/polestar-reports-select-results-for-the-third-quarter-and-first-nine-months-of-2026"
-]
-],
-"DAVI": [
-[
-"12/03",
-"보도자료",
-"지식재산 포트폴리오 분사 추진",
-"Davion이 전체 지식재산(IP) 포트폴리오를 별도 회사로 분사해 독립 나스닥 상장을 추진한다. 5주당 신주 4주를 배정하며 완료 목표는 2027년 2월 초이고, 외부 평가는 3억 2천만 달러 이상이지만 아직 매출은 없다.",
-"중립",
-"https://www.financialcontent.com/article/gnwcq-2026-12-3-davion-healthcare-plc-announces-proposed-spin-off-of-its-intellectual-property-portfolio"
-],
-[
-"11/30",
-"보도자료",
-"이례적 거래량과 공매도 조사 계속 발표",
-"Davion이 상장 직후 10/27~29 사흘간 약 1490만 주가 거래됐고 이는 발행주식 2500만 주의 약 59.6%라고 밝혔다. 회사는 불법 공매도나 시세조종에 대해 확정적 결론은 내지 않았으며 SEC·FINRA·나스닥에 넘길 수 있다고 했다.",
-"중립",
-"https://www.biopharmawatch.com/news/DAVI/davion-healthcare-trading-volumes-investigation"
-],
-[
-"11/25",
-"보도자료",
-"직접등록(DRS) 이전 지연 주주 제보 요청",
-"Davion이 증권사에서 이전 대행사 Vstock으로 주식을 옮길 때 지연을 겪은 주주에게 거래 내역을 이메일로 보내 달라고 요청했다. 수집 정보는 자문사와 SEC·FINRA·나스닥에 공유될 수 있으며 지연만으로 결제 실패를 뜻하지는 않는다고 덧붙였다.",
-"중립",
-"https://www.financialcontent.com/article/gnwcq-2026-11-25-davion-healthcare-plc-invites-shareholders-to-report-difficulties-in-completing-direct-registration-share-drs-transfers"
-],
-[
-"11/17",
-"보도자료",
-"주주 대상 직접등록(DRS) 안내",
-"Davion이 최근 공매도 정황을 언급하며 주주가 DRS로 주식 보유를 독립 확인하는 방법을 안내했다. 증권사 수수료가 붙을 수 있고 회사는 특정 기관의 불법 행위를 주장하지 않는다고 밝혔다.",
-"중립",
-"https://www.financialcontent.com/article/gnwcq-2026-11-17-davion-healthcare-plc-provides-shareholders-with-guidance-on-direct-registration-and-confirmation-of-share-ownership"
-],
-[
-"11/16",
-"보도자료",
-"인디펜던스 케어 홈케어 14개 사업 인수 합의",
-"Davion이 10개 주의 홈케어 사업 14곳을 최대 1천만 달러에 인수하기로 조건에 합의했다. 대상의 2025년 합산 매출은 약 1700만 달러이며 최종 계약은 12월 말 목표이고 실사와 규제 승인에 달려 있어 불확실하다.",
-"호재",
-"https://www.financialcontent.com/article/gnwcq-2026-11-16-davion-healthcare-plc-agrees-to-terms-in-acquisition-of-independence-care-homecare-network"
-]
-],
-"SXTC": [
-[
-"10/08",
-"보도자료",
-"1,200만 달러 등록직접공모",
-"A클래스 800만 주(또는 선지급 워런트)를 주당 1.50달러에 팔고 같은 수의 워런트(행사가 1.50달러)를 준다. 희석 부담이 큰 구조다.",
-"악재",
-"https://www.nasdaq.com/press-release/china-sxt-pharmaceuticals-inc-announces-12-million-registered-direct-offering-2026-10"
-],
-[
-"10/22",
-"보도자료",
-"1대100 주식 병합 발표(10/26 시행)",
-"A클래스 주식 약 6,868만 주가 약 68.7만 주로 줄었다. 8월에도 1대80 병합을 했고 10월 8일에는 주당 1.50달러, 총 1,200만 달러 등록직접공모와 같은 수의 워런트를 발행해, 병합과 증자가 반복되는 종목이다. 12/07 프리마켓 급등의 직접 원인은 확인하지 못했다.",
-"중립",
-"https://www.nasdaq.com/press-release/china-sxt-pharmaceuticals-inc-announces-share-consolidation-2026-10-22"
-],
-[
-"12/07",
-"보도자료",
-"500만 달러 등록직접공모 발표",
-"A클래스 3,333,332주(또는 선지급 워런트)를 주당 1.50달러에 발행하고 같은 수의 워런트(행사가 1.50달러, 1년)를 준다. 워런트는 현금 행사 시 1주지만 무현금 방식을 택하면 워런트 1개당 9주가 나와 희석 폭이 크다. 종료 후 30일 안에 같은 조건으로 500만 달러를 추가할 수 있는 옵션도 있고 마감은 12/08경이다. 이후 정규장에서 -91.7% 급락했으나 원인을 이 공시로 단정할 수는 없다.",
-"악재",
-"https://www.globenewswire.com/news-release/2026/12/07/3416784/0/en/china-sxt-pharmaceuticals-inc-announces-5-million-registered-direct-offering.html"
-]
-],
-"PASW": [
-[
-"11/04",
-"보도자료",
-"종양세포 관련 특허 3건 230만 달러에 매입 계약",
-"Future Biotechnology Group의 특허 3건을 230만 달러에 사는 확정 계약을 맺었다. 10월 23일에는 1대40 주식 병합을 시행했다. 12/07 프리마켓 급등의 직접 원인은 확인하지 못했다.",
-"중립",
-"https://www.panabee.com/news/ping-an-biomedical-advances-biotech-pivot-with-2-3-million-patent-acquisition"
-]
-],
-"WFF": [
-[
-"10/27",
-"보도자료",
-"1대25 주식 병합 발표(10/30 시행)",
-"티커는 WFF로 유지된다. 10월 14일에는 주당 1.50달러, 약 1,800만 달러 규모 등록직접공모를 워런트와 함께 진행했고, 10월 21일에는 그 공모의 추가 매수권(최대 1,800만 달러)을 종료했다. 12/07 프리마켓 급등의 직접 원인은 확인하지 못했다.",
-"중립",
-"https://www.stocktitan.net/news/WFF/"
-]
-],
-"POAS": [
-[
-"11/18",
-"보도자료",
-"11월 12일 이상 거래에 대한 회사 입장 발표",
-"NYSE 아메리칸의 문의에 회사는 거래량 급증을 설명할 만한 미공개 중요 사항을 알지 못한다고 밝혔다. 엔지니어링·조달·시공(EPC) 사업으로의 전환을 추진 중이며 아직 개발 단계다. 12/07 프리마켓 급등의 직접 원인은 확인하지 못했다.",
-"중립",
-"https://www.stocktitan.net/news/POAS/phaos-technology-holdings-cayman-limited-provides-response-to-j1kzypmbutby.html"
-]
-],
-"EPRX": [
-[
-"12/07",
-"보도자료",
-"EP-104GI 2b상 중간 분석, 1차 평가변수 충족",
-"Eupraxia는 호산구성 식도염 치료제 EP-104GI의 2b상 RESOLVE 시험 중간 분석에서 120mg 용량이 24주차 조직학 1차 평가변수를 위약 대비 통계적으로 유의하게 충족했다고 발표했다. 연하 증상 개선 반응률은 120mg 65%, 160mg 68%, 위약 39%였고 회사는 120mg을 이후 용량으로 택해 FDA 2상 종료 회의를 요청할 계획이다. 다만 결과는 시험 대상의 절반가량만 반영한 중간 수치이며, 프리마켓에서 주가는 40% 넘게 급락해 기대에 못 미쳤다는 해석이 나온다.",
-"악재",
-"https://www.stocktitan.net/news/EPRX/eupraxia-pharmaceuticals-achieves-statistical-significance-in-the-g231iup9m257.html"
-]
-],
-"FFAI": [
-[
-"12/04",
-"8-K/보도자료",
-"나스닥 최소 입찰가 미달로 상장폐지 결정 통지",
-"나스닥 상장심사부가 11/30자 서한으로, 종가가 10/15~11/27 30거래일 연속 $1 미만이라며 상장폐지를 결정했다고 12/04에 알렸다. 7/24에 1대150 주식 병합을 해서 180일 유예를 받지 못하며, 12/07까지 청문회를 요청하지 않으면 12/09 개장부터 거래가 정지된다. 회사는 청문회를 요청할 계획이라고 밝혔고(요청 완료 여부는 확인 못 함), 12/15에 최대 1대80 병합 안건을 표결하는 임시 주총이 잡혀 있다.",
-"악재",
-"https://unusualwhales.com/news/faraday-future-8-k-nasdaq-delisting-determination-hearing-2026-12-04"
-]
-],
-"ELRY": [
-[
-"12/02",
-"보도자료",
-"인플렉션 포인트 VII와 합병 완료, 나스닥 ELRY 상장 예정",
-"화물 드론 업체 엘로이 에어가 특수목적인수회사(SPAC)와의 사업결합을 12월 2일 완료했다고 밝혔다. 주주 승인은 11월 25일에 있었고, 사전 출자(PIPE)를 합쳐 약 1억 7,500만 달러를 조달하며 12월 3일부터 나스닥에서 거래될 예정이라고 안내했다. 오늘 급등의 직접 원인은 확인하지 못했다.",
-"중립",
-"https://finviz.com/news/429429/elroy-air-and-inflection-point-acquisition-corp-vii-complete-business-combination"
-]
-],
-"ICCM": [
-[
-"12/07",
-"보도자료",
-"미국 상업 설치 기반 131% 증가 발표",
-"IceCure는 유방암 냉동절제 시스템 ProSense의 미국 활성 상업 설치 기반이 1년 전보다 131% 늘었다고 밝혔다. 6월 발표의 70%보다 증가세가 빨라졌다고 한다. 오리건·버지니아·사우스다코타·루이지애나에 새 사이트가 추가됐고 세 곳이 ChoICE 시판 후 연구에 합류했다. 절대 설치 대수는 공개되지 않았고 회사 자체 발표다. 11/30에는 2027년 메디케어 시설 수가가 12.54% 오른다고도 알렸다.",
-"호재",
-"https://www.prnewswire.com/news-releases/icecure-reports-131-year-over-year-growth-in-active-us-commercial-install-base-accelerating-from-70-growth-reported-five-months-earlier-302959089.html"
-]
-]
+ "ZCMD": [
+  [
+   "12/04",
+   "보도자료",
+   "300만 달러 등록공모 가격 결정",
+   "6백만 유닛을 유닛당 0.50달러에 팔아 총수익 약 300만 달러를 조달한다. 유닛마다 보통주(또는 선행출자 워런트)와 주식 9주를 살 수 있는 워런트가 붙는다. 투자자는 30일 내 300만 달러를 추가로 살 수 있고 마감은 12/07경, 배정대리인은 Univest다.",
+   "악재",
+   "https://www.stocktitan.net/news/ZCMD/zhongchao-inc-announces-pricing-of-3-million-registered-ueypirjmfqzb.html"
+  ]
+ ],
+ "INV": [
+  [
+   "12/02",
+   "8-K/보도자료",
+   "Innventure, 챕터11 파산보호 신청",
+   "본사와 자회사 2곳이 델라웨어 파산법원에 자발적 챕터11을 신청했다(사건번호 26-11917). 유동성 문제로 Accelsius 지배지분 등 운영사 지분의 법원 감독 매각을 추진한다. 8-K 기준 대출 채무는 약 1,510만 달러이고, 증권 보유자는 투자금 전액을 잃을 수 있다고 밝혔다.",
+   "악재",
+   "https://finviz.com/news/429306/innventure-inc-commences-voluntary-chapter-11-cases-to-conduct-court-supervised-sale-process"
+  ]
+ ],
+ "NXAT": [
+  [
+   "11/25",
+   "보도자료",
+   "신임 공동CEO로 Cheng Sin Yi 선임",
+   "이사회가 11/21자로 Cheng Sin Yi를 공동CEO에 임명했다. 공동CEO Ted Kim은 내년 초 물러나고 Myungjong Kim은 11/21 사임했다. 신임 CEO는 재무 기반과 지배구조 강화, 나스닥 상장 요건 충족을 우선과제로 꼽았다.",
+   "중립",
+   "https://finviz.com/news/427434/nexus-advanced-technologies-inc-appoints-cheng-sin-yi-as-co-chief-executive-officer"
+  ],
+  [
+   "11/23",
+   "공시",
+   "6-K/A, 12/28 임시주총 소집통지 정정",
+   "11/13 소집통지를 바로잡은 수정 6-K다. 임시주주총회는 12/28로 잡혀 있다. 세부 안건은 페이지에서 확인하지 못했다.",
+   "중립",
+   "https://www.stocktitan.net/sec-filings/NXAT/"
+  ],
+  [
+   "11/17",
+   "공시/보도자료",
+   "나스닥 직원, 상장폐지 결정 통보",
+   "최소 매수호가 1달러 요건 미충족을 이유로 나스닥 직원이 상장폐지 결정을 내렸고, 이를 6-K로 공시했다. 이의제기 절차나 청문회 세부는 페이지에서 확인하지 못했다.",
+   "악재",
+   "https://www.stocktitan.net/news/NXAT/"
+  ]
+ ],
+ "JEM": [
+  [
+   "12/03",
+   "보도자료",
+   "Lingcrest와 의류 공급망 투자펀드 MOU",
+   "Lingcrest와 국제 의류 공급망 투자펀드 설립을 검토하는 구속력 없는 MOU를 맺었다. 기간은 6개월이고 펀드는 아직 설립되지 않았으며 JEM의 출자 약정도 없다. 같은 날 주가는 전일 대비 약 23.6% 하락해 24.40달러였다.",
+   "중립",
+   "https://www.stocktitan.net/news/JEM/707-cayman-holdings-nasdaq-jem-and-lingcrest-ltd-sign-non-binding-aczuqhnlwnfa.html"
+  ],
+  [
+   "12/02",
+   "보도자료",
+   "동남아·남미 의류 사업 180일 시범 협약",
+   "Cheng International Media와 비독점 180일 시범 협약을 맺고 두 지역에서 각 1건의 기회를 찾는다. 양측 모두 자본 투입 약정은 없다. 페이지에 따르면 12/02 종가는 전일 대비 약 127.7% 올랐다.",
+   "중립",
+   "https://www.stocktitan.net/news/JEM/707-cayman-holdings-nasdaq-jem-signs-180-day-pilot-to-explore-iydcvqtvpuoq.html"
+  ],
+  [
+   "12/01",
+   "보도자료",
+   "AI·암호화폐 인프라 MOU 체결",
+   "Precious Choice Global과 동남·중앙아시아 데이터센터 및 컴퓨팅 인프라 투자를 논의하는 구속력 없는 MOU를 맺었다. 상대방이 검토 중인 투자 규모는 약 5천만 달러이며 확정된 자금은 없다. 양측 모두 언제든 협의를 중단할 수 있다.",
+   "중립",
+   "https://www.stocktitan.net/news/JEM/707-cayman-holdings-nasdaq-jem-signs-mou-with-precious-choice-global-s3ar6isykzja.html"
+  ]
+ ],
+ "NTHI": [
+  [
+   "11/24",
+   "보도자료",
+   "NEO212, FDA와 단일시험·가속승인 경로 합의",
+   "11/23 FDA 회의에서 재발성 교모세포종 대상 경구 NEO212의 단일 무작위 대조시험에 합의했다고 밝혔다. 종양반응과 반응지속기간 중간분석에 기반한 가속승인 경로도 논의됐다. 회사는 FDA 공식 회의록이 우선이며 승인을 뜻하지 않는다고 단서를 달았다.",
+   "호재",
+   "https://finviz.com/news/426709/neonc-announces-fda-agreement-on-single-study-design-and-accelerated-approval-pathway-for-neo212"
+  ],
+  [
+   "11/19",
+   "보도자료",
+   "NEO212 FDA 종료 1상 회의, 11/23로 연기",
+   "FDA가 NEO212 1상 종료 Type B 회의를 11/17에서 11/23로 옮겼다. 2상 설계, 환자군, 평가변수, 용량 및 규제 경로를 협의할 예정이다. 권장 2상 용량은 610mg이다.",
+   "중립",
+   "https://finviz.com/news/425439/neonc-technologies-announces-fda-rescheduled-neo212-end-of-phase-1-type-b-meeting-to-november-23"
+  ],
+  [
+   "11/17",
+   "보도자료",
+   "비강 NEO100 2a상, 부분반응 추가 확인",
+   "중간분석에서 객관반응률이 12.5%(24명 중 3명)로 8월 8.3%보다 올랐다. 6개월 무진행생존율은 48.9%로 사전 기준 20%를 웃돌았다(p=0.0047). 중앙 전체생존기간은 26.1개월이다. 단일군 시험이라 최종 분석에서 바뀔 수 있다.",
+   "호재",
+   "https://www.stocktitan.net/news/NTHI/ne-onc-reports-additional-partial-response-in-phase-2a-study-of-vnjwpubmm1y8.html"
+  ],
+  [
+   "11/16",
+   "보도자료",
+   "CEO, 올해 장내매수 150만 달러 초과",
+   "CEO가 11/13 자기자금으로 3만 주를 장내 매수했다. 올해 누적 매수는 37.1만 주, 150만 달러 이상이다. NEO100은 2027년 1월 초 FDA Type B 회의가 예정돼 있다.",
+   "호재",
+   "https://www.stocktitan.net/news/NTHI/ne-onc-ceo-amir-heshmatpour-s-2026-open-market-share-purchases-9kst1wovj0nl.html"
+  ]
+ ],
+ "RACC": [
+  [
+   "11/16",
+   "공시",
+   "13G/A 다수 제출(ADAR1 등)",
+   "ADAR1 Capital은 클래스A 767,000주(약 9.9%)를 보고했다. Trails Edge Biotechnology Master Fund는 822,500주(약 9.0%)를 보고했다. Perceptive Advisors는 9/30 기준 0주로 보고했다.",
+   "중립",
+   "https://www.stocktitan.net/sec-filings/RACC/"
+  ]
+ ],
+ "SST": [
+  [
+   "11/20",
+   "공시",
+   "NYSE 상장폐지 Form 25 제출",
+   "NYSE 상장 및 등록 말소를 알리는 Form 25가 제출됐다.",
+   "악재",
+   "https://www.stocktitan.net/sec-filings/SST/"
+  ]
+ ],
+ "CETX": [
+  [
+   "11/20",
+   "공시",
+   "DEF 14C, 1대2~1대6 주식병합 안건",
+   "정보성 위임장(DEF 14C)에서 1대2~1대6 범위의 주식병합 안을 제시했다. 병합 비율 확정이나 시행일은 확인하지 못했다.",
+   "중립",
+   "https://www.stocktitan.net/sec-filings/CETX/"
+  ],
+  [
+   "11/16",
+   "보도자료",
+   "AIS 약 210만 달러 신규 수주(폐수 인프라)",
+   "자회사 AIS가 약 210만 달러 수주를 발표했다. 가장 큰 건은 중대서양 폐수처리장 개선용 제작 주문 약 84.5만 달러다. 펜실베이니아 그릿 제거 계약은 244,900달러다. Water Online에는 11/25로 재게재돼 있다.",
+   "호재",
+   "https://finviz.com/news/423082/cemtrexs-ais-secures-approximately-21-million-in-new-awards-expanding-its-position-in-wastewater-infrastructure"
+  ]
+ ],
+ "QCLS": [
+  [
+   "12/03",
+   "보도자료",
+   "광학 DAC 'Q/C LightDAC' 개발 착수",
+   "광 컴퓨팅 로드맵의 첫 소자인 광학 디지털-아날로그 변환기 개발을 시작했다. 5단계 로드맵이며 현금 약 1천만 달러로 2027년 이후까지 자금을 댄다고 밝혔다. AI 생태계 후보 파트너들과 NDA를 맺었고 Sandia 연구소와도 협업 중이다.",
+   "호재",
+   "https://www.stocktitan.net/news/QCLS/q-c-technologies-begins-development-of-the-q-c-light-dactm-an-5ezft5p0grim.html"
+  ],
+  [
+   "11/16",
+   "보도자료",
+   "현금·투자 1천만 달러 초과, 광프로세서 개발 자금",
+   "3분기 말 현금과 시장성 증권이 1천만 달러를 넘는다고 밝혔다. 광학처리장치(OPU) 초기 설계를 올해 말까지 공개하고 2027년에 하드웨어 시연을 하겠다는 계획이다.",
+   "호재",
+   "https://finviz.com/news/423272/qc-technologies-reports-over-10-million-in-cash-and-investments-to-fund-development-of-its-optical-processing-unit"
+  ]
+ ],
+ "YOUL": [
+  [
+   "12/01",
+   "보도자료",
+   "체화AI 데이터 사업 출범",
+   "로봇과 AI 학습용 인간 동작 및 직무 데이터 수집 사업을 시작한다. 지안과 장먼에서 시범 운영하며 중국용 Lanyu Xingtu와 싱가포르 기반 해외용 Cyanharvest 브랜드를 쓴다. 지점은 국내 180곳, 파트너 기업은 1만 곳 이상이고, 수집망을 100개 이상 도시로 넓힐 계획이다.",
+   "호재",
+   "https://www.webull.com/news/16018627939673088"
+  ]
+ ],
+ "CURV": [
+  [
+   "12/03",
+   "8-K/실적",
+   "Torrid 3분기 실적, 연간 가이던스 하향",
+   "순매출은 2.197억 달러로 6.6% 감소했고, 순손실은 590만 달러(주당 -0.06달러)다. 조정 EBITDA는 760만 달러, 매장은 453개다. 연간 순매출 가이던스는 9.26~9.31억 달러, 조정 EBITDA는 5,400만~5,700만 달러로 낮췄다. 시간외 주가는 약 23% 하락했다.",
+   "악재",
+   "https://www.stocktitan.net/news/CURV/torrid-reports-third-quarter-2026-results-and-updates-fiscal-2026-zbgiz5tsd0mb.html"
+  ],
+  [
+   "11/19",
+   "보도자료",
+   "3분기 실적 발표일 공지",
+   "3분기 2026 실적 발표 일정을 알리는 공지다. 세부 일정은 페이지 요약에서 확인하지 못했다.",
+   "중립",
+   "https://www.stocktitan.net/news/CURV/torrid-announces-reporting-date-for-third-quarter-2026-financial-smk18fcumcz0.html"
+  ]
+ ],
+ "VBIO": [
+  [
+   "12/04",
+   "보도자료",
+   "CDMO 철수, 순수 바이오로직스로 전환",
+   "자회사 Velocity Bioworks 운영을 종료하고 제조사업 매각을 모색한다. 연간 운영비를 약 1,900만 달러(50%) 줄일 것으로 예상한다. 9/30 현금은 82.7만 달러이고 주가는 이날 약 32% 하락했다.",
+   "악재",
+   "https://www.stocktitan.net/news/VBIO/valion-bio-accelerates-strategic-pivot-to-pure-play-biologics-6dzeslk6jxg3.html"
+  ],
+  [
+   "11/25",
+   "보도자료",
+   "1대4 주식병합 발표",
+   "11/12 주총 승인을 받은 1대4 병합이 11/30 개장부터 적용된다. 티커는 VBIO로 유지되고 새 CUSIP은 918942301이다. 최소 주가 요건 충족이 목적이다. 8월 1대25 병합 이후에도 하루 21% 하락한 전례가 있다.",
+   "악재",
+   "https://www.stocktitan.net/news/VBIO/valion-bio-announces-1-for-4-reverse-stock-split-intended-to-broaden-1lr3tqcarnb7.html"
+  ],
+  [
+   "11/23",
+   "보도자료",
+   "방사선 대응제 Entolimod 개발 홍보",
+   "우크라이나 원전 안전 경고를 언급하며 급성방사선증후군 치료제 후보 Entolimod를 부각했다. NIAID 지원 동물시험 톱라인 결과는 2026년 12월로 예상된다.",
+   "중립",
+   "https://www.stocktitan.net/news/VBIO/valion-bio-advancing-radiation-countermeasure-amid-heightened-9iy151gi6jnu.html"
+  ],
+  [
+   "11/19",
+   "보도자료",
+   "전 미 육군 규제 책임자 Balboni 박사를 자문위원으로 영입",
+   "전 미 육군 규제 책임자 출신 바이오 CEO를 자문위원으로 영입했다고 알렸다. 세부 수치는 확인하지 못했다.",
+   "중립",
+   "https://www.stocktitan.net/news/VBIO/valion-bio-welcomes-former-u-s-army-regulatory-leader-and-biotech-8opsrqtnrrsz.html"
+  ],
+  [
+   "11/17",
+   "보도자료",
+   "Entolimod 200리터 생산 완료",
+   "San Antonio 시설에서 200리터 생산 런을 마쳤다. 규모는 지난 1월 50리터의 약 4배이고, 생산성은 과거 자료보다 약 27% 높았다. 이 물질은 진행 중인 AFRRI 연구에 공급된다.",
+   "호재",
+   "https://www.stocktitan.net/news/VBIO/valion-bio-reports-completion-of-200-liter-entolimod-production-run-wmwqxdevr5le.html"
+  ]
+ ],
+ "AKAN": [
+  [
+   "12/04",
+   "뉴스",
+   "1,200만 달러 우선주 공모 가격 결정",
+   "Univest 단독 인수로 시리즈A 전환우선주 12,000주(주당 1,000달러)를 팔아 1,200만 달러를 조달한다. 배당은 연 10%이고 전환가 하한은 0.612달러다. 자금은 멕시코 통신 인프라 전환과 일부 부채 상환에 쓴다. 보도는 희석 우려를 지적했다.",
+   "악재",
+   "https://dealroom.co/news/178944-akanda-prices-12m-preferred-share-offering-to-fund-telecom-pivot/"
+  ],
+  [
+   "11/20",
+   "공시",
+   "F-1/A 제출(우선주 공모, 연 10% 배당)",
+   "우선주 공모 관련 F-1 수정본을 냈고, 연 10% 배당 조건이 담겨 있다.",
+   "악재",
+   "https://www.stocktitan.net/sec-filings/AKAN/"
+  ]
+ ],
+ "BCTX": [
+  [
+   "12/03",
+   "보도자료",
+   "공모 가격 결정, 640만 달러 조달",
+   "보통주 320만 주를 주당 2.00달러에 최선노력 방식으로 판매해 총 640만 달러를 조달한다. 마감 예정은 12/07이고 배정대리인은 ThinkEquity다.",
+   "악재",
+   "https://www.stocktitan.net/news/BCTX/bria-cell-therapeutics-announces-pricing-of-public-lokc1x583ndy.html"
+  ],
+  [
+   "12/03",
+   "보도자료",
+   "3상 목표 환자 등록 달성",
+   "유방암 3상 Bria-ABC가 목표인 354명(양 군 각 177명)을 채웠다. 사망 144건 시점에 사전 지정 중간 생존분석을 하며 시험은 계속 열려 있다. 이날 주가는 약 8.8% 하락했다.",
+   "호재",
+   "https://www.stocktitan.net/news/BCTX/bria-cell-achieves-target-enrollment-milestone-in-phase-3-vaccine-zh32564ll1dw.html"
+  ],
+  [
+   "12/03",
+   "보도자료",
+   "공모 추진 발표",
+   "같은 날 공개 공모를 시작한다고 공지했다. 세부 조건은 가격 결정 발표에서 확정됐다.",
+   "악재",
+   "https://www.stocktitan.net/news/BCTX/bria-cell-therapeutics-announces-proposed-public-qtn0mz8sffsn.html"
+  ],
+  [
+   "11/24",
+   "보도자료",
+   "SABCS 2026 포스터 5건 발표 예정",
+   "12/08~11 SABCS에서 3상 바이오마커 분석 등을 발표한다. 228명 풀링 분석에서 PD-L1 CPS 2 이상 환자의 중앙 생존기간은 11.5개월로 4.9개월보다 길었다(HR 0.30). 탐색적 분석이다.",
+   "호재",
+   "https://www.stocktitan.net/news/BCTX/bria-cell-to-present-five-clinical-posters-including-late-breaking-4sb5fu3cuvri.html"
+  ]
+ ],
+ "LOOP": [
+  [
+   "12/02",
+   "보도자료",
+   "독일 첫 공장 사전 FEED 계약 체결",
+   "합작사 Infinite Loop Europe가 Schwarzheide 공장 사전 FEED 계약을 맺었다. 연 7만 톤 PET, 기간 약 6개월, 가동 목표는 2031년이다. 계약 금액은 공개되지 않았고 투자 결정은 아직 남았다. 12/03 주가는 13.9% 상승했다.",
+   "호재",
+   "https://www.stocktitan.net/news/LOOP/loop-industries-signs-pre-feed-engineering-contract-for-the-first-4c7jeg8p7z51.html"
+  ],
+  [
+   "11/27",
+   "보도자료",
+   "11/30 기업 업데이트 콘퍼런스콜 개최 공지",
+   "11/30 오전 8시 45분(ET)에 투자자 대상 콜을 연다는 안내다.",
+   "중립",
+   "https://www.stocktitan.net/news/LOOP/loop-industries-to-host-corporate-update-conference-call-on-monday-th5ubgkwcqxb.html"
+  ],
+  [
+   "11/25",
+   "보도자료",
+   "임시 CEO 선임, 590만 달러 조달",
+   "Solomita CEO가 사임하고 Adel Essaddam이 임시 CEO로 선임됐다. ATM으로 약 3,560만 주를 팔아 590만 달러를 조달했다. 인도 합작 공장은 자본 1.46억 달러 규모이고 2029년 개장을 목표로 한다.",
+   "중립",
+   "https://www.stocktitan.net/news/LOOP/loop-industries-appoints-adel-essaddam-interim-ceo-raises-5-9-wbviiyom4g2u.html"
+  ]
+ ],
+ "CHSN": [
+  [
+   "12/01",
+   "보도자료",
+   "100대1 주식병합 발표",
+   "12/03 나스닥 개장 때부터 100대1 병합을 시행한다. 클래스A 주식은 약 7,241만 주에서 약 72.4만 주로 줄고 티커는 CHSN을 유지한다. 신규 CUSIP은 G2104U123이다.",
+   "중립",
+   "https://www.stocktitan.net/news/CHSN/chanson-international-holding-announces-100-for-1-share-a5x3vy6oqd4m.html"
+  ]
+ ],
+ "RETO": [
+  [
+   "12/04",
+   "보도자료",
+   "1,000만 달러 등록직접공모 가격 결정",
+   "클래스A 500만 주를 주당 2.00달러에 팔고 행사가 11.55달러 워런트 500만 개를 함께 준다. 총수익은 약 1,000만 달러이며, 투자자는 30일 내 1,000만 달러를 추가로 살 수 있다. 마감은 12/07경이고 배정대리인은 Univest다.",
+   "악재",
+   "https://www.thailand-business-news.com/?p=343961"
+  ]
+ ],
+ "POLA": [
+  [
+   "12/03",
+   "보도자료",
+   "T3 디펜스와 방산 공동 진출 MOU 체결",
+   "Polar Power가 T3 Defense와 미국·이스라엘·동맹국 방산 계약을 함께 추진하는 비구속 MOU를 맺었다. 이미 이스라엘 방산 입찰에 공동 응찰했으나 구속력은 기밀유지·독점 조항뿐이고 거래 금액은 공개되지 않았다.",
+   "중립",
+   "https://finviz.com/news/429954/t3-defense-and-polar-power-sign-strategic-memorandum-of-understanding-to-jointly-pursue-defense-contracts-in-the-us-israel-and-allied-markets"
+  ]
+ ],
+ "FGL": [
+  [
+   "12/04",
+   "보도자료",
+   "말레이시아 태양광 자산에 최대 1억 달러 투자 구상",
+   "Founder Group이 3년간 태양광 발전소 지분 인수·개발에 최대 1억 달러(대출 포함 총사업비 기준)를 투자하는 계획을 밝혔다. 다만 확보된 자금이나 계약 물량이 있는 것은 아니고 계획 목표 단계라고 명시했다.",
+   "중립",
+   "https://www.financialcontent.com/article/gnwcq-2026-12-4-founder-group-accelerates-solar-asset-ownership-strategy-with-proposed-us100-million-investment-program"
+  ]
+ ],
+ "JAGX": [
+  [
+   "11/20",
+   "보도자료",
+   "1대25 주식병합 발표, 11/24 시행",
+   "Jaguar Health가 1대25 주식병합을 발표했고 11/24 장 시작부터 병합 후 가격으로 거래된다. 주주총회 승인을 받은 조치이며 나스닥 상장 기준 충족이 목적이다.",
+   "악재",
+   "https://finviz.com/news/425784/jaguar-health-inc-announces-reverse-stock-split"
+  ],
+  [
+   "11/16",
+   "실적",
+   "2026년 3분기 실적, 매출 24% 감소",
+   "3분기 매출은 234만 달러로 전년 308만 달러보다 24.0% 줄었다. 제품 매출이 55만 달러로 급감한 반면 라이선스·보조금 매출이 179만 달러로 늘었고, 순손실은 583만 달러로 960만 달러보다 줄었다.",
+   "중립",
+   "https://www.valuethemarkets.com/news/press-releases/jaguar-health-reports-third-quarter-2026-financials"
+  ]
+ ],
+ "SPWR": [
+  [
+   "11/27",
+   "8-K/보도자료",
+   "3분기 10-Q 지연 제출로 나스닥 결격 통보",
+   "SunPower가 11/23 나스닥으로부터 분기보고서(10-Q) 미제출에 따른 결격 통지를 받았다. 60일 이내에 회복 계획을 제출해야 하며 당장 상장 지위에는 영향이 없고 회사는 가능한 빨리 제출하겠다고 밝혔다.",
+   "악재",
+   "https://finviz.com/news/427631/sunpower-receives-notice-of-deficiency-from-nasdaq-related-to-delayed-filing-of-quarterly-report-on-form-10-q-for-third-quarter-2026"
+  ],
+  [
+   "11/19",
+   "실적",
+   "Q3 매출 6510만 달러, 전분기 대비 증가",
+   "3분기 매출이 6510만 달러로 전분기보다 1020만 달러 늘었고, 비GAAP 영업손실은 490만 달러로 전분기 1780만 달러에서 줄었다. GAAP 영업손실은 5200만 달러이고 현금은 1310만 달러이며 4분기 매출 목표는 6180만 달러다.",
+   "중립",
+   "https://globenewswire.com/news-release/2026/11/19/3406438/0/en/sunpower-q3-26-financial-recovery.html"
+  ],
+  [
+   "11/17",
+   "보도자료",
+   "Q3 실적 웹캐스트를 11/19 개최한다고 공지",
+   "SunPower가 11/19 오후 1시(미 동부) 3분기 실적 웹캐스트를 연다고 알렸다. 참석 등록 방법과 IR 연락처가 안내됐다.",
+   "중립",
+   "https://finviz.com/news/424346/sunpower-to-report-q326-results-november-19"
+  ],
+  [
+   "11/16",
+   "보도자료",
+   "1대35 주식병합 발표, 11/18 병합 후 거래",
+   "SunPower가 1대35 주식병합을 발표했다. 11/17 장 마감 후 효력이 발생하고 11/18부터 병합 후 거래되며 발행주식은 약 3억 2740만 주에서 약 935만 주로 줄고 워런트 행사가는 11.50달러에서 402.50달러가 된다. 나스닥 최소 입찰가 요건 회복이 목적이다.",
+   "악재",
+   "https://globenewswire.com/news-release/2026/11/16/3403613/0/en/sunpower-announces-reverse-stock-split.html"
+  ]
+ ],
+ "GOVX": [
+  [
+   "12/04",
+   "뉴스",
+   "증액된 592만 달러 공모 가격 결정",
+   "GeoVax가 약 173만 6천 주(또는 사전출자 워런트)를 주당 3.408달러에 팔아 592만 달러를 조달하는 공모를 확정했다. 마감은 12/07 전후로 예상되고 회사 제출 서류상 현금은 2027년 1분기까지만 버틸 수 있다고 한다.",
+   "악재",
+   "https://dealroom.co/news/179069-geovax-raises-5-92m-to-fund-phase-3-mpox-vaccine-trial/"
+  ]
+ ],
+ "ELPW": [
+  [
+   "12/04",
+   "보도자료",
+   "2550만 달러 유통 계약 이행, 누적 납품 230만 달러",
+   "Elong Power가 연 2550만 달러 규모 옴니채널 판매 계약에서 주문 3건을 마쳐 누적 납품액이 230만 달러가 됐다고 밝혔다. 최초 주문 대비 매출총이익률이 수 배 개선됐다고 하나 구체 수치는 없고, 계약 총액 대비 납품 비중은 아직 작다.",
+   "호재",
+   "https://finviz.com/news/430239/elong-power-nasdaq-elpw-accelerates-global-distribution-strategy-us255-million-framework-agreement-continues-to-be-fulfilled-with-cumulative-us23-million-in-orders-delivered-and-earnings-quality-improved"
+  ]
+ ],
+ "VAI": [
+  [
+   "11/16",
+   "보도자료",
+   "오하이오 18MW 컴퓨팅센터 인수 완료",
+   "Valor Energy가 오하이오주 영스타운의 18MW 컴퓨팅센터를 보유한 Glorious Star LLC 지분 100% 인수를 마쳤다. AI·고성능 컴퓨팅 데이터센터로 전환하며 총 약 7억 달러(1단계 약 2억 달러)를 계획하지만 확정되지 않았고 자금 조달도 확보되지 않았다.",
+   "중립",
+   "https://www.financialcontent.com/article/gnwcq-2026-11-16-valor-energy-inc-closes-acquisition-of-18mw-computing-center-in-youngstown-ohio-accelerating-ai-data-center-expansion"
+  ]
+ ],
+ "OXBR": [
+  [
+   "11/30",
+   "보도자료",
+   "AIGridWorks, 2027년 30MW 확보 목표",
+   "Oxbridge의 자회사 AIGridWorks가 미국 3개 부지에서 개발을 진행 중이며 2027년 약 30MW, 이후 약 120MW까지 확대할 가능성이 있다고 밝혔다. 이 수치는 추정치이고 계약·승인 등 조건이 붙으며 블랙스톤의 AWS 데이터센터 인수와 직접 비교할 수 없다고 선을 그었다.",
+   "중립",
+   "https://finviz.com/news/427830/oxbridges-aigridworks-targets-30-mw-of-data-center-power-capacity-in-2027-with-line-of-sight-to-120-mw"
+  ]
+ ],
+ "FOFO": [
+  [
+   "12/04",
+   "보도자료",
+   "로봇 학습 데이터 계약, 최대 3천만 달러",
+   "FOFO의 싱가포르 자회사가 홍콩 건설서비스 그룹 AJVG와 1년간 최대 300만 달러(원문 표기 기준) 규모 로봇 훈련 데이터 계약을 맺었다. 1단계 확정 주문은 100만 달러이고 나머지 200만 달러는 후속 발주 시에만 구속력이 생긴다. 제목의 3천만 달러와 본문 300만 달러가 다르므로 원문 확인이 필요하다.",
+   "호재",
+   "https://finviz.com/news/430314/fofo-enters-embodied-ai-and-robotics-market-with-up-to-us30-million-robot-training-data-agreement"
+  ],
+  [
+   "12/02",
+   "보도자료",
+   "XOX 테크놀로지 지분 30% 인수 MOU",
+   "FOFO가 XOX Technology 지분 30%를 642만 8571달러(투자 전 기업가치 1500만 달러)에 인수하는 비구속 MOU를 맺었다. 이사 5명 중 2명을 지명하고 12개월 내 51%까지 늘릴 옵션이 있으나 실사와 독립 평가, 최종 계약이 필요하다.",
+   "중립",
+   "https://finviz.com/news/429312/fofo-signs-non-binding-mou-for-proposed-30-investment-in-xox-technology-limited-a-technology-service-provider-to-a-decentralized-derivatives-platform"
+  ],
+  [
+   "12/02",
+   "보도자료",
+   "홍콩 패밀리오피스에 600만 달러 사모 발행",
+   "FOFO가 홍콩 패밀리오피스 MVPI Citadel에 신주 150만 주를 주당 4.00달러에 발행해 총 600만 달러를 조달한다. 자금은 핀테크 전략 투자와 운영자금에 쓰이며 투자 건은 아직 확정 계약이 없고 나스닥 요건 등 마감 조건이 남아 있다.",
+   "중립",
+   "https://finviz.com/news/429308/fofo-announces-us60-million-private-placement-at-us400-per-share-with-hong-kong-family-office"
+  ]
+ ],
+ "PSNY": [
+  [
+   "11/30",
+   "뉴스",
+   "폴스타 3분기 손실 4억 300만 달러, 미국 신차 판매 철수 계획",
+   "electrive 보도에 따르면 3분기 순손실은 4억 300만 달러로 10.4% 늘었고 매출총이익률은 -18.1%였다. 미 상무부가 2027 모델 판매 승인을 거부해 재고 소진 후 미국 신차 판매에서 철수할 계획이며 2026년 판매 성장 가이던스는 한 자릿수 초중반으로 낮췄다.",
+   "악재",
+   "https://electrive.com/2026/11/30/polestar-reports-us403-million-quarterly-loss"
+  ],
+  [
+   "11/25",
+   "실적",
+   "2026년 3분기 및 9개월 선별 실적 발표",
+   "3분기 매출은 6억 4200만 달러로 14.3% 감소했고 순손실 4억 300만 달러, 조정 EBITDA는 -2억 5100만 달러였다. 9월 말 현금은 6억 5300만 달러로 연초 11억 5900만 달러에서 줄었고, 지리 계열 4억 달러 주주대출 등 약 34억 달러 자금을 확보했다.",
+   "악재",
+   "https://finviz.com/news/427247/polestar-reports-select-results-for-the-third-quarter-and-first-nine-months-of-2026"
+  ]
+ ],
+ "DAVI": [
+  [
+   "12/03",
+   "보도자료",
+   "지식재산 포트폴리오 분사 추진",
+   "Davion이 전체 지식재산(IP) 포트폴리오를 별도 회사로 분사해 독립 나스닥 상장을 추진한다. 5주당 신주 4주를 배정하며 완료 목표는 2027년 2월 초이고, 외부 평가는 3억 2천만 달러 이상이지만 아직 매출은 없다.",
+   "중립",
+   "https://www.financialcontent.com/article/gnwcq-2026-12-3-davion-healthcare-plc-announces-proposed-spin-off-of-its-intellectual-property-portfolio"
+  ],
+  [
+   "11/30",
+   "보도자료",
+   "이례적 거래량과 공매도 조사 계속 발표",
+   "Davion이 상장 직후 10/27~29 사흘간 약 1490만 주가 거래됐고 이는 발행주식 2500만 주의 약 59.6%라고 밝혔다. 회사는 불법 공매도나 시세조종에 대해 확정적 결론은 내지 않았으며 SEC·FINRA·나스닥에 넘길 수 있다고 했다.",
+   "중립",
+   "https://www.biopharmawatch.com/news/DAVI/davion-healthcare-trading-volumes-investigation"
+  ],
+  [
+   "11/25",
+   "보도자료",
+   "직접등록(DRS) 이전 지연 주주 제보 요청",
+   "Davion이 증권사에서 이전 대행사 Vstock으로 주식을 옮길 때 지연을 겪은 주주에게 거래 내역을 이메일로 보내 달라고 요청했다. 수집 정보는 자문사와 SEC·FINRA·나스닥에 공유될 수 있으며 지연만으로 결제 실패를 뜻하지는 않는다고 덧붙였다.",
+   "중립",
+   "https://www.financialcontent.com/article/gnwcq-2026-11-25-davion-healthcare-plc-invites-shareholders-to-report-difficulties-in-completing-direct-registration-share-drs-transfers"
+  ],
+  [
+   "11/17",
+   "보도자료",
+   "주주 대상 직접등록(DRS) 안내",
+   "Davion이 최근 공매도 정황을 언급하며 주주가 DRS로 주식 보유를 독립 확인하는 방법을 안내했다. 증권사 수수료가 붙을 수 있고 회사는 특정 기관의 불법 행위를 주장하지 않는다고 밝혔다.",
+   "중립",
+   "https://www.financialcontent.com/article/gnwcq-2026-11-17-davion-healthcare-plc-provides-shareholders-with-guidance-on-direct-registration-and-confirmation-of-share-ownership"
+  ],
+  [
+   "11/16",
+   "보도자료",
+   "인디펜던스 케어 홈케어 14개 사업 인수 합의",
+   "Davion이 10개 주의 홈케어 사업 14곳을 최대 1천만 달러에 인수하기로 조건에 합의했다. 대상의 2025년 합산 매출은 약 1700만 달러이며 최종 계약은 12월 말 목표이고 실사와 규제 승인에 달려 있어 불확실하다.",
+   "호재",
+   "https://www.financialcontent.com/article/gnwcq-2026-11-16-davion-healthcare-plc-agrees-to-terms-in-acquisition-of-independence-care-homecare-network"
+  ]
+ ],
+ "SXTC": [
+  [
+   "10/08",
+   "보도자료",
+   "1,200만 달러 등록직접공모",
+   "A클래스 800만 주(또는 선지급 워런트)를 주당 1.50달러에 팔고 같은 수의 워런트(행사가 1.50달러)를 준다. 희석 부담이 큰 구조다.",
+   "악재",
+   "https://www.nasdaq.com/press-release/china-sxt-pharmaceuticals-inc-announces-12-million-registered-direct-offering-2026-10"
+  ],
+  [
+   "10/22",
+   "보도자료",
+   "1대100 주식 병합 발표(10/26 시행)",
+   "A클래스 주식 약 6,868만 주가 약 68.7만 주로 줄었다. 8월에도 1대80 병합을 했고 10월 8일에는 주당 1.50달러, 총 1,200만 달러 등록직접공모와 같은 수의 워런트를 발행해, 병합과 증자가 반복되는 종목이다. 12/07 프리마켓 급등의 직접 원인은 확인하지 못했다.",
+   "중립",
+   "https://www.nasdaq.com/press-release/china-sxt-pharmaceuticals-inc-announces-share-consolidation-2026-10-22"
+  ],
+  [
+   "12/07",
+   "보도자료",
+   "500만 달러 등록직접공모 발표",
+   "A클래스 3,333,332주(또는 선지급 워런트)를 주당 1.50달러에 발행하고 같은 수의 워런트(행사가 1.50달러, 1년)를 준다. 워런트는 현금 행사 시 1주지만 무현금 방식을 택하면 워런트 1개당 9주가 나와 희석 폭이 크다. 종료 후 30일 안에 같은 조건으로 500만 달러를 추가할 수 있는 옵션도 있고 마감은 12/08경이다. 이후 정규장에서 -91.7% 급락했으나 원인을 이 공시로 단정할 수는 없다.",
+   "악재",
+   "https://www.globenewswire.com/news-release/2026/12/07/3416784/0/en/china-sxt-pharmaceuticals-inc-announces-5-million-registered-direct-offering.html"
+  ]
+ ],
+ "PASW": [
+  [
+   "11/04",
+   "보도자료",
+   "종양세포 관련 특허 3건 230만 달러에 매입 계약",
+   "Future Biotechnology Group의 특허 3건을 230만 달러에 사는 확정 계약을 맺었다. 10월 23일에는 1대40 주식 병합을 시행했다. 12/07 프리마켓 급등의 직접 원인은 확인하지 못했다.",
+   "중립",
+   "https://www.panabee.com/news/ping-an-biomedical-advances-biotech-pivot-with-2-3-million-patent-acquisition"
+  ]
+ ],
+ "WFF": [
+  [
+   "10/27",
+   "보도자료",
+   "1대25 주식 병합 발표(10/30 시행)",
+   "티커는 WFF로 유지된다. 10월 14일에는 주당 1.50달러, 약 1,800만 달러 규모 등록직접공모를 워런트와 함께 진행했고, 10월 21일에는 그 공모의 추가 매수권(최대 1,800만 달러)을 종료했다. 12/07 프리마켓 급등의 직접 원인은 확인하지 못했다.",
+   "중립",
+   "https://www.stocktitan.net/news/WFF/"
+  ]
+ ],
+ "POAS": [
+  [
+   "11/18",
+   "보도자료",
+   "11월 12일 이상 거래에 대한 회사 입장 발표",
+   "NYSE 아메리칸의 문의에 회사는 거래량 급증을 설명할 만한 미공개 중요 사항을 알지 못한다고 밝혔다. 엔지니어링·조달·시공(EPC) 사업으로의 전환을 추진 중이며 아직 개발 단계다. 12/07 프리마켓 급등의 직접 원인은 확인하지 못했다.",
+   "중립",
+   "https://www.stocktitan.net/news/POAS/phaos-technology-holdings-cayman-limited-provides-response-to-j1kzypmbutby.html"
+  ]
+ ],
+ "EPRX": [
+  [
+   "12/07",
+   "보도자료",
+   "EP-104GI 2b상 중간 분석, 1차 평가변수 충족",
+   "Eupraxia는 호산구성 식도염 치료제 EP-104GI의 2b상 RESOLVE 시험 중간 분석에서 120mg 용량이 24주차 조직학 1차 평가변수를 위약 대비 통계적으로 유의하게 충족했다고 발표했다. 연하 증상 개선 반응률은 120mg 65%, 160mg 68%, 위약 39%였고 회사는 120mg을 이후 용량으로 택해 FDA 2상 종료 회의를 요청할 계획이다. 다만 결과는 시험 대상의 절반가량만 반영한 중간 수치이며, 프리마켓에서 주가는 40% 넘게 급락해 기대에 못 미쳤다는 해석이 나온다.",
+   "악재",
+   "https://www.stocktitan.net/news/EPRX/eupraxia-pharmaceuticals-achieves-statistical-significance-in-the-g231iup9m257.html"
+  ]
+ ],
+ "FFAI": [
+  [
+   "12/04",
+   "8-K/보도자료",
+   "나스닥 최소 입찰가 미달로 상장폐지 결정 통지",
+   "나스닥 상장심사부가 11/30자 서한으로, 종가가 10/15~11/27 30거래일 연속 $1 미만이라며 상장폐지를 결정했다고 12/04에 알렸다. 7/24에 1대150 주식 병합을 해서 180일 유예를 받지 못하며, 12/07까지 청문회를 요청하지 않으면 12/09 개장부터 거래가 정지된다. 회사는 청문회를 요청할 계획이라고 밝혔고(요청 완료 여부는 확인 못 함), 12/15에 최대 1대80 병합 안건을 표결하는 임시 주총이 잡혀 있다.",
+   "악재",
+   "https://unusualwhales.com/news/faraday-future-8-k-nasdaq-delisting-determination-hearing-2026-12-04"
+  ]
+ ],
+ "ELRY": [
+  [
+   "12/02",
+   "보도자료",
+   "인플렉션 포인트 VII와 합병 완료, 나스닥 ELRY 상장 예정",
+   "화물 드론 업체 엘로이 에어가 특수목적인수회사(SPAC)와의 사업결합을 12월 2일 완료했다고 밝혔다. 주주 승인은 11월 25일에 있었고, 사전 출자(PIPE)를 합쳐 약 1억 7,500만 달러를 조달하며 12월 3일부터 나스닥에서 거래될 예정이라고 안내했다. 오늘 급등의 직접 원인은 확인하지 못했다.",
+   "중립",
+   "https://finviz.com/news/429429/elroy-air-and-inflection-point-acquisition-corp-vii-complete-business-combination"
+  ]
+ ],
+ "ICCM": [
+  [
+   "12/07",
+   "보도자료",
+   "미국 상업 설치 기반 131% 증가 발표",
+   "IceCure는 유방암 냉동절제 시스템 ProSense의 미국 활성 상업 설치 기반이 1년 전보다 131% 늘었다고 밝혔다. 6월 발표의 70%보다 증가세가 빨라졌다고 한다. 오리건·버지니아·사우스다코타·루이지애나에 새 사이트가 추가됐고 세 곳이 ChoICE 시판 후 연구에 합류했다. 절대 설치 대수는 공개되지 않았고 회사 자체 발표다. 11/30에는 2027년 메디케어 시설 수가가 12.54% 오른다고도 알렸다.",
+   "호재",
+   "https://www.prnewswire.com/news-releases/icecure-reports-131-year-over-year-growth-in-active-us-commercial-install-base-accelerating-from-70-growth-reported-five-months-earlier-302959089.html"
+  ]
+ ],
+ "CIGL": [
+  [
+   "12/07",
+   "공시",
+   "15대1 주식병합 시행",
+   "12/07 개장부터 클래스 A·B 보통주에 15대1 역분할이 적용됐습니다. 종목코드는 CIGL로 같고 새 CUSIP이 부여됐습니다.",
+   "중립",
+   "https://www.stocktitan.net/news/CIGL/concorde-international-group-ltd-announces-15-for-1-reverse-stock-8yp4fylamgzk.html"
+  ]
+ ],
+ "INVZ": [
+  [
+   "12/07",
+   "공시",
+   "20대1 주식병합 시행",
+   "나스닥 상장 요건 유지를 위해 12/07부터 20대1 역분할이 적용될 예정이라고 회사가 밝혔습니다. 역분할 직후 주가 변동이 큽니다.",
+   "중립",
+   "https://www.stocktitan.net/news/INVZ/innoviz-announces-1-for-20-reverse-share-om44s1v8votc.html"
+  ]
+ ],
+ "BRAG": [
+  [
+   "12/07",
+   "보도자료",
+   "나스닥 자진 상장폐지 및 300만 달러 대출",
+   "나스닥 마지막 거래일을 12/23로 예정하고 OTCQB 이전을 신청했다고 밝혔습니다. 토론토거래소 상장은 유지되며 회장 관련 회사가 후순위 대출 300만 달러를 제공합니다.",
+   "악재",
+   "https://www.bnnbloomberg.ca/press-releases/2026/12/07/bragg-gaming-group-publishes-shareholder-qa-on-nasdaq-delisting/"
+  ]
+ ],
+ "XCUR": [
+  [
+   "12/01",
+   "보도자료",
+   "110만 달러 사모 완료, 나스닥 자기자본 요건 회복",
+   "110만 달러 사모를 마무리하고 12/01자로 나스닥 주주자본 요건 충족을 확인받았다고 밝혔습니다. 급락 원인이 이 건인지는 확인하지 못했습니다.",
+   "중립",
+   "https://stockhouse.com/news/press-releases/2026/12/01/exicure-inc-announces-closing-of-us-1-1-million-private-placement-and-regained"
+  ]
+ ]
 }
