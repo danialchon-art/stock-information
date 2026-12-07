@@ -1,3 +1,4 @@
+<meta charset="utf-8">
 <title>STOCKRADAR</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
@@ -704,9 +705,12 @@ function viewSq(){const arr=Object.entries(SI).sort((a,b)=>b[1][0]-a[1][0]);retu
 
 let mine=load("mine");
 let S=[];
+let BARS=null,BARSASOF="",SUP=new Set();
+const barSrc=()=>{SUP=new Set();if(!BARS)return [];const have=new Map(Object.entries(RAW).map(([t,d])=>{const r=parseRows(d.rows);return [t,r.length?r[r.length-1].d:""]}));mine.forEach(m=>have.set(m.t,"9999"));
+  return Object.entries(BARS).filter(([t,a])=>Array.isArray(a)&&a.length>=25&&a[a.length-1][0]>(have.get(t)||"")).map(([t,a])=>{if(have.has(t))SUP.add(t);const u=UNI.get(t)||MV.get(t)||{};return {t,name:u.name||t,cap:u.cap!=null?"$"+bigM(u.cap):"",src:"",rows:a.map(r=>({d:r[0],o:r[1],h:r[2],l:r[3],c:r[4],v:r[5]})),auto:true}})};
 function build(){
-  const src=Object.entries(RAW).map(([t,d])=>({t,name:d.name,cap:d.cap,src:d.src,rows:parseRows(d.rows)}))
-    .concat(mine.map(m=>({t:m.t,name:m.name||m.t,cap:"직접 입력",src:"",rows:parseRows(m.rows),own:true})));
+  const bs=barSrc(),src=Object.entries(RAW).filter(([t])=>!SUP.has(t)).map(([t,d])=>({t,name:d.name,cap:d.cap,src:d.src,rows:parseRows(d.rows)}))
+    .concat(mine.map(m=>({t:m.t,name:m.name||m.t,cap:"직접 입력",src:"",rows:parseRows(m.rows),own:true}))).concat(bs);
   S=src.map(s=>{const a=analyze(s.rows);if(!a)return null;const age=Math.floor((Date.now()-new Date(s.rows[s.rows.length-1].d+"T21:00:00-05:00"))/MS);return Object.assign(s,{a,age,fresh:age<=7})}).filter(Boolean);
 }
 const ordered=(arr,key,dir)=>{const f=(x,y)=>dir*(key(y)-key(x));return arr.filter(s=>s.fresh).sort(f).concat(arr.filter(s=>!s.fresh).sort(f))};
@@ -740,8 +744,8 @@ function shell(tab,inner){
 }
 let rng="r1";
 function viewAcc(){
-  const arr=ordered(S,s=>s.a.score,1),n=S.filter(s=>s.a.score>=55).length;
-  return `<section class="hero"><h1>매집 정황이 두드러진<br> 종목 순위</h1><p>최근 20거래일 일봉의 매수 압력·거래량·변동폭을 점수화했습니다. 매집 의심 이상 ${n}종목</p></section><div class="aq" id="aform"><input id="aq" placeholder="티커 입력 → 매집 점수 확인 (예: ${S[0]?S[0].t:"CALC"})" aria-label="매집 점수를 확인할 티커" maxlength="12"><button type="button" id="abtn">점수 확인</button><span class="aqh">점수 확인 가능: ${S.map(x=>x.t).join(" · ")}</span></div><div id="ares" aria-live="polite"></div>${listBlock(arr,"acc")}<p class="note">종목을 선택하면 차트와 점수 산출 근거를 확인할 수 있습니다.</p>`;
+  const arr=ordered(S,s=>s.a.score,1).slice(0,60),n=S.filter(s=>s.a.score>=55).length;
+  return `<section class="hero"><h1>매집 정황이 두드러진<br> 종목 순위</h1><p>최근 20거래일 일봉의 매수 압력·거래량·변동폭을 점수화했습니다. ${S.length>12?`일봉이 있는 ${S.length}종목 중 `:""}매집 의심 이상 ${n}종목${S.length>12?" (상위 60종목 표시)":""}</p></section><div class="aq" id="aform"><input id="aq" placeholder="티커 입력 → 매집 점수 확인 (예: ${S[0]?S[0].t:"CALC"})" aria-label="매집 점수를 확인할 티커" maxlength="12"><button type="button" id="abtn">점수 확인</button><span class="aqh">${S.length>12?`일봉이 있는 ${S.length}종목 조회 가능 · 자료 기준 ${BARSASOF||"저장본"}`:`점수 확인 가능: ${S.map(x=>x.t).join(" · ")}`}</span></div><div id="ares" aria-live="polite"></div>${listBlock(arr,"acc")}<p class="note">종목을 선택하면 차트와 점수 산출 근거를 확인할 수 있습니다.</p>`;
 }
 
 const toNum=s=>{const m=/^([\d.]+)([KMB]?)$/.exec(s.trim());return +m[1]*({"":1,K:1e3,M:1e6,B:1e9}[m[2]])};
@@ -1060,6 +1064,6 @@ document.addEventListener("keydown",e=>{if(e.target.id!=="q"||e.key!=="Enter")re
   const q=e.target.value.trim().toLowerCase(),hit=[...all].find(([k,n])=>k.toLowerCase().includes(q)||n.toLowerCase().includes(q));
   location.hash="s-"+(hit?hit[0]:v)});
 addEventListener("hashchange",route);const aqGo=()=>{const i=$("#aq"),r=$("#ares");if(i&&r)r.innerHTML=aqRes(i.value)};document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#abtn"))aqGo()});document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="aq"){e.preventDefault();aqGo()}});document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches&&e.target.matches("div[data-go]"))e.target.click()});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&curTab==="mk"&&location.hash.startsWith("#s-"))location.hash="#mk"});
-build();route();
+build();route();fetch("bars.json?"+Date.now()).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.rows){BARS=j.rows;BARSASOF=j.asof||"";build();route()}}).catch(()=>{});
 })();
 </script>

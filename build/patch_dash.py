@@ -99,6 +99,16 @@ if os.environ.get('ACC','1')=='1':
 
 rep('let rz=0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{if(document.activeElement&&document.activeElement.id==="q")return;route()},200)});','let rz=0,bk=innerWidth>=1100?2:innerWidth>=980?1:0;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>{const k=innerWidth>=1100?2:innerWidth>=980?1:0;if(k===bk)return;bk=k;route()},200)});')
 
+_r2=lambda f:open(f,encoding='utf8').read().rstrip('\n')
+rep('function build(){',_r2('bars_decl.js.txt'))
+rep('const src=Object.entries(RAW).map(','const bs=barSrc(),src=Object.entries(RAW).filter(([t])=>!SUP.has(t)).map(')
+rep('rows:parseRows(m.rows),own:true})));','rows:parseRows(m.rows),own:true}))).concat(bs);')
+rep('\nbuild();route();','\nbuild();route();fetch("bars.json?"+Date.now()).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.rows){BARS=j.rows;BARSASOF=j.asof||"";build();route()}}).catch(()=>{});')
+rep('const arr=ordered(S,s=>s.a.score,1),n=S.filter(s=>s.a.score>=55).length;','const arr=ordered(S,s=>s.a.score,1).slice(0,60),n=S.filter(s=>s.a.score>=55).length;')
+rep('매집 의심 이상 ${n}종목','${S.length>12?`일봉이 있는 ${S.length}종목 중 `:""}매집 의심 이상 ${n}종목${S.length>12?" (상위 60종목 표시)":""}')
+
+rep('<title>STOCKRADAR</title>','<meta charset="utf-8">\n<title>STOCKRADAR</title>')
+
 import re
 t=re.sub(r'<br>(?=[^<`]*</h1>)','<br> ',t)
 open('template15.html','w',encoding='utf8').write(t)

@@ -1,0 +1,4 @@
+let BARS=null,BARSASOF="",SUP=new Set();
+const barSrc=()=>{SUP=new Set();if(!BARS)return [];const have=new Map(Object.entries(RAW).map(([t,d])=>{const r=parseRows(d.rows);return [t,r.length?r[r.length-1].d:""]}));mine.forEach(m=>have.set(m.t,"9999"));
+  return Object.entries(BARS).filter(([t,a])=>Array.isArray(a)&&a.length>=25&&a[a.length-1][0]>(have.get(t)||"")).map(([t,a])=>{if(have.has(t))SUP.add(t);const u=UNI.get(t)||MV.get(t)||{};return {t,name:u.name||t,cap:u.cap!=null?"$"+bigM(u.cap):"",src:"",rows:a.map(r=>({d:r[0],o:r[1],h:r[2],l:r[3],c:r[4],v:r[5]})),auto:true}})};
+function build(){
