@@ -530,7 +530,21 @@ let LIVE=null;const NOISE=/^(BC-Most Active|Top Midday Gainers|Sector Update:|We
  "Reed's (REED) Q3 2026 Earnings Call Transcript": "리즈(REED) 2026년 3분기 실적 컨퍼런스콜 녹취록",
  "Franklin Street Markets Suburban Dallas Office Portfolio": "프랭클린 스트리트, 댈러스 교외 오피스 포트폴리오 매각 추진",
  "Franklin Street: Q3 Earnings Snapshot": "프랭클린 스트리트: 3분기 실적 스냅샷",
- "FG Communities Holdings Inc. (FGC) Upgraded to Buy: Here's Why": "FG 커뮤니티스 홀딩스(FGC), 매수로 상향: 그 이유는"
+ "FG Communities Holdings Inc. (FGC) Upgraded to Buy: Here's Why": "FG 커뮤니티스 홀딩스(FGC), 매수로 상향: 그 이유는",
+ "Eupraxia stock plunges 58% despite meeting Phase 2b primary endpoints": "유프락시아 주가, 2b상 1차 평가변수 충족에도 58% 급락",
+ "Lucid’s Q3 Looked Better. But How Much Better, Really?": "루시드의 3분기 실적은 나아 보였지만, 실제로 얼마나 나아졌을까",
+ "Morgan Stanley Sees 27% Downside in Lucid, Even After an 81% Drop in a Year": "모건스탠리, 1년간 81% 하락한 루시드에 추가 27% 하락 전망",
+ "Lucid’s Deliveries Slipped. Gravity Gave Investors an Intriguing Silver Lining.": "루시드 인도량은 감소했으나 그래비티가 투자자에게 흥미로운 희망 제공",
+ "Lucid’s Gross Margin Improved. But Here’s What That Number Didn’t Tell You.": "루시드의 매출총이익률은 개선됐지만, 이 숫자가 말해주지 않는 것",
+ "What Makes Innoviz Technologies (INVZ) a New Buy Stock": "이노비즈 테크놀로지스(INVZ)가 새로운 매수 종목으로 꼽히는 이유",
+ "LABT: Topline Data from Phase 2a Trial of Nu-3 in Diabetic Foot Ulcers Expected in 1Q27": "LABT: 당뇨발 궤양 대상 Nu-3 2a상 주요 결과는 2027년 1분기 발표 예정",
+ "JPMorgan Downgrades Self-Driving Technology Supplier as Volkswagen Faces Delays": "JP모건, 폭스바겐 지연 속에 자율주행 기술 공급업체 투자의견 하향",
+ "Innoviz Technologies Ltd. Q3 2026 Earnings Call Summary": "이노비즈 테크놀로지스 2026년 3분기 실적 발표 컨퍼런스콜 요약",
+ "Innoviz (INVZ) Q3 2026 Earnings Call Transcript": "이노비즈(INVZ) 2026년 3분기 실적 발표 컨퍼런스콜 전문",
+ "Lakewood-Amedex Biotherapeutics Announces Completion of Series C Convertible Preferred Stock Redemption": "레이크우드-아메덱스 바이오테라퓨틱스, C시리즈 전환우선주 상환 완료 발표",
+ "Exclusive: Owlting CEO on scaling Harbor, growth and path to profitability": "단독: 아울팅 CEO, 하버 확장·성장·수익성 확보 방안 설명",
+ "SkyAI Sold Its Entire Solana Treasury as Bitmine Topped 6 Million ETH. Which Coin Is the Better Buy?": "스카이AI, 솔라나 보유분 전량 매각…비트마인 600만 ETH 돌파, 어느 코인이 더 나은 매수일까",
+ "SkyAI Abandons Solana Treasury Strategy, Holds $223.8 Million in Cash for Buyback": "스카이AI, 솔라나 트레저리 전략 포기…자사주 매입 위해 현금 2억 2,380만 달러 보유"
 };const trT=t=>TR[t]||t;
 const lvD=ts=>{const m=/^(\d{4})-(\d\d)-(\d\d)/.exec(ts||"");return m?m[2]+"/"+m[3]:""};
 const FORMKO={"8-K":"수시보고(8-K)","10-Q":"분기보고서","10-K":"연간보고서","424B5":"신주 발행 서류(희석 가능)","424B3":"증권 발행 서류","S-1":"증권 등록 신고(희석 가능)","S-3":"증권 등록 신고(희석 가능)","POS AM":"등록 수정","SC 13G":"5% 이상 지분 보유","SC 13D":"5% 이상 지분 보유(경영 참여)","4":"내부자 거래","3":"내부자 지분 신고","6-K":"외국기업 수시보고","NT 10-Q":"분기보고서 제출 지연","NT 10-K":"연간보고서 제출 지연","DEF 14A":"주주총회 안건","EFFECT":"등록 효력 발생","S-1MEF":"증권 등록 추가 신고(희석 가능)","S-1/A":"증권 등록 신고 정정(희석 가능)","S-3ASR":"증권 등록 신고(희석 가능)","424B4":"증권 발행 서류","424B1":"증권 발행 서류","F-1":"해외기업 증권 등록(희석 가능)","F-3":"해외기업 증권 등록(희석 가능)","10-Q/A":"분기보고서 정정","8-K/A":"수시보고 정정","SC 13G/A":"5% 이상 지분 보유 변경","SC 13D/A":"5% 이상 지분 보유 변경(경영 참여)","25":"상장 폐지 통지","15-12G":"SEC 등록 말소"};
@@ -775,7 +789,7 @@ const mvList=dir=>{const L=(dir>0?MVU:MVD).slice().sort((a,b)=>dir*(b.pct-a.pct)
 function viewMov(dir){
   const all=dir>0?MVU:MVD,arr=mvList(dir),ok=all.filter(inRange).length,unk=all.filter(m=>!known(m)).length;
   const seg=`<div class="seg" role="group" aria-label="범위"><button data-all="ok" aria-pressed="${mvMode==="ok"}">조건 충족 ${ok}</button>${unk?`<button data-all="unk" aria-pressed="${mvMode==="unk"}">시총 미확인 ${unk}</button>`:""}<button data-all="all" aria-pressed="${mvMode==="all"}">전체 ${all.length}</button></div>`;
-  const sub=dir>0?`2026-12-04 마감 기준 · 갱신 2026-12-08 00:39 KST 상승률 상위 20개입니다. 등락률은 두 출처에서 일치합니다.`:`2026-12-04 마감 기준 · 갱신 2026-12-08 00:39 KST 하락률 상위 20개입니다.`;
+  const sub=dir>0?`2026-12-04 마감 기준 · 갱신 2026-12-08 01:10 KST 상승률 상위 20개입니다. 등락률은 두 출처에서 일치합니다.`:`2026-12-04 마감 기준 · 갱신 2026-12-08 01:10 KST 하락률 상위 20개입니다.`;
   return `<section class="hero"><h1>${dir>0?"상승률 상위 20 <br>소형주":"하락률 상위 20 <br> 소형주"}</h1><p>${sub}</p></section><div class="card">${arr.length?arr.map((m,i)=>mvRow(m,i)).join(""):`<div class="empty">표시할 종목이 없습니다.</div>`}</div><p class="note">조건: 시총 1억 달러 미만, 바이오는 10억 달러 미만. 시총은 사이트 표시값이고 *는 오래됐거나 부정확한 값입니다. 시총을 확인하지 못한 종목은 조건 충족 여부를 모르므로 따로 모았습니다. 회전은 거래대금÷시총입니다. 순위는 상위 20개까지만 표시합니다.</p>`}
 
 const RK=/*__RK__*/{vol:[],val:[],risk:[]};
@@ -868,7 +882,7 @@ function viewDash(){
   const N=7,mv=d=>mvList(d).slice(0,N).map((m,i)=>mvRow(m,i)).join("");
   const rk=k=>(RK[k]||[]).slice(0,N).map((r,i)=>rkRow(r,i,k)).join("");
   const rs=dil=>(RK.risk||[]).filter(r=>dil?r.c==="희석":r.c!=="희석").slice(0,N).map((r,i)=>`<${r.t?`button data-go="${esc(r.t)}"`:'div'} class="row${r.t===selNow?" sel":""}"><span class="rk num">${i+1}</span>${av({t:r.t||"?"})}<span class="nm"><b>${esc(r.t||"티커 미확인")} <span class="z" style="font-weight:500;font-size:13px">${esc(r.n||"")}</span></b><small>${esc(r.c||"")}${r.d?" · "+esc(r.d):""}</small></span><span class="rt num"><b>위험 ${esc(r.lv||"")}</b></span></${r.t?"button":"div"}>`).join("");
-  return `<div class="dsub"><i></i><span><b>나스닥 소형주</b> · 2026-12-04 마감 기준 · 갱신 2026-12-08 00:39 KST · 시총 1억 달러 미만(바이오 10억 달러 미만)</span></div><div class="dg">${dPanel("급상승","up",mv(1),"var(--up)")}${dPanel("급하락","down",mv(-1),"var(--down)")}${dPanel("거래량","vol",rk("vol"),"var(--fg)")}${dPanel("거래대금","val",rk("val"),"var(--fg)")}${dPanel("상폐·위험","risk",rs(0),"var(--warn)")}${dPanel("희석 위험","dil",rs(1),"var(--warn)")}</div>`;
+  return `<div class="dsub"><i></i><span><b>나스닥 소형주</b> · 2026-12-04 마감 기준 · 갱신 2026-12-08 01:10 KST · 시총 1억 달러 미만(바이오 10억 달러 미만)</span></div><div class="dg">${dPanel("급상승","up",mv(1),"var(--up)")}${dPanel("급하락","down",mv(-1),"var(--down)")}${dPanel("거래량","vol",rk("vol"),"var(--fg)")}${dPanel("거래대금","val",rk("val"),"var(--fg)")}${dPanel("상폐·위험","risk",rs(0),"var(--warn)")}${dPanel("희석 위험","dil",rs(1),"var(--warn)")}</div>`;
 }
 function route(){
   const wideD=innerWidth>=1100,h=location.hash.slice(1)||(wideD?"mk":"up"),isDet=h.startsWith("s-");
