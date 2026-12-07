@@ -40,6 +40,8 @@ def yahoo_lists():
             quotes = q.get("quotes", [])
         except Exception as e:
             print("yahoo custom", key, repr(e)[:200], file=sys.stderr)
+        if quotes:
+            print("키", key, sorted(k for k in quotes[0] if "vernight" in k or "arket" in k.lower())[:30])
         print("yahoo", key, len(quotes), (quotes[0].get("symbol"), quotes[0].get("marketCap"), quotes[0].get("marketState")) if quotes else "")
         res[key] = quotes
     return res
@@ -231,7 +233,18 @@ def per_ticker(movers):
     return fil, news
 
 
+def probe():
+    import yfinance as yf
+    for t in ("ZCMD", "EVRL"):
+        try:
+            q = yf.Ticker(t).get_info()
+            print("probe", t, {k: q.get(k) for k in q if "vernight" in k or k in ("marketState", "regularMarketPrice", "preMarketPrice", "postMarketPrice", "regularMarketChangePercent")})
+        except Exception as e:
+            print("probe", t, repr(e)[:100])
+
+
 def main():
+    probe()
     uni = set(json.load(open(ROOT / "scripts" / "tickers.json")))
     y = yahoo_lists()
     lists = {k: [norm(q) for q in v] for k, v in y.items()}
