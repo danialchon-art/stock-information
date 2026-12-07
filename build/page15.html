@@ -547,7 +547,7 @@ function analyze(rows) {
   if (m.volPickup > 1.2 && m.volPickup < 3) tags.push(["good", "최근 5일 거래량이 20일 평균의 " + m.volPickup.toFixed(1) + "배"]);
   if (m.flow < -0.1) tags.push(["bad", "종가가 일중 하단에서 마감하는 날이 많음 (매도 압력)"]);
   if (m.upShare < 0.42) tags.push(["bad", "하락한 날의 거래량이 우세 (" + ((1 - m.upShare) * 100).toFixed(0) + "%)"]);
-  const label = score >= 70 ? "매집 의심 강함" : score >= 55 ? "매집 의심" : score >= 40 ? "중립" : "매도 우위";
+  const label = score >= 70 ? "매집 신호 강함" : score >= 55 ? "매집 신호" : score >= 40 ? "중립" : "매집 신호 약함";
   // 차트용 이동평균
   const ma = rows.map((_, i) => i < 19 ? null : sum(rows.slice(i - 19, i + 1).map(r => r.c)) / 20);
   return { m, score, label, parts: { A, B, C, D, E, pen }, tags, ma, last, prev };
