@@ -4,7 +4,7 @@ import json, re, sys, time, pathlib, datetime, urllib.request, xml.etree.Element
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "live.json"
-UA = {"User-Agent": "STOCKRADAR research bot contact danialchon-art@users.noreply.github.com", "Accept": "*/*"}
+UA = {"User-Agent": "STOCKRADAR stockradar-bot@users.noreply.github.com", "Accept-Encoding": "identity"}
 KST = datetime.timezone(datetime.timedelta(hours=9))
 CAP_MAX = 1e9
 
