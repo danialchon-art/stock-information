@@ -109,6 +109,8 @@ rep('매집 의심 이상 ${n}종목','${S.length>12?`일봉이 있는 ${S.lengt
 
 rep('<title>STOCKRADAR</title>','<meta charset="utf-8">\n<title>STOCKRADAR</title>')
 
+t=t.replace('2026-12-04 마감 기준',open('asof.txt',encoding='utf8').read().strip())
+
 import re
 t=re.sub(r'<br>(?=[^<`]*</h1>)','<br> ',t)
 open('template15.html','w',encoding='utf8').write(t)
