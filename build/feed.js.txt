@@ -6,6 +6,7 @@ function buildFeed(){const out=[],seen=new Set(),nm=allNames();
   Object.entries(NX).forEach(([t,a])=>a.forEach(i=>add({t,name:nm.get(t)||"",d:i[0],kind:i[1],title:i[2],sum:i[3],tone:i[4],url:i[5]||""})));
   RK.risk.forEach(r=>add({t:r.t||"",name:r.n||nm.get(r.t)||"",d:r.d,kind:"공시·통보",title:r.c,sum:r.s,tone:"악재",url:r.u||"",lv:r.lv}));
   NEWS24.concat(NEWS7).forEach(n=>add({t:n.t,name:n.name||nm.get(n.t)||"",d:n.when,kind:"호재 기사",title:n.h,sum:(n.why||"")+(n.risk?" 유의: "+n.risk:""),tone:"호재",url:n.src||""}));
+  if(typeof LIVE!=="undefined"&&LIVE){(LIVE.filings||[]).forEach(x=>add({t:x.t,name:x.name,d:lvD(x.ts),kind:"SEC 공시",title:(FORMKO[x.form]||x.form)+" · "+x.form,sum:x.desc,tone:x.tone,url:x.url}));(LIVE.news||[]).forEach(x=>add({t:x.t,name:x.name,d:lvD(x.ts),kind:"기사",title:x.title,sum:(x.pub||""),tone:"중립",url:x.url}))}
   return out.sort((a,b)=>dkey(b.d)-dkey(a.d))}
 const toneCls=t=>t==="악재"?"fb":t==="호재"?"fg":"fn";
 const fRow=x=>{const tk=x.t?tkL(x.t,`<b>${esc(x.t)}</b>`):"<b>티커 미확인</b>";return `<div class="fl"><div class="fd1"><span class="fdt num">${esc(x.d||"")}</span><span class="ft ${toneCls(x.tone)}">${esc(x.tone||"")}</span><span class="fk">${esc(x.kind||"")}</span>${x.lv?`<span class="fk">위험 ${esc(x.lv)}</span>`:""}</div><div class="fd2">${tk} <span class="z">${esc(x.name)}</span></div><div class="fd3">${esc(x.title)}</div><p class="fd4">${esc(x.sum)}${x.url?` <a href="${esc(x.url)}" target="_blank" rel="noopener">원문</a>`:""}</p></div>`};
