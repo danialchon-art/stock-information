@@ -1,0 +1,184 @@
+"""매시간 GitHub Actions에서 실행: 나스닥 소형주 실시간(프리·정규·애프터) 급등락/거래량 상위와 SEC 최신 공시를 받아 live.json 으로 저장.
+Yahoo Finance 스크리너 + stockanalysis.com 표(보조) + SEC EDGAR 최신 공시 피드. 아무것도 못 받으면 기존 파일을 덮어쓰지 않는다."""
+import json, re, sys, time, pathlib, datetime, urllib.request, xml.etree.ElementTree as ET
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+OUT = ROOT / "live.json"
+UA = {"User-Agent": "STOCKRADAR research bot contact danialchon-art@users.noreply.github.com", "Accept": "*/*"}
+KST = datetime.timezone(datetime.timedelta(hours=9))
+CAP_MAX = 1e9
+
+
+def get(url, timeout=25):
+    req = urllib.request.Request(url, headers=UA)
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read().decode("utf-8", "replace")
+
+
+def num(x):
+    try:
+        v = float(x)
+        return None if v != v else v
+    except (TypeError, ValueError):
+        return None
+
+
+def yahoo_lists():
+    import yfinance as yf
+    res = {}
+    for key, name in (("gain", "day_gainers"), ("lose", "day_losers"), ("act", "most_actives")):
+        try:
+            q = yf.screen(name, count=250)
+            res[key] = q.get("quotes", [])
+        except Exception as e:
+            print("yahoo", name, repr(e)[:150], file=sys.stderr)
+            res[key] = []
+    return res
+
+
+def live_pct(q):
+    st = q.get("marketState", "")
+    if st.startswith("PRE") and num(q.get("preMarketChangePercent")) is not None:
+        return num(q["preMarketChangePercent"]), num(q.get("preMarketPrice")), "프리마켓"
+    if st.startswith("POST") and num(q.get("postMarketChangePercent")) is not None:
+        return num(q["postMarketChangePercent"]), num(q.get("postMarketPrice")), "애프터마켓"
+    if st == "REGULAR":
+        return num(q.get("regularMarketChangePercent")), num(q.get("regularMarketPrice")), "정규장"
+    return num(q.get("regularMarketChangePercent")), num(q.get("regularMarketPrice")), "마감"
+
+
+def norm(q):
+    pct, price, sess = live_pct(q)
+    cap = num(q.get("marketCap"))
+    vol = num(q.get("regularMarketVolume"))
+    return {"t": q.get("symbol", "").replace("-", "."), "name": q.get("shortName") or q.get("longName") or "",
+            "price": price, "pct": pct, "vol": vol, "cap": cap, "sess": sess,
+            "dv": (vol * price) if vol and price else None, "x": q.get("fullExchangeName", "")}
+
+
+def keep(x):
+    return x["t"] and x["pct"] is not None and x["price"] and x["cap"] and x["cap"] < CAP_MAX and "Nasdaq" in (x["x"] or "Nasdaq")
+
+
+def stockanalysis_lists():
+    """야후가 비었을 때 보조: stockanalysis.com 프리·애프터·정규 급등락 표"""
+    import pandas as pd, io
+    res = {"gain": [], "lose": []}
+    for key, path in (("gain", "gainers"), ("lose", "losers")):
+        for pre in ("premarket/", "afterhours/", ""):
+            try:
+                html = get(f"https://stockanalysis.com/markets/{pre}{path}/")
+                df = pd.read_html(io.StringIO(html))[0]
+                for _, r in df.iterrows():
+                    res[key].append({"symbol": str(r.get("Symbol")), "shortName": str(r.get("Company Name", r.get("Company", ""))),
+                                     "regularMarketChangePercent": float(str(r.get("% Change")).replace("%", "").replace("+", "").replace(",", "")),
+                                     "regularMarketPrice": num(r.get("Stock Price", r.get("Price"))), "marketState": "REGULAR",
+                                     "marketCap": parse_cap(r.get("Market Cap")), "regularMarketVolume": parse_cap(r.get("Volume")), "fullExchangeName": "Nasdaq"})
+                break
+            except Exception as e:
+                print("sa", pre, path, repr(e)[:100], file=sys.stderr)
+    return res
+
+
+def parse_cap(s):
+    s = str(s).replace(",", "").strip()
+    m = re.match(r"^([\d.]+)\s*([KMBT]?)$", s)
+    if not m:
+        return None
+    return float(m.group(1)) * {"": 1, "K": 1e3, "M": 1e6, "B": 1e9, "T": 1e12}[m.group(2)]
+
+
+ITEM_TONE = {"3.01": ("상장 유지 요건 미달·상장폐지 통보", "악재"), "1.03": ("파산·회생 절차", "악재"), "3.02": ("비등록 주식 발행(희석 가능)", "악재"),
+             "2.04": ("채무 가속 조건 발생", "악재"), "4.02": ("재무제표 재작성(신뢰성 문제)", "악재"), "4.01": ("감사인 변경", "중립"),
+             "1.01": ("중요 계약 체결", "중립"), "1.02": ("중요 계약 종료", "악재"), "2.01": ("자산 인수·처분 완료", "중립"),
+             "2.02": ("실적 발표", "중립"), "5.02": ("임원·이사 변동", "중립"), "5.07": ("주주총회 결과", "중립"), "8.01": ("기타 주요 사항", "중립"),
+             "7.01": ("공정공시(Reg FD)", "중립"), "3.03": ("주주 권리 변경", "중립"), "5.03": ("정관 변경(액면병합 등 가능)", "중립")}
+
+
+def sec_feed(form, cik2t, uni, limit=100):
+    out = []
+    url = f"https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type={form}&company=&dateb=&owner=include&start=0&count={limit}&output=atom"
+    try:
+        root = ET.fromstring(get(url))
+    except Exception as e:
+        print("sec", form, repr(e)[:150], file=sys.stderr)
+        return out
+    ns = {"a": "http://www.w3.org/2005/Atom"}
+    for e in root.findall("a:entry", ns):
+        title = e.findtext("a:title", "", ns)
+        link = (e.find("a:link", ns).get("href") if e.find("a:link", ns) is not None else "")
+        summ = re.sub(r"<[^>]+>", " ", e.findtext("a:summary", "", ns) or "")
+        upd = e.findtext("a:updated", "", ns)
+        m = re.search(r"\((\d{10})\)", title)
+        if not m:
+            continue
+        t = cik2t.get(int(m.group(1)))
+        if not t or t not in uni:
+            continue
+        name = re.sub(r"^.*? - ", "", title).split(" (")[0]
+        items = re.findall(r"Item\s+(\d\.\d\d)", summ)
+        tone, desc = "중립", ""
+        for it in items:
+            if it in ITEM_TONE:
+                desc, tn = ITEM_TONE[it]
+                if tn == "악재":
+                    tone = "악재"
+                    break
+                tone = tn
+        if form.startswith("424B") or form.startswith("S-1") or form.startswith("S-3"):
+            tone, desc = "악재", "신주 발행·공모 서류(희석 가능)"
+        out.append({"t": t, "name": name, "form": form, "items": items, "desc": desc, "tone": tone, "ts": upd, "url": link})
+    return out
+
+
+def main():
+    uni = set(json.load(open(ROOT / "scripts" / "tickers.json")))
+    y = yahoo_lists()
+    lists = {k: [norm(q) for q in v] for k, v in y.items()}
+    lists = {k: [x for x in v if keep(x)] for k, v in lists.items()}
+    if not (lists["gain"] or lists["lose"]):
+        sa = stockanalysis_lists()
+        lists = {"gain": [x for x in map(norm, sa["gain"]) if keep(x)], "lose": [x for x in map(norm, sa["lose"]) if keep(x)], "act": lists.get("act", [])}
+    gain = sorted([x for x in lists["gain"] if x["pct"] > 0], key=lambda x: -x["pct"])[:30]
+    lose = sorted([x for x in lists["lose"] if x["pct"] < 0], key=lambda x: x["pct"])[:30]
+    act = sorted(lists["act"], key=lambda x: -(x["vol"] or 0))[:30]
+    if not (gain or lose or act):
+        print("받은 자료가 없어 기존 live.json 유지", file=sys.stderr)
+        return 1
+    prev = {}
+    if OUT.exists():
+        try:
+            old = json.load(open(OUT))
+            for k in ("gain", "lose", "act"):
+                for x in old.get(k, []):
+                    prev[x["t"]] = x.get("pct")
+            prev.update(old.get("prevAll", {}))
+        except Exception:
+            pass
+    for k, v in (("gain", gain), ("lose", lose), ("act", act)):
+        for x in v:
+            p = prev.get(x["t"])
+            x["d1"] = round(x["pct"] - p, 2) if p is not None else None
+    allpct = {x["t"]: x["pct"] for v in (gain, lose, act) for x in v}
+    for x in gain + lose:
+        uni.add(x["t"])
+    try:
+        cik2t = {int(v["cik_str"]): v["ticker"].upper() for v in json.loads(get("https://www.sec.gov/files/company_tickers.json")).values()}
+    except Exception as e:
+        print("cik map failed", repr(e)[:120], file=sys.stderr)
+        cik2t = {}
+    fil = []
+    for form in ("8-K", "424B5", "S-1"):
+        fil += sec_feed(form, cik2t, uni)
+        time.sleep(0.5)
+    fil.sort(key=lambda x: x["ts"], reverse=True)
+    now = datetime.datetime.now(KST)
+    sess = next((x["sess"] for x in gain + lose + act if x.get("sess")), "")
+    json.dump({"asof": now.strftime("%Y-%m-%d %H:%M"), "sess": sess, "gain": gain, "lose": lose, "act": act, "filings": fil[:120], "prevAll": allpct},
+              open(OUT, "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))
+    print("ok", len(gain), len(lose), len(act), len(fil), sess)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
