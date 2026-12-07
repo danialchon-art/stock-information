@@ -117,7 +117,7 @@ rep('tab==="news"?viewNews():','tab==="news"?viewNews():tab==="bad"?viewBad():ta
 rep('const TABS=[["mk","시장"],','const TABS=[["bad","악재"],["fil","공시 모음"],["mk","시장"],')
 rep('const MAIN=[["mk","시장"],["acc","매집 의심"],["news","호재"],["ev","이벤트"]','const MAIN=[["mk","시장"],["acc","매집 의심"],["news","호재"],["bad","악재"],["fil","공시 모음"],["ev","이벤트"]')
 
-rep('const tkL=(t,inner)=>',_r2('live.js.txt')+'\nconst tkL=(t,inner)=>')
+rep('const tkL=(t,inner)=>',_r2('live.js.txt').replace('__TR__',open('tr.json',encoding='utf8').read())+'\nconst tkL=(t,inner)=>')
 rep('tab==="bad"?viewBad():','tab==="bad"?viewBad():tab==="live"?viewLive():')
 rep('const TABS=[["bad","악재"],','const TABS=[["live","실시간"],["bad","악재"],')
 rep('["acc","매집 의심"],["news","호재"],["bad","악재"],["fil","공시 모음"]','["live","실시간"],["acc","매집 의심"],["news","호재"],["bad","악재"],["fil","공시 모음"]')
