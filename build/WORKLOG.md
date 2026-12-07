@@ -50,3 +50,4 @@
 - 12/08 05:5x 자동 갱신: live.yml 수동 실행 성공(live.json 05:38 KST), NXTT·CTOR 12/07 등록직접공모(희석) rk 추가, 영어 제목 1건 번역, 급등락 종목(JLHL·CHGA·VEEA·JYD·AUID 등)은 날짜 확인된 새 원인 없어 건너뜀
 - 12/08 06:1x 자동 갱신: live.yml 수동 실행 성공(live.json 06:08 KST), GOVX 등 급등락 종목은 새로 날짜 확인된 원인 없어 건너뜀(GOVX는 기존 항목 유지), 새 상폐·희석 공시 없음, 영어 제목 28건 번역
 - 12/08 06:4x 자동 갱신: live.yml 수동 실행 성공(live.json 06:38 KST), BRAG 나스닥 자진 상폐(12/23 마지막 거래)·AIRE 나스닥 상폐 결정(12/09 거래정지 예정) rk 추가, CIGL·INVZ 역분할·XCUR 자기자본 회복 nx 추가, 영어 제목 26건 번역, 나머지 급등락 종목은 날짜 확인된 원인 없어 건너뜀
+- 12/08 07:2x 자동 갱신: live.yml 수동 실행 성공(live.json 07:08 KST), 급등락 종목(NORD·LCU·TANH·TVGN·CVKD·CLIR·CMCT·AUC·AZR 등)은 날짜 확인된 새 원인 없어 건너뜀, 새 상폐·희석 공시 없음, 영어 제목 9건 번역
