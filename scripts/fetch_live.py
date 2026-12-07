@@ -107,8 +107,8 @@ def sa_session(sess):
             for _, r in df.iterrows():
                 try:
                     pct = float(str(r.get("% Change")).replace("%", "").replace("+", "").replace(",", ""))
-                    price = num(str(r.get("Stock Price", r.get("Price", r.get("Pre-Market Price", r.get("After-Hours Price"))))).replace("$", "").replace(",", ""))
-                    vol = parse_cap(r.get("Volume"))
+                    price = num(str(next((r[c] for c in df.columns if "Price" in str(c)), None)).replace("$", "").replace(",", ""))
+                    vol = parse_cap(next((r[c] for c in df.columns if "Volume" in str(c)), None))
                     cap = parse_cap(r.get("Market Cap"))
                     out[key].append({"t": str(r["Symbol"]).upper().replace("-", "."), "name": str(r.get("Company Name", r.get("Company", ""))), "price": price, "pct": pct,
                                      "vol": vol, "cap": cap, "sess": sess, "dv": (vol * price) if vol and price else None, "x": "Nasdaq", "sa": True})
@@ -332,7 +332,7 @@ def main():
         uni.add(x["t"])
     fil, news = per_ticker(gain + lose + act)
     now = datetime.datetime.now(KST)
-    sess = next((x["sess"] for x in gain + lose + act if x.get("sess")), "")
+    sess = sess0 or next((x["sess"] for x in gain + lose + act if x.get("sess")), "")
     json.dump({"asof": now.strftime("%Y-%m-%d %H:%M"), "sess": sess, "gain": gain, "lose": lose, "act": act, "filings": fil[:150], "news": news[:150], "prevAll": allpct},
               open(OUT, "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))
     print("ok", len(gain), len(lose), len(act), len(fil), sess)
