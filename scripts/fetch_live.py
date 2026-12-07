@@ -140,6 +140,45 @@ def sec_feed(form, cik2t, uni, limit=100):
     return out
 
 
+def per_ticker(movers):
+    """급등락·거래량 상위 종목별 최근 기사(야후 뉴스)와 SEC 공시(야후 경유). SEC 사이트는 클라우드 IP를 막아 직접 받지 않는다."""
+    import yfinance as yf
+    seen, fil, news = set(), [], []
+    cut = time.time() - 7 * 86400
+    for x in movers:
+        t = x["t"]
+        if t in seen:
+            continue
+        seen.add(t)
+        tk = yf.Ticker(t.replace(".", "-"))
+        try:
+            for n in (tk.news or [])[:4]:
+                c = n.get("content", n)
+                title = c.get("title") or ""
+                url = ((c.get("canonicalUrl") or {}).get("url")) or ((c.get("clickThroughUrl") or {}).get("url")) or c.get("link") or ""
+                ts = c.get("pubDate") or c.get("displayTime") or ""
+                pub = (c.get("provider") or {}).get("displayName") or c.get("publisher") or ""
+                if title:
+                    news.append({"t": t, "name": x["name"], "title": title, "pub": pub, "ts": ts, "url": url})
+        except Exception as e:
+            print("news", t, repr(e)[:80], file=sys.stderr)
+        try:
+            for f in (tk.sec_filings or [])[:6]:
+                d = f.get("date")
+                ds = str(d)[:10]
+                ts = time.mktime(time.strptime(ds, "%Y-%m-%d")) if ds[:2] == "20" else 0
+                if ts and ts < cut:
+                    continue
+                form = f.get("type") or ""
+                tone = "악재" if re.match(r"(424B|S-1|S-3|F-1|F-3|NT 10)", form) else "중립"
+                fil.append({"t": t, "name": x["name"], "form": form, "desc": f.get("title") or "", "tone": tone, "ts": ds, "url": f.get("edgarUrl") or ""})
+        except Exception as e:
+            print("sec", t, repr(e)[:80], file=sys.stderr)
+    fil.sort(key=lambda z: z["ts"], reverse=True)
+    news.sort(key=lambda z: z["ts"], reverse=True)
+    return fil, news
+
+
 def main():
     uni = set(json.load(open(ROOT / "scripts" / "tickers.json")))
     y = yahoo_lists()
@@ -174,19 +213,10 @@ def main():
     allpct = {x["t"]: x["pct"] for v in (gain, lose, act) for x in v}
     for x in gain + lose:
         uni.add(x["t"])
-    try:
-        cik2t = {int(v["cik_str"]): v["ticker"].upper() for v in json.loads(get("https://www.sec.gov/files/company_tickers.json")).values()}
-    except Exception as e:
-        print("cik map failed", repr(e)[:120], file=sys.stderr)
-        cik2t = {}
-    fil = []
-    for form in ("8-K", "424B5", "S-1"):
-        fil += sec_feed(form, cik2t, uni)
-        time.sleep(0.5)
-    fil.sort(key=lambda x: x["ts"], reverse=True)
+    fil, news = per_ticker(gain + lose + act)
     now = datetime.datetime.now(KST)
     sess = next((x["sess"] for x in gain + lose + act if x.get("sess")), "")
-    json.dump({"asof": now.strftime("%Y-%m-%d %H:%M"), "sess": sess, "gain": gain, "lose": lose, "act": act, "filings": fil[:120], "prevAll": allpct},
+    json.dump({"asof": now.strftime("%Y-%m-%d %H:%M"), "sess": sess, "gain": gain, "lose": lose, "act": act, "filings": fil[:150], "news": news[:150], "prevAll": allpct},
               open(OUT, "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))
     print("ok", len(gain), len(lose), len(act), len(fil), sess)
     return 0
