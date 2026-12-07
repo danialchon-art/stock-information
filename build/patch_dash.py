@@ -123,6 +123,9 @@ rep('const TABS=[["bad","악재"],','const TABS=[["live","실시간"],["bad","�
 rep('["acc","매집 의심"],["news","호재"],["bad","악재"],["fil","공시 모음"]','["live","실시간"],["acc","매집 의심"],["news","호재"],["bad","악재"],["fil","공시 모음"]')
 rep('fetch("bars.json?"+Date.now())','fetch("live.json?"+Date.now()).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.asof){LIVE=j;route()}}).catch(()=>{});fetch("bars.json?"+Date.now())')
 
+rep('const tkL=(t,inner)=>',_r2('score.js.txt')+'\nconst tkL=(t,inner)=>')
+rep('function detailBody(t){','function detailBody(t){return placeScore(detailBody0(t),scoreCard(cleanT(t)))}\nfunction detailBody0(t){')
+
 import re
 t=re.sub(r'<br>(?=[^<`]*</h1>)','<br> ',t)
 open('template15.html','w',encoding='utf8').write(t)

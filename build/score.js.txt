@@ -1,0 +1,31 @@
+function scoreOf(t){
+  const F=[],cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+  const items=(NX[t]||[]).filter(i=>dAgo(i[0])<=14),nG=items.filter(i=>i[4]==="호재").length,nB=items.filter(i=>i[4]==="악재").length;
+  const nws=newsFor(t).map(x=>x[0]),gs=nws.reduce((a,n)=>a+({S:8,A:6,B:3,C:1,D:-2}[n.g]||0),0);
+  {const has=items.length||nws.length;let v=cl(12+4*Math.min(nG,3)+gs-5*Math.min(nB,3),0,25);
+   F.push({k:"재료",v:has?v:null,max:25,note:has?`최근 2주 호재 ${nG}건 · 악재 ${nB}건${nws.length?` · 호재 평가 ${nws.length}건`:""}`:"최근 확인된 공시·기사가 없습니다"})}
+  {const R=(RK.risk||[]).filter(r=>r.t===t);let v=24,nt=[];
+   R.forEach(r=>{if(/상폐확정|파산/.test(r.c)){v=0;nt.push(r.c)}else if(/요건|계속기업/.test(r.c)){v-=12;nt.push(r.c)}else{v-=8;nt.push(r.c)}if(/높/.test(r.lv||""))v-=4});
+   F.push({k:"상장·희석 위험",v:cl(v,0,30),max:30,note:R.length?`확인된 위험: ${[...new Set(nt)].join(", ")}`:"확인된 위험 공시가 없습니다 (수집 범위 안에서)"})}
+  {const s=S.find(x=>x.t===t),vi=(RK.vol||[]).slice(0,20).some(r=>r.t===t),vl=(RK.val||[]).slice(0,20).some(r=>r.t===t);
+   const has=s||vi||vl;let v=(s?s.a.score/100*14:7)+(vi?3:0)+(vl?3:0);
+   F.push({k:"수급",v:has?cl(v,0,20):null,max:20,note:has?`${s?`매집 점수 ${s.a.score}점`:"매집 점수 없음"}${vi?" · 거래량 상위":""}${vl?" · 거래대금 상위":""}`:"일봉·거래 순위 자료가 없습니다"})}
+  {const f=FS[t];let v=null,nt="투자 지표 자료가 없습니다";
+   if(f){v=7;const cr=f.cap?f.cash/f.cap:null;if(f.roe!=null)v+=f.roe>0?4:f.roe<-100?-3:0;if(cr!=null)v+=cr>=.5?3:cr<.1?-2:0;if(f.debt!=null&&f.debt>2)v-=3;if(f.sp!=null&&f.sp>=15)v-=1;
+     nt=`ROE ${f.roe==null?"—":f.roe+"%"} · 시총 대비 현금 ${cr==null?"—":Math.round(cr*100)+"%"} · 부채비율 ${f.debt==null?"—":f.debt}${f.sp!=null?` · 공매도 ${f.sp}%`:""}`}
+   F.push({k:"재무",v:v==null?null:cl(v,0,15),max:15,note:nt})}
+  {let p=null;if(typeof LIVE!=="undefined"&&LIVE){const x=(LIVE.gain||[]).concat(LIVE.lose||[],LIVE.act||[]).find(y=>y.t===t);if(x)p=x.pct}
+   if(p==null&&MV.get(t))p=MV.get(t).pct;
+   let v=p==null?null:Math.abs(p)>=100?2:p>=50?4:p<=-50?3:p>=20?6:p<=-20?5:8;
+   F.push({k:"가격 위치",v,max:10,note:p==null?"최근 등락 자료가 없습니다":`최근 등락 ${p>0?"+":""}${(+p).toFixed(1)}%${Math.abs(p)>=50?" — 급등락 직후는 변동이 큽니다":""}`})}
+  const av=F.filter(f=>f.v!=null),mx=av.reduce((a,f)=>a+f.max,0),sm=av.reduce((a,f)=>a+f.v,0);
+  return {F,n:av.length,score:av.length>=2?Math.round(sm/mx*100):null};
+}
+function scoreCard(t){
+  if(!t)return "";const r=scoreOf(t);
+  const lab=r.score==null?"자료 부족":r.score>=75?"위험 신호 적음":r.score>=55?"보통":r.score>=35?"주의 필요":"위험 신호 많음";
+  const col=r.score==null?"var(--mute)":r.score>=55?"var(--fg)":"var(--warn)";
+  return `<div class="card"><div class="sec">종합 평가 점수 <span class="z" style="font-weight:400;font-size:12px">· 규칙 기반 자체 계산</span></div><div class="pad20" style="padding-top:2px"><div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap"><b class="num" style="font-size:44px;line-height:1;color:${col}">${r.score==null?"—":r.score}</b><span style="font-size:13px;color:var(--mute)">/ 100</span><span style="font-weight:700;color:${col}">${lab}</span><span class="z" style="font-size:12px">근거 ${r.n}/5개 항목</span></div>
+  <div class="scb" style="margin-top:14px">${r.F.map(f=>`<div class="bar"><div class="l"><span>${f.k}</span><span class="num">${f.v==null?"자료 없음":Math.round(f.v)+" / "+f.max}</span></div><div class="t"><span style="width:${f.v==null?0:f.v/f.max*100}%"></span></div><div class="z" style="font-size:12px;margin-top:3px">${esc(f.note)}</div></div>`).join("")}</div>
+  <p class="note" style="padding:0;margin-top:12px">공시·기사, 위험 공시, 거래 순위, 투자 지표, 최근 등락을 정해진 규칙으로 합산한 점수입니다. 점수가 높을수록 위험 신호가 적고 재료·수급이 받쳐 준다는 뜻이지, 매수나 수익을 권하거나 보장하는 것이 아닙니다. 수집된 자료가 일부라 빠진 정보가 있을 수 있고, 소형주는 점수와 무관하게 큰 손실이 날 수 있습니다. 투자 판단과 책임은 본인에게 있습니다.</p></div></div>`}
+function placeScore(h,c){if(!c)return h;let d=0,m;const re=/<div\b|<\/div>/g;while((m=re.exec(h))){d+=m[0]==="</div>"?-1:1;if(d===0)return h.slice(0,re.lastIndex)+c+h.slice(re.lastIndex)}return c+h}
