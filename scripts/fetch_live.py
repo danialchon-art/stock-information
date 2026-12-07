@@ -140,6 +140,21 @@ def sec_feed(form, cik2t, uni, limit=100):
     return out
 
 
+def split_recent(t, days=10):
+    """최근 days일 안에 주식 병합·분할이 있었는지 (등락률이 병합 때문에 부풀려진 종목 제외용)"""
+    import yfinance as yf
+    try:
+        sp = yf.Ticker(t.replace(".", "-")).splits
+        if sp is None or len(sp) == 0:
+            return False
+        last = sp.index[-1]
+        age = (datetime.datetime.now(datetime.timezone.utc) - last.tz_convert("UTC")).days if last.tzinfo else 999
+        return age <= days
+    except Exception as e:
+        print("splits", t, repr(e)[:80], file=sys.stderr)
+        return False
+
+
 def per_ticker(movers):
     """급등락·거래량 상위 종목별 최근 기사(야후 뉴스)와 SEC 공시(야후 경유). SEC 사이트는 클라우드 IP를 막아 직접 받지 않는다."""
     import yfinance as yf
@@ -190,8 +205,17 @@ def main():
         sa = stockanalysis_lists()
         print("stockanalysis", {k: len(v) for k, v in sa.items()})
         lists = {"gain": [x for x in map(norm, sa["gain"]) if keep(x)], "lose": [x for x in map(norm, sa["lose"]) if keep(x)], "act": lists.get("act", [])}
-    gain = sorted([x for x in lists["gain"] if x["pct"] > 0], key=lambda x: -x["pct"])[:30]
-    lose = sorted([x for x in lists["lose"] if x["pct"] < 0], key=lambda x: x["pct"])[:30]
+    liquid = lambda x: (x["dv"] or 0) >= 50000
+    gain = sorted([x for x in lists["gain"] if x["pct"] > 0 and liquid(x)], key=lambda x: -x["pct"])
+    lose = sorted([x for x in lists["lose"] if x["pct"] < 0 and liquid(x)], key=lambda x: x["pct"])
+    dropped = []
+    for lst in (gain, lose):
+        for x in list(lst):
+            if abs(x["pct"]) >= 60 and split_recent(x["t"]):
+                lst.remove(x)
+                dropped.append(x["t"])
+    print("병합·분할로 제외:", dropped)
+    gain, lose = gain[:30], lose[:30]
     act = sorted(lists["act"], key=lambda x: -(x["vol"] or 0))[:30]
     if not (gain or lose or act):
         print("받은 자료가 없어 기존 live.json 유지", file=sys.stderr)
