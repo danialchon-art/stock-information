@@ -52,3 +52,4 @@
 - 12/08 06:4x 자동 갱신: live.yml 수동 실행 성공(live.json 06:38 KST), BRAG 나스닥 자진 상폐(12/23 마지막 거래)·AIRE 나스닥 상폐 결정(12/09 거래정지 예정) rk 추가, CIGL·INVZ 역분할·XCUR 자기자본 회복 nx 추가, 영어 제목 26건 번역, 나머지 급등락 종목은 날짜 확인된 원인 없어 건너뜀
 - 12/08 07:2x 자동 갱신: live.yml 수동 실행 성공(live.json 07:08 KST), 급등락 종목(NORD·LCU·TANH·TVGN·CVKD·CLIR·CMCT·AUC·AZR 등)은 날짜 확인된 새 원인 없어 건너뜀, 새 상폐·희석 공시 없음, 영어 제목 9건 번역
 - 12/08 07:3x 자동 갱신 중단(사이트 미변경): 12/07 마감 상위 목록 확인 실패. stockanalysis gainers 조회는 12/07 15:14 UTC(장중) 저장본만 반환되어 마감값으로 쓸 수 없고, losers·active 조회는 권한 응답 없음으로 실패, WallStreetZen 교차 확인도 접근 실패. 추측 금지 원칙에 따라 MVU/MVD·nx·rk·news 모두 기존 값 유지, index.html 미변경. 다음 실행(미국 장 마감 후)에서 재시도 필요
+- 12/08 07:4x 자동 갱신: live.yml 수동 실행 성공(live.json 07:38 KST), 급등락 종목(NORD·TWG·LCU·RPGL·XBP·CLIR 등)은 날짜 확인된 새 원인 없어 건너뜀, 새 상폐·희석 공시 확인 못 함, 영어 제목 2건 번역, 12/07 마감 목록 확인은 여전히 미해결
