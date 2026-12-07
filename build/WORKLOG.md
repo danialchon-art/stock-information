@@ -18,3 +18,4 @@
 - 모든 종목 일봉: GitHub Actions(.github/workflows/bars.yml)가 매일 scripts/fetch_bars.py(yfinance)로 bars.json 생성 → 사이트가 불러와 전 종목 매집 점수 계산. 아직 Actions를 실제로 실행해 보지 못함(모의 데이터로만 사이트 쪽 검증).
 - 악재(#bad)·공시 모음(#fil) 탭 추가 (feed.js.txt/feed.css.txt, nx/rk/news 통합)
 - 12/07 13:00 수동 갱신: 새 마감 자료 없음(12/04 그대로), 갱신 시각만 변경
+- 12/07 13:07 자동 갱신: 주말 휴장으로 새 마감 자료·확인된 새 공시 없음, 갱신 시각만 변경
