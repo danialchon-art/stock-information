@@ -244,7 +244,6 @@ def probe():
 
 
 def main():
-    probe()
     uni = set(json.load(open(ROOT / "scripts" / "tickers.json")))
     y = yahoo_lists()
     lists = {k: [norm(q) for q in v] for k, v in y.items()}
