@@ -117,11 +117,6 @@ rep('tab==="news"?viewNews():','tab==="news"?viewNews():tab==="bad"?viewBad():ta
 rep('const TABS=[["mk","시장"],','const TABS=[["bad","악재"],["fil","공시 모음"],["mk","시장"],')
 rep('const MAIN=[["mk","시장"],["acc","매집 의심"],["news","호재"],["ev","이벤트"]','const MAIN=[["mk","시장"],["acc","매집 의심"],["news","호재"],["bad","악재"],["fil","공시 모음"],["ev","이벤트"]')
 
-rep('const tkL=(t,inner)=>',_r2('live.js.txt')+'\nconst tkL=(t,inner)=>')
-rep('tab==="bad"?viewBad():','tab==="bad"?viewBad():tab==="live"?viewLive():')
-rep('const TABS=[["bad","악재"],','const TABS=[["live","실시간"],["bad","악재"],')
-rep('["news","호재"],["bad","악재"],["fil","공시 모음"]','["live","실시간"],["news","호재"],["bad","악재"],["fil","공시 모음"]')
-rep('fetch("bars.json?"+Date.now())','fetch("live.json?"+Date.now()).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.asof){LIVE=j;route()}}).catch(()=>{});fetch("bars.json?"+Date.now())')
 
 import re
 t=re.sub(r'<br>(?=[^<`]*</h1>)','<br> ',t)
