@@ -174,6 +174,20 @@ def inconsistent(x):
         return False
 
 
+def sa_symbols():
+    """stockanalysis.com 급등·급락 표(정규장·프리·애프터)에 오른 티커: 야후 자료의 병합 오류 교차검증용"""
+    import pandas as pd, io
+    out = set()
+    for path in ("gainers", "losers"):
+        for pre in ("", "premarket/", "afterhours/"):
+            try:
+                df = pd.read_html(io.StringIO(get(f"https://stockanalysis.com/markets/{pre}{path}/")))[0]
+                out |= {str(v).upper().replace("-", ".") for v in df["Symbol"].tolist()}
+            except Exception as e:
+                print("sa_symbols", pre, path, repr(e)[:80], file=sys.stderr)
+    return out
+
+
 def per_ticker(movers):
     """급등락·거래량 상위 종목별 최근 기사(야후 뉴스)와 SEC 공시(야후 경유). SEC 사이트는 클라우드 IP를 막아 직접 받지 않는다."""
     import yfinance as yf
@@ -228,6 +242,14 @@ def main():
     gain = sorted([x for x in lists["gain"] if x["pct"] > 0 and liquid(x)], key=lambda x: -x["pct"])
     lose = sorted([x for x in lists["lose"] if x["pct"] < 0 and liquid(x)], key=lambda x: x["pct"])
     dropped = []
+    sa = sa_symbols()
+    print("stockanalysis 교차검증 티커 수", len(sa))
+    if len(sa) >= 20:
+        for lst in (gain, lose):
+            for x in list(lst):
+                if abs(x["pct"]) >= 300 and x["t"] not in sa:
+                    lst.remove(x)
+                    dropped.append(x["t"])
     for lst in (gain, lose):
         for x in list(lst):
             if abs(x["pct"]) >= 60 and (split_recent(x["t"]) or inconsistent(x)):
