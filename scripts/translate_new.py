@@ -7,15 +7,15 @@ TRF = ROOT / "build" / "tr.json"
 
 def tx(s):
     u = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=ko&dt=t&q=" + urllib.parse.quote(s)
-    for i in range(4):
+    for i in range(3):
         try:
-            r = json.loads(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=20).read())
+            r = json.loads(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=10).read())
             out = "".join(x[0] for x in r[0] if x[0])
             if out and out != s:
                 return out.strip()
             return None
         except Exception:
-            time.sleep(1.5 * (i + 1))
+            time.sleep(1 + i)
     return None
 
 
@@ -40,7 +40,8 @@ def main():
         titles |= {n[2] for n in json.load(open(ROOT / "fast.json"))["news"]}
     except Exception:
         pass
-    todo = sorted(t for t in titles if t not in tr)
+    import os
+    todo = sorted(t for t in titles if t not in tr)[: int(os.environ.get("MAXN", "300"))]
     print("번역 대상", len(todo), flush=True)
     groups = [todo[i:i + 10] for i in range(0, len(todo), 10)]
     ok = 0

@@ -14,8 +14,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python scripts/translate_new.py
-      - name: 저장
+      - name: 번역 후 저장 (묶음 반복)
+        run: |
+          for i in $(seq 1 12); do
+            MAXN=300 python scripts/translate_new.py
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add build/tr.json
+            git diff --cached --quiet || (git commit -m "새 기사 제목 번역 $i" && git pull --rebase origin main && git push)
+          done
+      - name: 끝
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
