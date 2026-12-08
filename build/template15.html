@@ -360,7 +360,8 @@ const hD=s=>{const m=/^(\d\d)\/(\d\d)\/(\d{4})/.exec(s||"");return m?m[3]+"-"+m[
 const NSUF=/\b(inc|corp|corporation|ltd|limited|holdings?|group|co|company|plc|llc|lp|sa|ag|nv|class|cl|ord|ads|adr|common|stock|shares|the|international|technologies|technology|therapeutics|pharmaceuticals|pharma|biosciences|bio|and|of)\b\.?/gi;
 const nrm=s=>(s||"").replace(/[’'`]/g,"").replace(/[^A-Za-z0-9& ]+/g," ").replace(/\s+/g," ").trim().toLowerCase();
 const _core={};function nameCore(t){if(_core[t]!==undefined)return _core[t];const n=allNames().get(t)||"";const w=nrm(n.replace(NSUF," ")).split(" ").filter(Boolean);return _core[t]={p:w.slice(0,2).join(" "),f:w[0]&&w[0].length>=6?w[0]:""}}
-function relT(t,title){if(!t)return false;const esc2=t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");if(new RegExp("(^|[^A-Za-z0-9])"+esc2+"($|[^A-Za-z0-9])").test(title))return true;const c=nameCore(t),x=nrm(title);if(c.p&&x.includes(c.p))return true;return !!(c.f&&x.includes(c.f))}
+const TSTOP=new Set("AI PC IT US EU UK CEO CFO SEC FDA IPO ETF USA NEW ALL ARE CAN FOR ONE TOP GDP CPI ESG API INC LTD AND THE NOT ANY OUT NOW BIG WIN FAST MAN".split(" "));
+function relT(t,title){if(!t)return false;const e=t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");if(new RegExp("\\(\\s*(?:[A-Za-z ]{0,12}[:.]\\s*)?"+e+"\\s*\\)|^\\s*\\$?"+e+"\\b|[:$|]\\s*"+e+"(?![A-Za-z0-9])").test(title))return true;const c=nameCore(t),x=nrm(title);if(c.p&&x.includes(c.p))return true;if(c.f&&x.includes(c.f))return true;return t.length>=3&&!TSTOP.has(t)&&new RegExp("(^|[^A-Za-z0-9])"+e+"($|[^A-Za-z0-9])").test(title)}
 const isN=t=>NOISE.test(t)||TR[t]==="";
 const FSUM={"Corporate Changes & Voting Matters":"기업 변경·의결 사항","Proxy Statements":"주주총회 위임장 자료","Offering Registrations":"증권 발행 등록","Periodic Financial Reports":"정기 재무 보고","Tender Offer/Acquisition Reports":"공개매수·인수 보고","Post-effective amendment to a registration statement that is not immediately effective upon filing":"등록신고서 효력 발생 후 정정","Filing under Securities Act Rule 425 of certain prospectuses and communications in connection with business combination transactions":"기업결합 관련 투자설명서·커뮤니케이션 제출(Rule 425)"};
 const anD=ts=>{const m=/^(\d{4})-(\d\d)-(\d\d)/.exec(ts||"");return m?m[2]+"/"+m[3]:""};
@@ -370,7 +371,6 @@ function allnList(t){if(!ALLN||!ALLN.items)return[];const nm=allNames(),pick=t?[
   if(FAST){(FAST.news||[]).forEach(n=>{if(t&&n[1]!==t)return;if(isN(n[2]))return;o.push({t:n[1],name:nm.get(n[1])||"",d:anD(n[0]),ts:n[0],kind:"보도자료 · "+n[3],title:trT(n[2]),sum:"",tone:/Delinquency|Deficiency|Nasdaq Notice|Delist|Going Concern/i.test(n[2])?"악재":"중립",url:n[4]})});(FAST.halts||[]).forEach(h=>{if(t&&h[2]!==t)return;if(h[5])return;o.push({t:h[2],name:nm.get(h[2])||"",d:anD(hD(h[0])),ts:hD(h[0])+"T"+(h[1]||"").slice(0,5),kind:"거래정지",title:"나스닥 거래정지 중 · "+(HRS[h[4]]||"사유코드 "+h[4])+" ("+h[4]+")",sum:"정지 시작 "+h[0]+" "+(h[1]||"").slice(0,8)+" ET · 재개 일정 미정",tone:"악재",url:""})})}
   return o.sort((a,b)=>(b.ts||"").localeCompare(a.ts||""))}
 function allnCard(t){const L=allnList(t);if(!L.length)return"";return `<div class="card"><div class="group"><span>최근 5일 기사·공시</span><span>${L.length}건</span></div>${L.slice(0,12).map(fRow).join("")}<p class="note">Yahoo Finance 기사·SEC 공시 목록입니다(${esc(ALLN.asof||"")} KST 수집). 영문 제목은 Claude가 번역했습니다.</p></div>`}
-window.__names=()=>Object.fromEntries(allNames());
 const tkL=(t,inner)=>`<a class="tl" href="#s-${esc(String(t).toUpperCase().replace(/[^A-Z0-9.\-]/g,"").slice(0,10))}">${inner}</a>`;
 const av=s=>`<span class="av" style="--h:${hue(s.t)}">${esc(s.t.slice(0,3))}</span>`;
 function rowHTML(s,i,mode,old){
@@ -573,7 +573,7 @@ const mvList=dir=>{const L=(dir>0?MVU:MVD).slice().sort((a,b)=>dir*(b.pct-a.pct)
 function viewMov(dir){
   const all=dir>0?MVU:MVD,arr=mvList(dir),ok=all.filter(inRange).length,unk=all.filter(m=>!known(m)).length;
   const seg=`<div class="seg" role="group" aria-label="범위"><button data-all="ok" aria-pressed="${mvMode==="ok"}">조건 충족 ${ok}</button>${unk?`<button data-all="unk" aria-pressed="${mvMode==="unk"}">시총 미확인 ${unk}</button>`:""}<button data-all="all" aria-pressed="${mvMode==="all"}">전체 ${all.length}</button></div>`;
-  const sub=dir>0?`2026-12-04 마감 기준 · 갱신 2026-12-08 19:12 KST 상승률 상위 20개입니다. 등락률은 두 출처에서 일치합니다.`:`2026-12-04 마감 기준 · 갱신 2026-12-08 19:12 KST 하락률 상위 20개입니다.`;
+  const sub=dir>0?`2026-12-04 마감 기준 · 갱신 2026-12-08 20:58 KST 상승률 상위 20개입니다. 등락률은 두 출처에서 일치합니다.`:`2026-12-04 마감 기준 · 갱신 2026-12-08 20:58 KST 하락률 상위 20개입니다.`;
   return `<section class="hero"><h1>${dir>0?"상승률 상위 20 <br>소형주":"하락률 상위 20 <br> 소형주"}</h1><p>${sub}</p></section><div class="card">${arr.length?arr.map((m,i)=>mvRow(m,i)).join(""):`<div class="empty">표시할 종목이 없습니다.</div>`}</div><p class="note">조건: 시총 1억 달러 미만, 바이오는 10억 달러 미만. 시총은 사이트 표시값이고 *는 오래됐거나 부정확한 값입니다. 시총을 확인하지 못한 종목은 조건 충족 여부를 모르므로 따로 모았습니다. 회전은 거래대금÷시총입니다. 순위는 상위 20개까지만 표시합니다.</p>`}
 
 const RK=/*__RK__*/{vol:[],val:[],risk:[]};
@@ -666,7 +666,7 @@ function viewDash(){
   const N=7,mv=d=>mvList(d).slice(0,N).map((m,i)=>mvRow(m,i)).join("");
   const rk=k=>(RK[k]||[]).slice(0,N).map((r,i)=>rkRow(r,i,k)).join("");
   const rs=dil=>(RK.risk||[]).filter(r=>dil?r.c==="희석":r.c!=="희석").slice(0,N).map((r,i)=>`<${r.t?`button data-go="${esc(r.t)}"`:'div'} class="row${r.t===selNow?" sel":""}"><span class="rk num">${i+1}</span>${av({t:r.t||"?"})}<span class="nm"><b>${esc(r.t||"티커 미확인")} <span class="z" style="font-weight:500;font-size:13px">${esc(r.n||"")}</span></b><small>${esc(r.c||"")}${r.d?" · "+esc(r.d):""}</small></span><span class="rt num"><b>위험 ${esc(r.lv||"")}</b></span></${r.t?"button":"div"}>`).join("");
-  return `<div class="dsub"><i></i><span><b>나스닥 소형주</b> · 2026-12-04 마감 기준 · 갱신 2026-12-08 19:12 KST · 시총 1억 달러 미만(바이오 10억 달러 미만)</span></div><div class="dg">${dPanel("급상승","up",mv(1),"var(--up)")}${dPanel("급하락","down",mv(-1),"var(--down)")}${dPanel("거래량","vol",rk("vol"),"var(--fg)")}${dPanel("거래대금","val",rk("val"),"var(--fg)")}${dPanel("상폐·위험","risk",rs(0),"var(--warn)")}${dPanel("희석 위험","dil",rs(1),"var(--warn)")}</div>`;
+  return `<div class="dsub"><i></i><span><b>나스닥 소형주</b> · 2026-12-04 마감 기준 · 갱신 2026-12-08 20:58 KST · 시총 1억 달러 미만(바이오 10억 달러 미만)</span></div><div class="dg">${dPanel("급상승","up",mv(1),"var(--up)")}${dPanel("급하락","down",mv(-1),"var(--down)")}${dPanel("거래량","vol",rk("vol"),"var(--fg)")}${dPanel("거래대금","val",rk("val"),"var(--fg)")}${dPanel("상폐·위험","risk",rs(0),"var(--warn)")}${dPanel("희석 위험","dil",rs(1),"var(--warn)")}</div>`;
 }
 function route(){
   const wideD=innerWidth>=1100,h=location.hash.slice(1)||(wideD?"mk":"up"),isDet=h.startsWith("s-");
