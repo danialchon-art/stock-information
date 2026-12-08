@@ -75,3 +75,4 @@
 - 12/08 17:4x 자동 갱신: live.yml 수동 실행 성공(live.json 17:38 KST), 급등락 종목(JLHL·JYD·IZM·UPLD 등)은 날짜 확인된 새 원인 못 찾아 건너뜀, 새 상폐·희석 공시 확인 못 함, 번역할 영어 제목 없음
 - 관심종목 탭(#watch): localStorage 'wl', 상세 ☆ 버튼, build/watch.js.txt
 - 정규장 마감 스냅샷 close.json(fetch_live.py snapshot_close) → 홈·급상승/급하락/거래량/거래대금 자동 교체(build/close.js.txt)
+- 12/08 18:05 사용자 요청으로 30분 갱신 취소: 클라우드 작업 3개 중지, live.yml은 마감 후 하루 1~2회(마감 스냅샷용)만
