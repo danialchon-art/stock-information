@@ -138,6 +138,8 @@ rep('return placeScore(detailBody0(t),scoreCard(cleanT(t)))','return placeScore(
 rep('return out.sort((a,b)=>dkey(b.d)-dkey(a.d))}','allnList().forEach(add);return out.sort((a,b)=>dkey(b.d)-dkey(a.d))}')
 rep('fetch("close.json?"+Date.now())','fetch("allnews.json?"+Date.now()).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.items){ALLN=j;route()}}).catch(()=>{});fetch("close.json?"+Date.now())')
 
+rep('fetch("allnews.json?"+Date.now())','fetch("fast.json?"+Date.now()).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.asof){FAST=j;route()}}).catch(()=>{});fetch("allnews.json?"+Date.now())')
+
 import re
 t=re.sub(r'<br>(?=[^<`]*</h1>)','<br> ',t)
 open('template15.html','w',encoding='utf8').write(t)
