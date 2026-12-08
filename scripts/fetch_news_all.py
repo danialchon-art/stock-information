@@ -1,10 +1,60 @@
-"""사이트가 다루는 모든 종목(scripts/tickers.json + 실시간 목록)의 최근 기사·SEC 공시를 야후 파이낸스에서 빠르게 받아 allnews.json 으로 저장."""
-import json, sys, time, pathlib, datetime, concurrent.futures as cf
+"""사이트가 다루는 모든 종목의 최근 기사·SEC 공시를 모아 allnews.json 으로 저장.
+출처: Yahoo Finance RSS(종목별) + yfinance 뉴스·공시 + (Yahoo에 관련 기사가 없을 때) Google News RSS.
+제목에 티커 또는 회사명이 들어 있는 기사만 남긴다."""
+import json, sys, time, re, pathlib, datetime, urllib.request, urllib.parse, email.utils, xml.etree.ElementTree as ET, concurrent.futures as cf
 import yfinance as yf
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-DAYS = 5
+DAYS = 7
 cut = time.time() - DAYS * 86400
+UA = "Mozilla/5.0 (compatible; StockRadar/1.0; +https://github.com/danialchon-art/stock-information)"
+NSUF = re.compile(r"\b(inc|corp|corporation|ltd|limited|holdings?|group|co|company|plc|llc|lp|sa|ag|nv|class|cl|ord|ads|adr|common|stock|shares|the|international|technologies|technology|therapeutics|pharmaceuticals|pharma|biosciences|bio|and|of)\b\.?", re.I)
+NAMES = {}
+STAT = {"rss_ok": 0, "rss_err": 0, "g_ok": 0, "g_err": 0}
+
+
+def nrm(s):
+    s = re.sub(r"[’'`]", "", s or "")
+    return re.sub(r"\s+", " ", re.sub(r"[^A-Za-z0-9& ]+", " ", s)).strip().lower()
+
+
+def core(t):
+    w = [x for x in nrm(NSUF.sub(" ", NAMES.get(t, ""))).split(" ") if x]
+    return " ".join(w[:2]), (w[0] if w and len(w[0]) >= 6 else "")
+
+
+def rel(t, title):
+    if re.search(r"(^|[^A-Za-z0-9])" + re.escape(t) + r"($|[^A-Za-z0-9])", title):
+        return True
+    p, f = core(t)
+    x = nrm(title)
+    return bool((p and p in x) or (f and f in x))
+
+
+def http(u):
+    for i in range(3):
+        try:
+            return urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": UA}), timeout=25).read()
+        except Exception:
+            time.sleep(1 + i)
+    return None
+
+
+def rss_items(raw):
+    out = []
+    try:
+        for it in ET.fromstring(raw).iter("item"):
+            d = {c.tag: (c.text or "").strip() for c in it}
+            try:
+                ts = email.utils.parsedate_to_datetime(d.get("pubDate", "")).astimezone(datetime.timezone.utc)
+            except Exception:
+                continue
+            if ts.timestamp() < cut or not d.get("title"):
+                continue
+            out.append((ts.strftime("%Y-%m-%dT%H:%M"), d["title"], d.get("link", ""), d.get("source", "")))
+    except Exception:
+        pass
+    return out
 
 
 def iso(ts):
@@ -15,7 +65,21 @@ def iso(ts):
 
 
 def one(t):
-    n_out, f_out = [], []
+    seen, n_out, f_out = set(), [], []
+
+    def add(ts, title, pub, url):
+        k = re.sub(r"\W+", "", title.lower())[:80]
+        if k in seen or not rel(t, title):
+            return
+        seen.add(k)
+        n_out.append([ts, title, pub, url])
+    raw = http("https://feeds.finance.yahoo.com/rss/2.0/headline?s=%s&region=US&lang=en-US" % urllib.parse.quote(t))
+    if raw:
+        STAT["rss_ok"] += 1
+        for ts, title, url, _ in rss_items(raw):
+            add(ts, title, "Yahoo Finance", url)
+    else:
+        STAT["rss_err"] += 1
     tk = yf.Ticker(t.replace(".", "-"))
     try:
         for n in (tk.news or [])[:10]:
@@ -25,37 +89,61 @@ def one(t):
             if not title or iso(ts) < cut:
                 continue
             url = ((c.get("canonicalUrl") or {}).get("url")) or ((c.get("clickThroughUrl") or {}).get("url")) or c.get("link") or ""
-            n_out.append([ts[:16], title, (c.get("provider") or {}).get("displayName") or c.get("publisher") or "", url])
+            add(ts[:16], title, (c.get("provider") or {}).get("displayName") or c.get("publisher") or "", url)
     except Exception:
         pass
+    p, _ = core(t)
+    if not n_out and p and len(p) >= 4:
+        q = urllib.parse.quote('"%s" %s when:%dd' % (NAMES.get(t, p), t, DAYS))
+        raw = http("https://news.google.com/rss/search?q=%s&hl=en-US&gl=US&ceid=US:en" % q)
+        if raw:
+            STAT["g_ok"] += 1
+            for ts, title, url, src in rss_items(raw)[:15]:
+                pub = src
+                m = re.match(r"^(.*) - ([^-]{2,40})$", title)
+                if m:
+                    title, pub = m.group(1), m.group(2)
+                add(ts, title, pub or "Google News", url)
+        else:
+            STAT["g_err"] += 1
+        time.sleep(0.3)
+    n_out.sort(reverse=True)
     try:
         for f in (tk.sec_filings or [])[:8]:
             ds = str(f.get("date"))[:10]
             try:
-                ts = time.mktime(time.strptime(ds, "%Y-%m-%d"))
+                tsf = time.mktime(time.strptime(ds, "%Y-%m-%d"))
             except Exception:
                 continue
-            if ts < cut:
+            if tsf < cut:
                 continue
             f_out.append([ds, f.get("type") or "", f.get("title") or "", f.get("edgarUrl") or ""])
     except Exception:
         pass
-    return t, n_out, f_out
+    return t, n_out[:12], f_out
 
 
 def main():
     tickers = json.load(open(ROOT / "scripts" / "tickers.json"))
     try:
+        for r in json.load(open(ROOT / "build" / "uni2.json")):
+            NAMES[r[0]] = r[1]
+    except Exception:
+        pass
+    try:
         live = json.load(open(ROOT / "live.json"))
         for k in ("gain", "lose", "act"):
-            tickers += [x["t"] for x in live.get(k, [])]
+            for x in live.get(k, []):
+                tickers.append(x["t"])
+                if x.get("name"):
+                    NAMES.setdefault(x["t"], x["name"])
     except Exception:
         pass
     tickers = sorted(set(tickers))
     out = {}
     nn = nf = 0
     t0 = time.time()
-    with cf.ThreadPoolExecutor(max_workers=12) as ex:
+    with cf.ThreadPoolExecutor(max_workers=10) as ex:
         for t, n, f in ex.map(one, tickers):
             if n or f:
                 out[t] = {"n": n, "f": f}
@@ -65,9 +153,8 @@ def main():
         print("받은 자료가 없어 기존 파일 유지", file=sys.stderr)
         return 1
     kst = datetime.timezone(datetime.timedelta(hours=9))
-    json.dump({"asof": datetime.datetime.now(kst).strftime("%Y-%m-%d %H:%M"), "days": DAYS, "items": out}, open(ROOT / "allnews.json", "w", encoding="utf8"),
-              ensure_ascii=False, separators=(",", ":"))
-    print("ok", len(tickers), "종목 중", len(out), "종목", nn, "기사", nf, "공시", round(time.time() - t0), "초")
+    json.dump({"asof": datetime.datetime.now(kst).strftime("%Y-%m-%d %H:%M"), "days": DAYS, "items": out}, open(ROOT / "allnews.json", "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))
+    print("ok", len(tickers), "종목 중", len(out), "종목", nn, "기사", nf, "공시", round(time.time() - t0), "초", STAT, "HUBC", out.get("HUBC", {}).get("n", [])[:3])
     return 0
 
 
