@@ -73,3 +73,4 @@
 - 12/08 16:4x 자동 갱신: live.yml 수동 실행 성공(live.json 16:38 KST), 급등락 종목은 날짜 확인된 새 원인 못 찾아 건너뜀, 새 상폐·희석 공시 확인 못 함, 번역할 영어 제목 없음
 - 12/08 17:1x 자동 갱신: live.yml 수동 실행 성공(live.json 17:08 KST), 급등락 종목(JLHL·IZM·UPLD·SXTC·JYD·CD 등)은 날짜 확인된 새 원인 못 찾아 건너뜀, IZM 상장폐지 결정(11/30)은 기존 rk 반영분, 새 상폐·희석 공시 확인 못 함, 영어 제목 1건 번역 추가
 - 12/08 17:4x 자동 갱신: live.yml 수동 실행 성공(live.json 17:38 KST), 급등락 종목(JLHL·JYD·IZM·UPLD 등)은 날짜 확인된 새 원인 못 찾아 건너뜀, 새 상폐·희석 공시 확인 못 함, 번역할 영어 제목 없음
+- 관심종목 탭(#watch): localStorage 'wl', 상세 ☆ 버튼, build/watch.js.txt

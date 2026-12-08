@@ -126,6 +126,10 @@ rep('fetch("bars.json?"+Date.now())','fetch("live.json?"+Date.now()).then(r=>r.o
 rep('const tkL=(t,inner)=>',_r2('score.js.txt')+'\nconst tkL=(t,inner)=>')
 rep('function detailBody(t){','function detailBody(t){return placeScore(detailBody0(t),scoreCard(cleanT(t)))}\nfunction detailBody0(t){')
 
+rep('const tkL=(t,inner)=>',_r2('watch.js.txt')+'\nconst tkL=(t,inner)=>')
+rep('tab==="bad"?viewBad():','tab==="bad"?viewBad():tab==="watch"?viewWatch():')
+rep('["live","실시간"],','["live","실시간"],["watch","관심종목"],',2)
+
 import re
 t=re.sub(r'<br>(?=[^<`]*</h1>)','<br> ',t)
 open('template15.html','w',encoding='utf8').write(t)
