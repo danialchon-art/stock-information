@@ -69,3 +69,4 @@
 - 12/08 14:3x 자동 갱신: live.yml 수동 실행 성공(live.json 14:38 KST), 급등락 종목(JLHL·CHGA·ELRY·WFF·SXTC·JYD·EPRX·UPLD·VEEA·ENLV 등)은 날짜 확인된 새 원인 못 찾아 건너뜀(AUID는 보도상 원인 없음), AUID 상장요건미달·희석 위험 1건 rk.json 추가, 번역할 영어 제목 없음
 - 12/08 15:0x 자동 갱신: live.yml 수동 실행 성공(live.json 15:09 KST), 급등락 종목(JLHL·FVN·UZX·KXIN·SWRD·SKYA·ENLV 등)은 날짜 확인된 새 원인 못 찾아 건너뜀, IZM 상장요건미달(11/30 공시) rk.json 1건 추가, 번역할 영어 제목 없음
 - 12/08 15:3x 자동 갱신: live.yml 수동 실행 성공(live.json 15:38 KST), 급등락 종목 대부분 날짜 확인된 새 원인 못 찾아 건너뜀, VEEA NovaGen 주식교환(12/07, 지분 70~95% 희석) nx·rk 추가, 번역할 영어 제목 없음
+- 12/08 16:2x 자동 갱신: live.yml 수동 실행 성공(live.json 16:08 KST), 급등락 종목(JLHL·TWG·CD·JYD·TANH 등)은 날짜 확인된 새 원인 못 찾아 건너뜀, 새 상폐·희석 공시 확인 못 함, 번역할 영어 제목 없음
