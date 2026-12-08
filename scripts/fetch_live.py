@@ -308,10 +308,22 @@ def snapshot_close(y):
         except Exception as e:
             print("마감 전체시총 실패", key, repr(e)[:150], file=sys.stderr)
     sa = sa_symbols()
+    # 야후 스크리너가 신규 상장·병합 직후 종목을 놓치거나 틀리게 주는 경우가 있어(예: AGXI), stockanalysis 정규장 급등·급락 표를 함께 합친다
+    sa_reg = sa_session("정규장")
+    print("마감 SA 정규장 표", {k: len(v) for k, v in sa_reg.items()})
+    for key in ("gain", "lose"):
+        have = {x["t"]: x for x in L[key]}
+        for x in sa_reg[key]:
+            if x["t"] and x["price"] and (x["dv"] or 0) >= 50000:
+                x["sa"] = True
+                have[x["t"]] = x
+        L[key] = list(have.values())
     gain = sorted([x for x in L["gain"] if x["pct"] > 0], key=lambda x: -x["pct"])
     lose = sorted([x for x in L["lose"] if x["pct"] < 0], key=lambda x: x["pct"])
     for lst in (gain, lose):
         for x in list(lst):
+            if x.get("sa"):
+                continue
             if abs(x["pct"]) >= 300 and len(sa) >= 20 and not (x["t"] in sa and abs(sa[x["t"]] - x["pct"]) <= abs(x["pct"]) * 0.4):
                 lst.remove(x)
             elif abs(x["pct"]) >= 60 and (split_recent(x["t"]) or inconsistent(x)):
@@ -322,7 +334,7 @@ def snapshot_close(y):
             allx[x["t"]] = x
     act = sorted(L["act"], key=lambda x: -(x["vol"] or 0))
     val = sorted(allx.values(), key=lambda x: -(x["dv"] or 0))
-    cv = lambda x: {"t": x["t"], "name": x["name"], "price": x["price"], "pct": round(x["pct"], 2), "vol": x["vol"], "cap": round(x["cap"] / 1e6, 2)}
+    cv = lambda x: {"t": x["t"], "name": x["name"], "price": x["price"], "pct": round(x["pct"], 2), "vol": x["vol"], "cap": round(x["cap"] / 1e6, 2) if x["cap"] else None}
     out = {"date": d, "asof": datetime.datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "gain": [cv(x) for x in gain[:30]], "lose": [cv(x) for x in lose[:30]],
            "vol": [dict(cv(x), v=x["vol"]) for x in act[:30]], "val": [dict(cv(x), v=round(x["dv"] / 1e6, 1)) for x in val[:30]]}
     if len(out["gain"]) + len(out["lose"]) < 6:
