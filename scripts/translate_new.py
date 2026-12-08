@@ -19,6 +19,15 @@ def tx(s):
     return None
 
 
+def batch(ts):
+    out = tx("\n".join(ts))
+    if out:
+        ls = out.split("\n")
+        if len(ls) == len(ts):
+            return [l.strip() or None for l in ls]
+    return [tx(t) for t in ts]
+
+
 def main():
     tr = json.load(open(TRF, encoding="utf8"))
     titles = set()
@@ -32,13 +41,17 @@ def main():
     except Exception:
         pass
     todo = sorted(t for t in titles if t not in tr)
-    print("번역 대상", len(todo))
+    print("번역 대상", len(todo), flush=True)
+    groups = [todo[i:i + 10] for i in range(0, len(todo), 10)]
     ok = 0
-    with cf.ThreadPoolExecutor(max_workers=6) as ex:
-        for t, k in zip(todo, ex.map(tx, todo)):
-            if k:
-                tr[t] = k
-                ok += 1
+    with cf.ThreadPoolExecutor(max_workers=10) as ex:
+        for i, (g, res) in enumerate(zip(groups, ex.map(batch, groups))):
+            for t, k in zip(g, res):
+                if k:
+                    tr[t] = k
+                    ok += 1
+            if i % 40 == 0:
+                print("진행", i * 10, "/", len(todo), "성공", ok, flush=True)
     json.dump(tr, open(TRF, "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))
     print("ok 번역", ok, "/", len(todo))
     return 0
