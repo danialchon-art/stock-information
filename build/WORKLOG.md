@@ -58,3 +58,4 @@
 - 12/08 09:1x 자동 갱신: live.yml 수동 실행 성공(live.json 09:09 KST), 급등락 종목(LCU·TWG·CVKD·TVGN·AUC·CMCT 등)은 날짜 확인된 새 원인 못 찾아 건너뜀, 새 상폐·희석 공시 확인 못 함, 영어 제목 2건 번역
 - 12/08 09:4x 자동 갱신: live.yml 수동 실행 성공(live.json 09:38 KST), 신규 급등락 종목(RIBB·WVVI·KMRK·RNAZ·BTOC 등)은 날짜 확인된 새 원인 못 찾아 건너뜀, 새 상폐·희석 공시 확인 못 함, 번역할 영어 제목 없음
 - 12/08 10:1x 자동 갱신: live.yml 수동 실행 성공(live.json 10:08 KST), 급등락 종목(TWG·LCU·RPGL·XBP·CIGL·INVZ 등)은 날짜 확인된 새 원인 못 찾아 건너뜀(CIGL·INVZ는 12/07 주식병합 기존 등재), 새 상폐·희석 공시 확인 못 함(EFTY·NXTT·CTOR 기존 등재), 영어 제목 2건 번역
+- 12/08 10:5x 자동 갱신: live.yml 수동 실행 성공(live.json 10:38 KST), 급등락 종목(TWG·LCU·RPGL·XBP·TVGN·CVKD·AUC 등)은 날짜 확인된 새 원인 못 찾아 건너뜀, 새 상폐·희석 공시 확인 못 함, 번역할 영어 제목 없음
