@@ -5,27 +5,24 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 TRF = ROOT / "build" / "tr.json"
 
 
-def tx(s):
-    u = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=ko&dt=t&q=" + urllib.parse.quote(s)
+def req(qs):
+    u = "https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl=en&tl=ko&" + "&".join("q=" + urllib.parse.quote(q) for q in qs)
     for i in range(3):
         try:
-            r = json.loads(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=10).read())
-            out = "".join(x[0] for x in r[0] if x[0])
-            if out and out != s:
-                return out.strip()
-            return None
+            r = json.loads(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=15).read())
+            if isinstance(r, list) and len(r) == len(qs):
+                return [(x[0] if isinstance(x, list) else x) for x in r]
         except Exception:
-            time.sleep(1 + i)
+            pass
+        time.sleep(1 + i)
     return None
 
 
 def batch(ts):
-    out = tx("\n".join(ts))
-    if out:
-        ls = out.split("\n")
-        if len(ls) == len(ts):
-            return [l.strip() or None for l in ls]
-    return [tx(t) for t in ts]
+    out = req(ts)
+    if out is None:
+        out = [(req([t]) or [None])[0] for t in ts]
+    return [(o.strip() if o and o.strip() != t else None) for t, o in zip(ts, out)]
 
 
 def main():
