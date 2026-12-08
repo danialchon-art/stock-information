@@ -72,6 +72,7 @@ def one(t):
     seen, n_out, f_out = set(), [], []
 
     def add(ts, title, pub, url):
+        title = re.sub(r"\s+By Investing\.com$", "", title).strip()
         k = re.sub(r"\W+", "", title.lower())[:80]
         if k in seen or JUNK.search(title) or pub in JUNK_SRC or not rel(t, title):
             return
