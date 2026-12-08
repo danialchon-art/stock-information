@@ -839,6 +839,7 @@ function allnList(t){if(!ALLN||!ALLN.items)return[];const nm=allNames(),pick=t?[
   if(FAST){(FAST.news||[]).forEach(n=>{if(t&&n[1]!==t)return;if(isN(n[2]))return;o.push({t:n[1],name:nm.get(n[1])||"",d:anD(n[0]),ts:n[0],kind:"보도자료 · "+n[3],title:trT(n[2]),sum:"",tone:/Delinquency|Deficiency|Nasdaq Notice|Delist|Going Concern/i.test(n[2])?"악재":"중립",url:n[4]})});(FAST.halts||[]).forEach(h=>{if(t&&h[2]!==t)return;if(h[5])return;o.push({t:h[2],name:nm.get(h[2])||"",d:anD(hD(h[0])),ts:hD(h[0])+"T"+(h[1]||"").slice(0,5),kind:"거래정지",title:"나스닥 거래정지 중 · "+(HRS[h[4]]||"사유코드 "+h[4])+" ("+h[4]+")",sum:"정지 시작 "+h[0]+" "+(h[1]||"").slice(0,8)+" ET · 재개 일정 미정",tone:"악재",url:""})})}
   return o.sort((a,b)=>(b.ts||"").localeCompare(a.ts||""))}
 function allnCard(t){const L=allnList(t);if(!L.length)return"";return `<div class="card"><div class="group"><span>최근 5일 기사·공시</span><span>${L.length}건</span></div>${L.slice(0,12).map(fRow).join("")}<p class="note">Yahoo Finance 기사·SEC 공시 목록입니다(${esc(ALLN.asof||"")} KST 수집). 영문 제목은 Claude가 번역했습니다.</p></div>`}
+window.__names=()=>Object.fromEntries(allNames());
 const tkL=(t,inner)=>`<a class="tl" href="#s-${esc(String(t).toUpperCase().replace(/[^A-Z0-9.\-]/g,"").slice(0,10))}">${inner}</a>`;
 const av=s=>`<span class="av" style="--h:${hue(s.t)}">${esc(s.t.slice(0,3))}</span>`;
 function rowHTML(s,i,mode,old){

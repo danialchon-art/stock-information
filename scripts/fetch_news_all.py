@@ -23,15 +23,21 @@ def core(t):
     return " ".join(w[:2]), (w[0] if w and len(w[0]) >= 6 else "")
 
 
+STOP = set("AI PC IT US EU UK CEO CFO SEC FDA IPO ETF USA NEW ALL ARE CAN FOR ONE TOP GDP CPI ESG API INC LTD AND THE NOT ANY OUT NOW BIG WIN FAST MAN".split())
+
+
 def rel(t, title):
-    if re.search(r"(^|[^A-Za-z0-9])" + re.escape(t) + r"($|[^A-Za-z0-9])", title):
+    e = re.escape(t)
+    if re.search(r"\(\s*(?:[A-Za-z ]{0,12}[:.]\s*)?" + e + r"\s*\)|^\s*\$?" + e + r"\b|[:$|]\s*" + e + r"(?![A-Za-z0-9])", title):
         return True
     p, f = core(t)
     x = nrm(title)
-    return bool((p and p in x) or (f and f in x))
+    if (p and p in x) or (f and f in x):
+        return True
+    return len(t) >= 3 and t not in STOP and bool(re.search(r"(^|[^A-Za-z0-9])" + e + r"($|[^A-Za-z0-9])", title))
 
 
-JUNK = re.compile(r"Stock Price|Stock Chart|Technical Analysis|Price Forecast|Historical Quotes|Price Dynamics|Stock Quote|Live Chart|Price Action|Technical Signals|Stock Analysis|Stock News & |Stock Forecast|Share Price|Dividend Analysis|Valuation Review|Without Company News|Tactical Trading|BC-Most Active|Sector Update|Top Midday|Weekly Roundup|Key Takeaways for Long-Term", re.I)
+JUNK = re.compile(r"Stock Price|Stock Chart|Technical Analysis|Price Forecast|Historical Quotes|Price Dynamics|Stock Quote|Live Chart|Price Action|Technical Signals|Stock Analysis|Stock News & |Stock Forecast|Share Price|Dividend Analysis|Valuation Review|Without Company News|Tactical Trading|BC-Most Active|Sector Update|Top Midday|Weekly Roundup|Key Takeaways for Long-Term|stock comparison|options chain|insider trades and holdings|revenue estimate|Form 144|SEC Filing \(|Financials: Revenue|Earnings Call Transcript|Earnings Snapshot|Crosses Critical|Technical Indicator|Price Target & Analyst|Stock Quote|Stock Page|Insider Trading Activity|Advanced Charts|Stock Grades|returns chart", re.I)
 JUNK_SRC = {"Traders Union", "Stock Traders Daily", "StockInvest.us"}
 
 
@@ -131,8 +137,12 @@ def one(t):
 def main():
     tickers = json.load(open(ROOT / "scripts" / "tickers.json"))
     try:
+        NAMES.update(json.load(open(ROOT / "build" / "names.json")))
+    except Exception:
+        pass
+    try:
         for r in json.load(open(ROOT / "build" / "uni2.json")):
-            NAMES[r[0]] = r[1]
+            NAMES.setdefault(r[0], r[1])
     except Exception:
         pass
     try:
