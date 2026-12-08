@@ -55,10 +55,10 @@ def main():
             its = list(items(raw))
             stat[src] = len(its)
             if its:
-                print(src, "필드:", sorted(its[0].keys()), "예:", its[0].get("title", "")[:80])
+                print(src, "필드:", sorted(its[0].keys()), "예:", (its[0].get("title", "")+" | "+its[0].get("content", ""))[:300])
             for d in its:
                 title = d.get("title", "")
-                body = title + " " + d.get("description", "") + " " + d.get("summary", "")
+                body = title + " " + d.get("description", "") + " " + d.get("summary", "") + " " + d.get("content", "")
                 cands = EX.findall(body)
                 m = TK.match(title)
                 if m:
