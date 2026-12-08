@@ -63,3 +63,4 @@
 - 12/08 11:4x 자동 갱신: live.yml 수동 실행 성공(live.json 11:38 KST), 급등락 종목(TWG·CHGA·LCU·RPGL·PDC·BVC·RAYA 등)은 날짜 확인된 새 원인 못 찾아 건너뜀, 새 상폐·희석 공시 확인 못 함, 번역할 영어 제목 없음
 - 12/08 12:1x 자동 갱신: live.yml 수동 실행 성공(live.json 12:08 KST), 급등락 종목(TWG·CHGA·LCU·RPGL·XBP·TVGN 등)은 날짜 확인된 새 원인 못 찾아 건너뜀(TVGN은 회사 발표 없는 하락), 새 상폐·희석 공시 2건(AFJK 상폐확정, GOVX 공모) rk.json 추가, 번역할 영어 제목 없음
 - 12/08 12:4x 자동 갱신: live.yml 수동 실행 성공(live.json 12:38 KST), 급등락 종목(TWG·CHGA·LCU·RPGL·XBP·CMCT·AUC 등)은 날짜 확인된 새 원인 못 찾아 건너뜀(TWG 검색 결과는 작년 기사), 새 상폐·희석 공시 확인 못 함, 번역할 영어 제목 없음
+- 12/08 13:1x 자동 갱신: live.yml 수동 실행 성공(live.json 13:08 KST), 급등락 종목(TWG·CHGA·LCU·RPGL·XBP·CIGL·TVGN 등)은 검색 결과에서 날짜 확인된 새 원인 못 찾아 건너뜀, 새 상폐·희석 공시 확인 못 함, 번역할 영어 제목 없음
