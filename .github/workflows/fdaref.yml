@@ -1,0 +1,25 @@
+name: FDA 참고 통계
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: fdaref
+  cancel-in-progress: false
+jobs:
+  ref:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install yfinance pandas
+      - run: python scripts/fetch_fdaref.py
+      - name: 변경이 있으면 저장
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add fdaref.json
+          git diff --cached --quiet || (git commit -m "FDA 참고 통계" && git pull --rebase origin main && git push)
