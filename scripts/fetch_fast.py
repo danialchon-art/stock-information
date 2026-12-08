@@ -10,6 +10,7 @@ FEEDS = [
 ]
 HALT = "https://www.nasdaqtrader.com/rss.aspx?feed=tradehalts"
 EX = re.compile(r'\((?:Nasdaq|NASDAQ|NYSE|NYSE American|NYSE Arca|OTC[A-Z]*|TSX[V]?|CSE)[A-Za-z ]*[:：]\s*([A-Z][A-Z.]{0,5})\)')
+ST = re.compile(r"\s*\|\s*([A-Z][A-Z.]{0,5}) Stock News\s*\|?\s*$")
 TK = re.compile(r'^\s*([A-Z]{1,5})\s*[:\-–]\s+')
 
 
@@ -60,6 +61,10 @@ def main():
                 title = d.get("title", "")
                 body = title + " " + d.get("description", "") + " " + d.get("summary", "") + " " + d.get("content", "")
                 cands = EX.findall(body)
+                ms = ST.search(title)
+                if ms:
+                    cands.append(ms.group(1))
+                    title = title[:ms.start()]
                 m = TK.match(title)
                 if m:
                     cands.append(m.group(1))
