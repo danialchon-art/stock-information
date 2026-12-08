@@ -271,9 +271,63 @@ def probe():
             print("probe", t, repr(e)[:100])
 
 
+def snapshot_close(y):
+    """정규장이 끝난 뒤 첫 실행에서 그날(미국 동부시간 기준) 정규장 마감 기준 급상승·급하락·거래량·거래대금 순위를 close.json 에 저장"""
+    from zoneinfo import ZoneInfo
+    quotes = [q for k in ("gain", "lose", "act") for q in y.get(k, [])]
+    if not quotes:
+        return
+    if any(q.get("marketState") == "REGULAR" for q in quotes):
+        print("정규장 진행 중: 마감 스냅샷 건너뜀")
+        return
+    ts = max((q.get("regularMarketTime") or 0) for q in quotes)
+    if not ts:
+        return
+    d = datetime.datetime.fromtimestamp(ts, ZoneInfo("America/New_York")).date().isoformat()
+    path = ROOT / "close.json"
+    try:
+        if json.load(open(path)).get("date") == d:
+            return
+    except Exception:
+        pass
+    def nc(q):
+        price, vol, cap = num(q.get("regularMarketPrice")), num(q.get("regularMarketVolume")), num(q.get("marketCap"))
+        return {"t": (q.get("symbol") or "").replace("-", "."), "name": q.get("shortName") or q.get("longName") or "", "price": price,
+                "pct": num(q.get("regularMarketChangePercent")), "vol": vol, "cap": cap, "sess": "마감",
+                "dv": (vol * price) if vol and price else None, "x": q.get("fullExchangeName", "")}
+    L = {k: [x for x in map(nc, y.get(k, [])) if keep(x) and (x["dv"] or 0) >= 50000] for k in ("gain", "lose", "act")}
+    sa = sa_symbols()
+    gain = sorted([x for x in L["gain"] if x["pct"] > 0], key=lambda x: -x["pct"])
+    lose = sorted([x for x in L["lose"] if x["pct"] < 0], key=lambda x: x["pct"])
+    for lst in (gain, lose):
+        for x in list(lst):
+            if abs(x["pct"]) >= 300 and len(sa) >= 20 and not (x["t"] in sa and abs(sa[x["t"]] - x["pct"]) <= abs(x["pct"]) * 0.4):
+                lst.remove(x)
+            elif abs(x["pct"]) >= 60 and (split_recent(x["t"]) or inconsistent(x)):
+                lst.remove(x)
+    allx = {}
+    for k in ("gain", "lose", "act"):
+        for x in L[k]:
+            allx[x["t"]] = x
+    act = sorted(L["act"], key=lambda x: -(x["vol"] or 0))
+    val = sorted(allx.values(), key=lambda x: -(x["dv"] or 0))
+    cv = lambda x: {"t": x["t"], "name": x["name"], "price": x["price"], "pct": round(x["pct"], 2), "vol": x["vol"], "cap": round(x["cap"] / 1e6, 2)}
+    out = {"date": d, "asof": datetime.datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "gain": [cv(x) for x in gain[:30]], "lose": [cv(x) for x in lose[:30]],
+           "vol": [dict(cv(x), v=x["vol"]) for x in act[:30]], "val": [dict(cv(x), v=round(x["dv"] / 1e6, 1)) for x in val[:30]]}
+    if len(out["gain"]) + len(out["lose"]) < 6:
+        print("마감 스냅샷 자료 부족, 저장 안 함")
+        return
+    json.dump(out, open(path, "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))
+    print("마감 스냅샷 저장", d, len(out["gain"]), len(out["lose"]), len(out["vol"]), len(out["val"]))
+
+
 def main():
     uni = set(json.load(open(ROOT / "scripts" / "tickers.json")))
     y = yahoo_lists()
+    try:
+        snapshot_close(y)
+    except Exception as e:
+        print("마감 스냅샷 실패", repr(e)[:200], file=sys.stderr)
     lists = {k: [norm(q) for q in v] for k, v in y.items()}
     sess0 = next((x["sess"] for v in lists.values() for x in v if x.get("sess")), "")
     sa_s = sa_session(sess0)

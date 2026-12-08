@@ -130,6 +130,9 @@ rep('const tkL=(t,inner)=>',_r2('watch.js.txt')+'\nconst tkL=(t,inner)=>')
 rep('tab==="bad"?viewBad():','tab==="bad"?viewBad():tab==="watch"?viewWatch():')
 rep('["live","실시간"],','["live","실시간"],["watch","관심종목"],',2)
 
+rep('const tkL=(t,inner)=>',_r2('close.js.txt')+'\nconst tkL=(t,inner)=>')
+rep('fetch("live.json?"+Date.now())','fetch("close.json?"+Date.now()).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.date)applyClose(j)}).catch(()=>{});fetch("live.json?"+Date.now())')
+
 import re
 t=re.sub(r'<br>(?=[^<`]*</h1>)','<br> ',t)
 open('template15.html','w',encoding='utf8').write(t)
