@@ -296,6 +296,17 @@ def snapshot_close(y):
                 "pct": num(q.get("regularMarketChangePercent")), "vol": vol, "cap": cap, "sess": "마감",
                 "dv": (vol * price) if vol and price else None, "x": q.get("fullExchangeName", "")}
     L = {k: [x for x in map(nc, y.get(k, [])) if keep(x) and (x["dv"] or 0) >= 50000] for k in ("gain", "lose", "act")}
+    # 급상승·급하락은 시총 제한 없이 나스닥 전체에서 다시 조회
+    import yfinance as yf
+    from yfinance import EquityQuery as EQ
+    for key, asc, cond in (("gain", False, EQ("gt", ["percentchange", 3])), ("lose", True, EQ("lt", ["percentchange", -3]))):
+        try:
+            q = yf.screen(EQ("and", [EQ("eq", ["region", "us"]), EQ("is-in", ["exchange", "NMS", "NCM", "NGM"]), EQ("gt", ["intradayprice", 0.2]), cond]),
+                          sortField="percentchange", sortAsc=asc, size=100)
+            L[key] = [x for x in map(nc, q.get("quotes", [])) if x["t"] and x["pct"] is not None and x["price"] and x["cap"] and (x["dv"] or 0) >= 50000]
+            print("마감 전체시총", key, len(L[key]))
+        except Exception as e:
+            print("마감 전체시총 실패", key, repr(e)[:150], file=sys.stderr)
     sa = sa_symbols()
     gain = sorted([x for x in L["gain"] if x["pct"] > 0], key=lambda x: -x["pct"])
     lose = sorted([x for x in L["lose"] if x["pct"] < 0], key=lambda x: x["pct"])
