@@ -1,0 +1,92 @@
+"""보도자료(PR Newswire)·StockTitan 피드·나스닥 거래정지 목록에서 우리 종목 관련 항목만 골라 fast.json 으로 저장."""
+import json, re, sys, time, pathlib, datetime, urllib.request, email.utils
+import xml.etree.ElementTree as ET
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+UA = "StockRadar/1.0 (research; https://github.com/danialchon-art/stock-information)"
+FEEDS = [
+    ("PR Newswire", "https://www.prnewswire.com/rss/news-releases-list.rss"),
+    ("StockTitan", "https://www.stocktitan.net/rss"),
+]
+HALT = "https://www.nasdaqtrader.com/rss.aspx?feed=tradehalts"
+EX = re.compile(r'\((?:Nasdaq|NASDAQ|NYSE|NYSE American|NYSE Arca|OTC[A-Z]*|TSX[V]?|CSE)[A-Za-z ]*[:：]\s*([A-Z][A-Z.]{0,5})\)')
+TK = re.compile(r'^\s*([A-Z]{1,5})\s*[:\-–]\s+')
+
+
+def get(u):
+    r = urllib.request.Request(u, headers={"User-Agent": UA})
+    return urllib.request.urlopen(r, timeout=30).read()
+
+
+def ln(t):
+    return t.split("}")[-1]
+
+
+def items(raw):
+    root = ET.fromstring(raw)
+    for it in root.iter():
+        if ln(it.tag) in ("item", "entry"):
+            d = {ln(c.tag): (c.text or "").strip() for c in it}
+            for c in it:
+                if ln(c.tag) == "link" and c.get("href"):
+                    d["link"] = c.get("href")
+            yield d
+
+
+def ts(s):
+    try:
+        return email.utils.parsedate_to_datetime(s).astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M")
+    except Exception:
+        return (s or "")[:16]
+
+
+def main():
+    tk = set(json.load(open(ROOT / "scripts" / "tickers.json")))
+    try:
+        lv = json.load(open(ROOT / "live.json"))
+        for k in ("gain", "lose", "act"):
+            tk |= {x["t"] for x in lv.get(k, [])}
+    except Exception:
+        pass
+    news, seen, stat = [], set(), {}
+    for src, u in FEEDS:
+        try:
+            raw = get(u)
+            its = list(items(raw))
+            stat[src] = len(its)
+            if its:
+                print(src, "필드:", sorted(its[0].keys()), "예:", its[0].get("title", "")[:80])
+            for d in its:
+                title = d.get("title", "")
+                body = title + " " + d.get("description", "") + " " + d.get("summary", "")
+                cands = EX.findall(body)
+                m = TK.match(title)
+                if m:
+                    cands.append(m.group(1))
+                    title = title[m.end():]
+                for t in cands:
+                    if t in tk and (t, title) not in seen:
+                        seen.add((t, title))
+                        news.append([ts(d.get("pubDate") or d.get("published") or d.get("updated")), t, title, src, d.get("link", "")])
+        except Exception as e:
+            stat[src] = "오류 " + str(e)[:60]
+    halts = []
+    try:
+        its = list(items(get(HALT)))
+        stat["halts"] = len(its)
+        if its:
+            print("halts 필드:", sorted(its[0].keys()))
+        for d in its:
+            s = d.get("IssueSymbol") or ""
+            if s in tk:
+                halts.append([d.get("HaltDate", ""), d.get("HaltTime", ""), s, d.get("IssueName", ""), d.get("ReasonCode", ""), d.get("ResumptionDate", "")])
+    except Exception as e:
+        stat["halts"] = "오류 " + str(e)[:60]
+    kst = datetime.timezone(datetime.timedelta(hours=9))
+    news.sort(reverse=True)
+    json.dump({"asof": datetime.datetime.now(kst).strftime("%Y-%m-%d %H:%M"), "news": news, "halts": halts}, open(ROOT / "fast.json", "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))
+    print("ok", stat, "관련 기사", len(news), "거래정지", len(halts))
+    return 0
+
+
+sys.exit(main())

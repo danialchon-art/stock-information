@@ -1,0 +1,25 @@
+name: 빠른 출처 수집
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: fast
+  cancel-in-progress: false
+jobs:
+  fast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: true
+      - run: python scripts/fetch_fast.py
+      - name: 변경이 있으면 저장
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add fast.json
+          git diff --cached --quiet || (git commit -m "빠른 출처 수집" && git pull --rebase origin main && git push)
