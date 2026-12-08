@@ -1,4 +1,5 @@
-let ALLN=null,FAST=null;
+let ALLN=null,FAST=null,AA={};
+const hid=s=>{let h=5381;for(const c of s)h=((h<<5)+h+c.charCodeAt(0))>>>0;return h.toString(36)};
 const HRS={"T12":"추가 정보 요청(장기 정지 가능)","T1":"공시·뉴스 대기","T2":"뉴스 발표 중","T5":"주가 급변동","T6":"비정상 거래 조사","T8":"ETF 관련","H4":"상장 요건 미달","H9":"기한 내 보고서 미제출","H10":"SEC 거래정지","M1":"기업 이벤트 공시 대기","M2":"기업 이벤트 공시 대기(NYSE 등)","LUDP":"변동성 일시 정지","LUDS":"변동성 일시 정지","MWC1":"서킷브레이커","IPO1":"IPO 첫 거래 대기","R4":"자격 요건 충족","R9":"거래 재개","T3":"뉴스 발표 및 재개","T7":"소송·합병 관련 정지"};
 const hD=s=>{const m=/^(\d\d)\/(\d\d)\/(\d{4})/.exec(s||"");return m?m[3]+"-"+m[1]+"-"+m[2]:""};
 const NSUF=/\b(inc|corp|corporation|ltd|limited|holdings?|group|co|company|plc|llc|lp|sa|ag|nv|class|cl|ord|ads|adr|common|stock|shares|the|international|technologies|technology|therapeutics|pharmaceuticals|pharma|biosciences|bio|and|of)\b\.?/gi;
@@ -11,7 +12,20 @@ const FSUM={"Corporate Changes & Voting Matters":"기업 변경·의결 사항",
 const anD=ts=>{const m=/^(\d{4})-(\d\d)-(\d\d)/.exec(ts||"");return m?m[2]+"/"+m[3]:""};
 const FKO2=f=>(FORMKO[f]||(/^SC TO|^SC 14D9/.test(f)?"공개매수 관련 서류":/14A$|14C$/.test(f)?"주주총회·위임장 자료":f==="8-K/A"?"수시보고 정정(8-K/A)":f==="10-Q/A"?"분기보고서 정정":f==="10-K/A"?"연간보고서 정정":f==="S-8"?"임직원 주식보상 등록(S-8)":f==="425"?"합병 관련 커뮤니케이션":f))+" · "+f;
 function allnList(t){if(!ALLN||!ALLN.items)return[];const nm=allNames(),pick=t?[[t,ALLN.items[t]]]:Object.entries(ALLN.items),o=[];
-  pick.forEach(([k,v])=>{if(!v)return;(v.n||[]).forEach(n=>{if(isN(n[1])||!relT(k,n[1]))return;o.push({t:k,name:nm.get(k)||"",d:anD(n[0]),ts:n[0],kind:"기사 · "+(n[2]||""),title:trT(n[1]),sum:"",tone:"중립",url:n[3]})});(v.f||[]).forEach(f=>o.push({t:k,name:nm.get(k)||"",d:anD(f[0]),ts:f[0],kind:"SEC 공시",title:FKO2(f[1]),sum:FSUM[f[2]]||f[2],tone:"중립",url:f[3]}))});
+  pick.forEach(([k,v])=>{if(!v)return;(v.n||[]).forEach(n=>{if(isN(n[1])||!relT(k,n[1]))return;const a=AA[n[1]];o.push({t:k,name:nm.get(k)||"",d:anD(n[0]),ts:n[0],kind:"기사 · "+(n[2]||""),title:trT(n[1]),sum:"",tone:a?a[0]:"중립",str:a?a[1]:0,why:a?a[2]:"",aid:a?k+"-"+hid(n[1]):"",url:n[3]})});(v.f||[]).forEach(f=>o.push({t:k,name:nm.get(k)||"",d:anD(f[0]),ts:f[0],kind:"SEC 공시",title:FKO2(f[1]),sum:FSUM[f[2]]||f[2],tone:"중립",url:f[3]}))});
   if(FAST){(FAST.news||[]).forEach(n=>{if(t&&n[1]!==t)return;if(isN(n[2]))return;o.push({t:n[1],name:nm.get(n[1])||"",d:anD(n[0]),ts:n[0],kind:"보도자료 · "+n[3],title:trT(n[2]),sum:"",tone:/Delinquency|Deficiency|Nasdaq Notice|Delist|Going Concern/i.test(n[2])?"악재":"중립",url:n[4]})});(FAST.halts||[]).forEach(h=>{if(t&&h[2]!==t)return;if(h[5])return;o.push({t:h[2],name:nm.get(h[2])||"",d:anD(hD(h[0])),ts:hD(h[0])+"T"+(h[1]||"").slice(0,5),kind:"거래정지",title:"나스닥 거래정지 중 · "+(HRS[h[4]]||"사유코드 "+h[4])+" ("+h[4]+")",sum:"정지 시작 "+h[0]+" "+(h[1]||"").slice(0,8)+" ET · 재개 일정 미정",tone:"악재",url:""})})}
   return o.sort((a,b)=>(b.ts||"").localeCompare(a.ts||""))}
 function allnCard(t){const L=allnList(t);if(!L.length)return"";return `<div class="card"><div class="group"><span>최근 기사·공시</span><span>${L.length}건</span></div>${L.slice(0,12).map(fRow).join("")}<p class="note">Yahoo Finance 기사·SEC 공시 목록입니다(${esc(ALLN.asof||"")} KST 수집). 영문 제목은 Claude가 번역했습니다.</p></div>`}
+
+const dots=(n)=>"●".repeat(n)+"○".repeat(5-n);
+function artBody(x){const lab=x.tone==="호재"?"호재 강도":x.tone==="악재"?"악재 강도":"영향도";
+  const rel=buildFeed().filter(y=>y.t===x.t&&y.aid!==x.aid).slice(0,8);
+  return `<div class="card art"><div class="ad1"><span class="fdt num">${esc(x.d||"")}</span><span class="ft ${toneCls(x.tone)}">${esc(x.tone)}</span><span class="fk">${esc(x.kind||"")}</span></div><h1 class="at">${esc(x.title)}</h1><div class="fd2">${tkL(x.t,`<b>${esc(x.t)}</b>`)} <span class="z">${esc(x.name)}</span></div>
+  <div class="am"><span class="ml">${lab}</span><span class="md ${toneCls(x.tone)}">${dots(x.str||1)}</span><span class="mn num">${x.str||1} / 5</span></div>
+  <h2 class="ah">Claude의 해석</h2><p class="aw">${esc(x.why||"해석이 준비되지 않은 기사입니다.")}</p>
+  ${x.url?`<p><a class="abtn" href="${esc(x.url)}" target="_blank" rel="noopener">원문 기사 열기</a></p>`:""}
+  <p class="note">이 판단은 기사 제목과 공시 정보를 바탕으로 한 것이며 본문 전체를 읽고 내린 것이 아닙니다. 호재·악재는 주가 방향을 보장하지 않고, 강도는 1(미미)~5(매우 큼)로 Claude가 매긴 상대 평가입니다. 투자 조언이 아닙니다.</p></div>
+  ${rel.length?`<div class="card"><div class="group"><span>같은 종목의 다른 최근 소식</span><span>${rel.length}건</span></div>${rel.map(fRow).join("")}</div>`:""}`}
+function showArt(id){const x=buildFeed().find(y=>y.aid===id);
+  $("#app").className="app";
+  $("#app").innerHTML=`<div class="pad"><a class="back" href="#${curTab}">← 목록</a></div><main class="pad">${x?artBody(x):`<div class="card empty">기사를 찾지 못했습니다. 목록으로 돌아가 다시 선택해 주세요.</div>`}</main>`;window.scrollTo(0,0)}

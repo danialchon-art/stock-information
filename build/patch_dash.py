@@ -140,6 +140,9 @@ rep('fetch("close.json?"+Date.now())','fetch("allnews.json?"+Date.now()).then(r=
 
 rep('fetch("allnews.json?"+Date.now())','fetch("fast.json?"+Date.now()).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.asof){FAST=j;route()}}).catch(()=>{});fetch("allnews.json?"+Date.now())')
 
+rep('fetch("fast.json?"+Date.now())','fetch("aa.json?"+Date.now()).then(r=>r.ok?r.json():null).then(j=>{if(j){AA=j;route()}}).catch(()=>{});fetch("fast.json?"+Date.now())')
+rep('isDet=h.startsWith("s-");\n  let tab=','isDet=h.startsWith("s-");\n  if(h.startsWith("a-")){showArt(h.slice(2));return}\n  let tab=')
+
 import re
 t=re.sub(r'<br>(?=[^<`]*</h1>)','<br> ',t)
 open('template15.html','w',encoding='utf8').write(t)
