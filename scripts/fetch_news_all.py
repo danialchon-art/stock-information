@@ -31,6 +31,10 @@ def rel(t, title):
     return bool((p and p in x) or (f and f in x))
 
 
+JUNK = re.compile(r"Stock Price|Stock Chart|Technical Analysis|Price Forecast|Historical Quotes|Price Dynamics|Stock Quote|Live Chart|Price Action|Technical Signals|Stock Analysis|Stock News & |Stock Forecast|Share Price|Dividend Analysis|Valuation Review|Without Company News|Tactical Trading|BC-Most Active|Sector Update|Top Midday|Weekly Roundup|Key Takeaways for Long-Term", re.I)
+JUNK_SRC = {"Traders Union", "Stock Traders Daily", "StockInvest.us"}
+
+
 def http(u):
     for i in range(3):
         try:
@@ -69,7 +73,7 @@ def one(t):
 
     def add(ts, title, pub, url):
         k = re.sub(r"\W+", "", title.lower())[:80]
-        if k in seen or not rel(t, title):
+        if k in seen or JUNK.search(title) or pub in JUNK_SRC or not rel(t, title):
             return
         seen.add(k)
         n_out.append([ts, title, pub, url])
@@ -93,7 +97,7 @@ def one(t):
     except Exception:
         pass
     p, _ = core(t)
-    if not n_out and p and len(p) >= 4:
+    if len(n_out) < 3 and p and len(p) >= 4:
         q = urllib.parse.quote('"%s" %s when:%dd' % (NAMES.get(t, p), t, DAYS))
         raw = http("https://news.google.com/rss/search?q=%s&hl=en-US&gl=US&ceid=US:en" % q)
         if raw:
