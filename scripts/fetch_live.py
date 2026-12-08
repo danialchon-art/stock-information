@@ -318,6 +318,15 @@ def snapshot_close(y):
                 x["sa"] = True
                 have[x["t"]] = x
         L[key] = list(have.values())
+    try:  # 자동 수집이 놓치는 신규 상장 종목 등을 확인된 값으로 보충(scripts/manual_movers.json, 날짜별)
+        man = json.load(open(ROOT / "scripts" / "manual_movers.json")).get(d, {})
+        for key in ("gain", "lose"):
+            have = {x["t"]: x for x in L[key]}
+            for m in man.get(key, []):
+                have[m["t"]] = {"t": m["t"], "name": m["name"], "price": m["price"], "pct": m["pct"], "vol": m.get("vol"), "cap": m.get("cap"), "dv": 1e6, "sa": True, "sess": "마감"}
+            L[key] = list(have.values())
+    except Exception as e:
+        print("manual_movers 읽기 실패", repr(e)[:100], file=sys.stderr)
     gain = sorted([x for x in L["gain"] if x["pct"] > 0], key=lambda x: -x["pct"])
     lose = sorted([x for x in L["lose"] if x["pct"] < 0], key=lambda x: x["pct"])
     for lst in (gain, lose):
