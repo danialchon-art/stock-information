@@ -133,6 +133,11 @@ rep('["live","실시간"],','["live","실시간"],["watch","관심종목"],',2)
 rep('const tkL=(t,inner)=>',_r2('close.js.txt')+'\nconst tkL=(t,inner)=>')
 rep('fetch("live.json?"+Date.now())','fetch("close.json?"+Date.now()).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.date)applyClose(j)}).catch(()=>{});fetch("live.json?"+Date.now())')
 
+rep('const tkL=(t,inner)=>',_r2('allnews.js.txt')+'\nconst tkL=(t,inner)=>')
+rep('return placeScore(detailBody0(t),scoreCard(cleanT(t)))','return placeScore(detailBody0(t),scoreCard(cleanT(t))+allnCard(t))')
+rep('return out.sort((a,b)=>dkey(b.d)-dkey(a.d))}','allnList().forEach(add);return out.sort((a,b)=>dkey(b.d)-dkey(a.d))}')
+rep('fetch("close.json?"+Date.now())','fetch("allnews.json?"+Date.now()).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.items){ALLN=j;route()}}).catch(()=>{});fetch("close.json?"+Date.now())')
+
 import re
 t=re.sub(r'<br>(?=[^<`]*</h1>)','<br> ',t)
 open('template15.html','w',encoding='utf8').write(t)

@@ -1,0 +1,9 @@
+let ALLN=null;
+const isN=t=>NOISE.test(t)||TR[t]==="";
+const FSUM={"Corporate Changes & Voting Matters":"기업 변경·의결 사항","Proxy Statements":"주주총회 위임장 자료","Offering Registrations":"증권 발행 등록","Periodic Financial Reports":"정기 재무 보고","Tender Offer/Acquisition Reports":"공개매수·인수 보고","Post-effective amendment to a registration statement that is not immediately effective upon filing":"등록신고서 효력 발생 후 정정","Filing under Securities Act Rule 425 of certain prospectuses and communications in connection with business combination transactions":"기업결합 관련 투자설명서·커뮤니케이션 제출(Rule 425)"};
+const anD=ts=>{const m=/^(\d{4})-(\d\d)-(\d\d)/.exec(ts||"");return m?m[2]+"/"+m[3]:""};
+const FKO2=f=>(FORMKO[f]||(/^SC TO|^SC 14D9/.test(f)?"공개매수 관련 서류":/14A$|14C$/.test(f)?"주주총회·위임장 자료":f==="8-K/A"?"수시보고 정정(8-K/A)":f==="10-Q/A"?"분기보고서 정정":f==="10-K/A"?"연간보고서 정정":f==="S-8"?"임직원 주식보상 등록(S-8)":f==="425"?"합병 관련 커뮤니케이션":f))+" · "+f;
+function allnList(t){if(!ALLN||!ALLN.items)return[];const nm=allNames(),pick=t?[[t,ALLN.items[t]]]:Object.entries(ALLN.items),o=[];
+  pick.forEach(([k,v])=>{if(!v)return;(v.n||[]).forEach(n=>{if(isN(n[1]))return;o.push({t:k,name:nm.get(k)||"",d:anD(n[0]),ts:n[0],kind:"기사 · "+(n[2]||""),title:trT(n[1]),sum:"",tone:"중립",url:n[3]})});(v.f||[]).forEach(f=>o.push({t:k,name:nm.get(k)||"",d:anD(f[0]),ts:f[0],kind:"SEC 공시",title:FKO2(f[1]),sum:FSUM[f[2]]||f[2],tone:"중립",url:f[3]}))});
+  return o.sort((a,b)=>(b.ts||"").localeCompare(a.ts||""))}
+function allnCard(t){const L=allnList(t);if(!L.length)return"";return `<div class="card"><div class="group"><span>최근 5일 기사·공시</span><span>${L.length}건</span></div>${L.slice(0,12).map(fRow).join("")}<p class="note">Yahoo Finance 기사·SEC 공시 목록입니다(${esc(ALLN.asof||"")} KST 수집). 영문 제목은 Claude가 번역했습니다.</p></div>`}
