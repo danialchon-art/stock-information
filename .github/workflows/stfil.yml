@@ -1,0 +1,28 @@
+name: StockTitan 공시 수집
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        default: ""
+permissions:
+  contents: write
+concurrency:
+  group: stfil
+  cancel-in-progress: false
+jobs:
+  st:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: true
+      - run: python scripts/fetch_stfil.py ${{ github.event.inputs.mode }}
+      - name: 변경이 있으면 저장
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f $(ls stfil*.json)
+          git diff --cached --quiet || (git commit -m "StockTitan 공시 수집" && git pull --rebase origin main && git push)
