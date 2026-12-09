@@ -79,3 +79,4 @@
 - 12/08 18:50 수동 갱신: 실시간 수집 실행, 번역 4건 추가, 급등락 원인 신규 확인 없음
 - 12/08 19:20 전 종목 기사·공시(allnews.json) 연동, 제목 437건 번역(광고성 64건 제외), 상세 페이지 '최근 5일 기사·공시' 카드
 - 12/09 07:4x 자동 갱신: 12/08 마감(close.json) 기준 확인, IMUX 3상 실패·AUID 양자서명 발표·COGT FDA REMS 요구·MYND ADS 비율 변경 nx 추가, AUID·IMUX 호재 24시간 탭 추가(ICCM은 1주로 이동, RAIN 삭제), FDA 일정 IMUX·COGT 문구 갱신. stockanalysis 직접 조회는 권한 거부로 불가(FAMI 종가·등락률만 종목 페이지로 일치 확인), vol/val은 close.json 값을 런타임에 적용하므로 rk.json 정적값 유지, 나머지 급등락 종목은 날짜 확인된 원인 없어 건너뜀, 새 상폐·희석 공시 확인 못 함, 영어 제목 68건 번역은 이번 범위에서 제외
+- 12/10 07:3x 자동 갱신: 12/09 마감(close.json) 기준, IVA NATiV3 결과 발표 연기·목표주가 하향 nx 추가, 호재 24시간 AUID·IMUX를 1주로 이동하고 SCNI·TRUG 삭제(24시간 호재 신규 확인 없음). stockanalysis 직접 조회는 권한 응답 없어 불가, FAMI·XHG·MBX·CHWY·AVAV 등 나머지 급등락 종목은 날짜가 맞는 원인을 못 찾아 건너뜀(검색 결과가 과거 날짜 기사), 정적 MVU/MVD·rk vol/val은 기존 값 유지하고 close.json 런타임 적용, 새 상폐·희석 공시 확인 못 함. sweep.js CLEAN
