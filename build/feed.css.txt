@@ -19,3 +19,4 @@
 .fx .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.fx .bx{border-radius:10px;padding:10px 12px;background:rgba(127,127,127,.1)}.fx .bx small{display:block;font-size:11.5px;opacity:.8}.fx .bx b{font-size:20px}
 .fx .bx.u b{color:#d6293e}.fx .bx.d b{color:#1c64d6}.fx .why{font-size:13.5px;line-height:1.65;margin:8px 0}.fx .rf{font-size:12px;opacity:.75;line-height:1.6}
 .scl{font-size:12px;margin:3px 0 0;opacity:.85}.scl .u{color:#d6293e;font-weight:700}.scl .d{color:#1c64d6;font-weight:700}
+.scw{font-size:12.5px;margin:2px 0 0;opacity:.8;line-height:1.5}.evd{font-size:12px;margin-left:6px;white-space:nowrap}
