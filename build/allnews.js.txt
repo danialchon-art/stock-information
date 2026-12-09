@@ -11,9 +11,38 @@ const isN=t=>NOISE.test(t)||TR[t]==="";
 const FSUM={"Corporate Changes & Voting Matters":"기업 변경·의결 사항","Proxy Statements":"주주총회 위임장 자료","Offering Registrations":"증권 발행 등록","Periodic Financial Reports":"정기 재무 보고","Tender Offer/Acquisition Reports":"공개매수·인수 보고","Post-effective amendment to a registration statement that is not immediately effective upon filing":"등록신고서 효력 발생 후 정정","Filing under Securities Act Rule 425 of certain prospectuses and communications in connection with business combination transactions":"기업결합 관련 투자설명서·커뮤니케이션 제출(Rule 425)"};
 const anD=ts=>{const m=/^(\d{4})-(\d\d)-(\d\d)/.exec(ts||"");return m?m[2]+"/"+m[3]:""};
 const FKO2=f=>(FORMKO[f]||(/^SC TO|^SC 14D9/.test(f)?"공개매수 관련 서류":/14A$|14C$/.test(f)?"주주총회·위임장 자료":f==="8-K/A"?"수시보고 정정(8-K/A)":f==="10-Q/A"?"분기보고서 정정":f==="10-K/A"?"연간보고서 정정":f==="S-8"?"임직원 주식보상 등록(S-8)":f==="425"?"합병 관련 커뮤니케이션":f))+" · "+f;
+const FR={"8-K":["중립",0,"8-K는 기업의 중요한 사건을 알리는 수시 보고서이지만, 이 목록에는 항목 번호와 본문이 없어 호재·악재를 판단하지 못했습니다. 원문에서 항목(예: 1.01 계약, 2.02 실적, 3.01 상장 통지, 5.02 임원 변경)을 확인하세요."],
+"6-K":["중립",0,"6-K는 해외 기업이 내는 수시 보고서이지만, 이 목록에는 본문이 없어 호재·악재를 판단하지 못했습니다. 원문에서 내용을 확인하세요."],
+"10-Q":["중립",0,"분기 보고서입니다. 숫자는 본문을 읽어야 알 수 있어 이 목록만으로는 판단하지 못했습니다."],
+"10-K":["중립",0,"연간 보고서입니다. 숫자와 감사의견, 계속기업 관련 문구는 본문을 읽어야 알 수 있어 판단하지 못했습니다."],
+"DEF 14A":["중립",1,"주주총회 안건 자료입니다. 이사 선임이나 보수 같은 정기 안건이 대부분이라 영향은 작습니다. 주식 수 확대·병합·합병 안건이 있으면 원문에서 확인하세요."],
+"DEFM14A":["중립",2,"합병 승인 표결용 위임장입니다. 인수 가격과 조건에 따라 호재일 수 있어 원문 확인이 필요합니다."],
+"S-8":["중립",1,"임직원 보상용 주식을 등록하는 서류입니다. 주식 수가 서서히 늘 수 있지만 영향은 작습니다."],
+"S-3":["악재",1,"앞으로 주식·채권을 발행할 수 있도록 미리 등록하는 포괄 등록입니다. 실제 발행 전까지는 영향이 작지만 희석 가능성이 열립니다."],
+"S-1":["악재",2,"공모 증자나 상장을 위한 등록서류입니다. 신주 발행이 현실화되면 희석 부담이 있습니다."],
+"F-1":["악재",2,"해외 기업의 공모 증자·상장을 위한 등록서류입니다. 신주 발행이 현실화되면 희석 부담이 있습니다."],
+"F-3":["악재",1,"해외 기업의 포괄 등록입니다. 실제 발행 전까지는 영향이 작지만 희석 가능성이 열립니다."],
+"POS AM":["중립",1,"기존 등록서류를 정정하는 서류입니다. 증자 관련 서류의 후속 절차일 수 있습니다."],
+"425":["호재",2,"합병·인수 관련 소통 자료입니다. 인수 대상이라면 프리미엄 기대가 있고, 인수하는 쪽이라면 통합 위험이 있습니다."],
+"SC 14D9":["호재",2,"공개매수에 대한 대상 회사의 의견 서류입니다. 인수 가격과 이사회 권고에 따라 호재일 수 있습니다."],
+"SC TO-T":["호재",3,"제3자가 주식을 공개매수하는 서류입니다. 대개 현재 주가보다 높은 가격 제안이라 대상 회사 주가에 호재입니다."],
+"SC TO-I":["호재",2,"회사가 자기 주식을 사들이는 자사주 공개매수입니다. 주주환원 성격이 있습니다."],
+"25-NSE":["악재",2,"거래소가 특정 증권의 상장 말소를 신고한 서류입니다. 만기가 된 채권·워런트 등 일부 증권이 대상일 수도 있어 원문에서 대상 증권을 확인해야 합니다."],
+"RW":["악재",1,"등록서류 철회 요청입니다. 추진하던 증자나 상장 계획을 접는다는 뜻일 수 있습니다."],
+"D":["악재",1,"사모 방식 증권 발행 사실을 알리는 서류입니다. 자금 조달에 따른 희석 가능성이 있습니다."],
+"ARS":["중립",0,"주주에게 보내는 연차 보고서입니다."],
+"SUPPL":["중립",0,"해외 발행인의 보충 자료입니다."],
+"POS EX":["중립",0,"등록서류에 첨부 서류를 추가하는 정정입니다."]};
+const filJ=f=>{const b=String(f).replace(/\/A$/,"").replace(/MEF$/,"").replace(/^(PRE|PRER|DEFA|DFAN)14[AC]$/,"DEF 14A").replace(/^PRE 14C$/,"DEF 14A").replace(/^(NT )?10-[QK]$/,"$&");const r=FR[f]||FR[b]||(/^(SC 14D9)/.test(b)?FR["SC 14D9"]:null)||(/^SC TO-T/.test(b)?FR["SC TO-T"]:null)||(/^SC TO-I/.test(b)?FR["SC TO-I"]:null)||(/^S-1/.test(b)?FR["S-1"]:null)||(/^F-1/.test(b)?FR["F-1"]:null)||["중립",0,"공시 종류만 확인했으며 내용 판단은 하지 못했습니다."];return{tone:r[0],str:r[1],why:r[2]}};
+const OJ=/^(Zacks|Simply Wall St\.|Motley Fool|Moby|GuruFocus\.com|MarketBeat|Insider Monkey|Associated Press)$/;
+const oldKeep=x=>x.aid||!(/^기사/.test(x.kind||"")&&OJ.test((x.sum||"").trim()));
+function oldEnrich(x){if(x.aid||x.str||/^(SEC|거래)/.test(x.kind||""))return x;const tx=(x.title||"")+" "+(x.sum||"");let s=1;
+  if(x.tone==="악재"){s=/파산|챕터\s?11|Chapter 11/.test(tx)?5:/상폐확정|상장폐지 결정|상장폐지를 결정|Form 25/.test(tx)?4:/미달|결격|요건/.test(tx)?3:2}
+  else if(x.tone==="호재"){s=/인수|공개매수|FDA|3상|승인|수주|계약|완전관해|합병/.test(tx)?3:2}
+  const sm=(x.sum||"").trim();x.str=s;x.why=sm.length>25?sm:"제목을 기준으로 한 판단이며 근거가 되는 세부 내용은 확인하지 못했습니다.";x.aid="O"+hid((x.t||"")+"|"+(x.title||""));return x}
 function allnList(t){if(!ALLN||!ALLN.items)return[];const nm=allNames(),pick=t?[[t,ALLN.items[t]]]:Object.entries(ALLN.items),o=[];
-  pick.forEach(([k,v])=>{if(!v)return;(v.n||[]).forEach(n=>{if(isN(n[1])||!relT(k,n[1]))return;const a=AA[n[1]];o.push({t:k,name:nm.get(k)||"",d:anD(n[0]),ts:n[0],kind:"기사 · "+(n[2]||""),title:trT(n[1]),sum:"",tone:a?a[0]:"중립",str:a?a[1]:0,why:a?a[2]:"",aid:a?k+"-"+hid(n[1]):"",url:n[3]})});(v.f||[]).forEach(f=>o.push({t:k,name:nm.get(k)||"",d:anD(f[0]),ts:f[0],kind:"SEC 공시",title:FKO2(f[1]),sum:FSUM[f[2]]||f[2],tone:"중립",url:f[3]}))});
-  if(FAST){(FAST.news||[]).forEach(n=>{if(t&&n[1]!==t)return;if(isN(n[2]))return;o.push({t:n[1],name:nm.get(n[1])||"",d:anD(n[0]),ts:n[0],kind:"보도자료 · "+n[3],title:trT(n[2]),sum:"",tone:/Delinquency|Deficiency|Nasdaq Notice|Delist|Going Concern/i.test(n[2])?"악재":"중립",url:n[4]})});(FAST.halts||[]).forEach(h=>{if(t&&h[2]!==t)return;if(h[5])return;o.push({t:h[2],name:nm.get(h[2])||"",d:anD(hD(h[0])),ts:hD(h[0])+"T"+(h[1]||"").slice(0,5),kind:"거래정지",title:"나스닥 거래정지 중 · "+(HRS[h[4]]||"사유코드 "+h[4])+" ("+h[4]+")",sum:"정지 시작 "+h[0]+" "+(h[1]||"").slice(0,8)+" ET · 재개 일정 미정",tone:"악재",url:""})})}
+  pick.forEach(([k,v])=>{if(!v)return;(v.n||[]).forEach(n=>{if(isN(n[1])||!relT(k,n[1]))return;const a=AA[n[1]];o.push({t:k,name:nm.get(k)||"",d:anD(n[0]),ts:n[0],kind:"기사 · "+(n[2]||""),title:trT(n[1]),sum:"",tone:a?a[0]:"중립",str:a?a[1]:0,why:a?a[2]:"",aid:a?k+"-"+hid(n[1]):"",url:n[3]})});(v.f||[]).forEach(f=>o.push({t:k,name:nm.get(k)||"",d:anD(f[0]),ts:f[0],kind:"SEC 공시",title:FKO2(f[1]),sum:FSUM[f[2]]||f[2],...filJ(f[1]),aid:"F"+hid(f[3]),url:f[3]}))});
+  if(FAST){(FAST.news||[]).forEach(n=>{if(t&&n[1]!==t)return;if(isN(n[2]))return;if(ALLN&&ALLN.items&&((ALLN.items[n[1]]||{}).n||[]).some(z=>z[1]===n[2]))return;o.push({t:n[1],name:nm.get(n[1])||"",d:anD(n[0]),ts:n[0],kind:"보도자료 · "+n[3],title:trT(n[2]),sum:"",tone:(AA[n[2]]||[/Delinquency|Deficiency|Nasdaq Notice|Delist|Going Concern/i.test(n[2])?"악재":"중립"])[0],str:AA[n[2]]?AA[n[2]][1]:0,why:AA[n[2]]?AA[n[2]][2]:"",aid:AA[n[2]]?n[1]+"-"+hid(n[2]):"",url:n[4]})});(FAST.halts||[]).forEach(h=>{if(t&&h[2]!==t)return;if(h[5])return;o.push({t:h[2],name:nm.get(h[2])||"",d:anD(hD(h[0])),ts:hD(h[0])+"T"+(h[1]||"").slice(0,5),kind:"거래정지",title:"나스닥 거래정지 중 · "+(HRS[h[4]]||"사유코드 "+h[4])+" ("+h[4]+")",sum:"정지 시작 "+h[0]+" "+(h[1]||"").slice(0,8)+" ET · 재개 일정 미정",tone:"악재",str:3,why:"나스닥이 거래를 일시 정지시켰습니다. 사유 코드에 따라 의미가 다르며(추가 정보 요청·공시 대기·규정 위반 등) 재개 후 변동성이 큽니다. 재개 일정이 정해지지 않은 경우 유동성 위험이 큽니다.",aid:"H"+hid(h[2]+h[0]),url:""})})}
   return o.sort((a,b)=>(b.ts||"").localeCompare(a.ts||""))}
 function allnCard(t){const L=allnList(t);if(!L.length)return"";return `<div class="card"><div class="group"><span>최근 기사·공시</span><span>${L.length}건</span></div>${L.slice(0,12).map(fRow).join("")}<p class="note">Yahoo Finance 기사·SEC 공시 목록입니다(${esc(ALLN.asof||"")} KST 수집). 영문 제목은 Claude가 번역했습니다.</p></div>`}
 
@@ -21,7 +50,7 @@ const dots=(n)=>"●".repeat(n)+"○".repeat(5-n);
 function artBody(x){const lab=x.tone==="호재"?"호재 강도":x.tone==="악재"?"악재 강도":"영향도";
   const rel=buildFeed().filter(y=>y.t===x.t&&y.aid!==x.aid).slice(0,8);
   return `<div class="card art"><div class="ad1"><span class="fdt num">${esc(x.d||"")}</span><span class="ft ${toneCls(x.tone)}">${esc(x.tone)}</span><span class="fk">${esc(x.kind||"")}</span></div><h1 class="at">${esc(x.title)}</h1><div class="fd2">${tkL(x.t,`<b>${esc(x.t)}</b>`)} <span class="z">${esc(x.name)}</span></div>
-  <div class="am"><span class="ml">${lab}</span><span class="md ${toneCls(x.tone)}">${dots(x.str||1)}</span><span class="mn num">${x.str||1} / 5</span></div>
+  <div class="am"><span class="ml">${lab}</span>${x.str?`<span class="md ${toneCls(x.tone)}">${dots(x.str)}</span><span class="mn num">${x.str} / 5</span>`:`<span class="mn">판단 보류 · 내용 미확인</span>`}</div>
   <h2 class="ah">Claude의 해석</h2><p class="aw">${esc(x.why||"해석이 준비되지 않은 기사입니다.")}</p>
   ${x.url?`<p><a class="abtn" href="${esc(x.url)}" target="_blank" rel="noopener">원문 기사 열기</a></p>`:""}
   <p class="note">이 판단은 기사 제목과 공시 정보를 바탕으로 한 것이며 본문 전체를 읽고 내린 것이 아닙니다. 호재·악재는 주가 방향을 보장하지 않고, 강도는 1(미미)~5(매우 큼)로 Claude가 매긴 상대 평가입니다. 투자 조언이 아닙니다.</p></div>
