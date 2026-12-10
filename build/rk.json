@@ -293,6 +293,15 @@
  ],
  "risk": [
   {
+   "c": "희석",
+   "t": "CNEY",
+   "n": "CN Energy Group",
+   "d": "12/02",
+   "s": "12/02 체결한 등록직접공모로 클래스A 보통주 16,296,288주를 주당 0.135달러에 판매합니다(계산상 약 220만 달러). 인수사 없이 일부 투자자에게 직접 파는 방식이며 워런트·마감일은 확인하지 못했습니다. 12/10 주가가 +594.62% 급등해 증자 가격과 큰 차이가 났습니다.",
+   "lv": "높음",
+   "u": "https://www.tipranks.com/news/company-announcements/cn-energy-group-signs-agreement-for-16296288-share-registered-direct-offering"
+  },
+  {
    "c": "상폐확정",
    "t": "AFJK",
    "n": "Aimei Health Technology",
