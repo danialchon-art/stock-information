@@ -23,7 +23,7 @@ E=[
 ("PHAR","01-30","FDA","Joenja 저용량 · 소아 APDS",90,(3,8),(-15,-8),"우선심사이고 이미 판매 중인 약의 소아 용량이라 승인 가능성이 높습니다. 이 약이 매출의 핵심이라 반려되면 일정 부분 하락이 있습니다."),
 ("AGIO","02-01","FDA","mitapivat · 겸상적혈구병",80,(8,20),(-30,-15),"2025년 11월 19일 하루 -50.9% 하락 이력이 있고 목표일이 이미 한 번 연장됐습니다. 승인되면 큰 확장이라 반응이 클 수 있습니다."),
 ("BBIO","02-04","FDA","infigratinib · 소아 연골무형성증",90,(2,6),(-18,-10),"시총 약 172억 달러이고 최근 1개월 +19%로 승인 기대가 반영돼 있습니다. 우선심사라 승인 가능성은 높게 봤습니다."),
-("VSTM","02-07","FDA","avutometinib+defactinib · 적응증 미확인",70,(5,15),(-30,-15),"적응증을 확인하지 못했습니다. 시총 약 9.8억 달러이고 과거 하루 -66%(2024-05-24) 이력이 있어 임상·허가 결과에 민감합니다."),
+("VSTM","02-27","FDA","avutometinib+defactinib · KRAS 변이 재발성 저등급 장액성 난소암",75,(5,15),(-30,-15),"제3자 캘린더가 날짜를 2/27로 적어 이전에 본 2/7과 달라 최신 표기를 따랐습니다. 시총 약 9.8억 달러이고 과거 하루 -66%(2024-05-24) 이력이 있어 임상·허가 결과에 민감합니다."),
 ("BLTE","02-12","FDA","tinlarebant · 스타르가르트병",65,(10,25),(-35,-20),"11월 20일 하루 -15.7% 하락했고 최근 3개월 -26%입니다. 안과 희귀질환 신약이라 승인 확률을 중간 정도로 봤습니다. 시총 약 55억 달러가 이 약 기대에 크게 걸려 있습니다."),
 ("ARQT","02-23","FDA","Zoryve 크림 · 영유아 아토피피부염",90,(1,4),(-8,-4),"이미 판매 중인 약의 연령 확대라 영향이 작습니다. 최근 1개월 +16%로 일부 반영돼 있습니다."),
 ("CGEM","02-27","FDA","zipalertinib · EGFR ex20 폐암",70,(8,20),(-30,-15),"시총 약 6.5억 달러로 작고 최근 3개월 -53%입니다. 일정표에 파트너 Taiho가 함께 적혀 있어, 수익 구조에 따라 영향이 달라질 수 있으나 그 구조는 확인하지 못했습니다."),
@@ -36,17 +36,31 @@ E=[
 ("MBRX","2027 1분기","임상","급성골수성백혈병 눈가림 해제 결과",25,(50,150),(-60,-30),"시총 약 800만 달러 초소형주입니다. 과거 +202%·-61% 이력이 있고, 성공해도 자금 조달(증자)이 따라올 수 있어 상승폭이 깎일 수 있습니다. 2026-01-02의 +2087%는 주식 병합 등 가격 보정 문제일 수 있어 참고하지 않았습니다."),
 ("CALC","2027 1분기","임상","폐고혈압 임상 시작",55,(5,20),(-25,-10),"결과가 아니라 임상 시작 여부라 상승폭을 작게 잡았습니다. 시총 약 800만 달러로 자금 부족이 변수이고 시작 지연이나 증자가 하락 요인입니다."),
 ]
+from fdx_ext import X,CAT
 def cap(t,r):
     c=r.get('cap')
     if not c: return ''
     cur='SEK ' if t.endswith('.ST') else '$'
     if c>=1e9: return f"{cur}{c/1e9:.1f}B"
     return f"{cur}{c/1e6:.0f}M"
+def stat(t):
+    r=ref.get(t,{})
+    if 'px' not in r or not r.get('ups'): return ""
+    c=r.get('cap');bits=[]
+    if c:
+        cs=("%s억"%format(round(c/1e8),",")) if c>=1e8 else ("%s만"%format(round(c/1e4),","))
+        bits.append("시총 약 "+cs+(" 크로나" if t.endswith(".ST") else " 달러"))
+    if r.get('r3m') is not None: bits.append("최근 3개월 %+.0f%%"%r['r3m'])
+    if r.get('dns'): bits.append("과거 3년 하루 최대 하락 %s%%(%s)"%(r['dns'][0][1],r['dns'][0][0]))
+    return " ".join([", ".join(bits)+"입니다."]) if bits else ""
+for t,d,k,what,p,cat,note,why in X:
+    up,dn=CAT[cat]
+    E.append((t,d,k,what,p,up,dn,(why+" "+stat(t)).strip()))
 REF={}
 out=[]
 for t,d,k,what,p,up,dn,w in E:
     r=ref.get(t,{})
-    if 'px' in r and t not in REF:
+    if 'px' in r and r.get('ups') and r.get('dns') and t not in REF:
         REF[t]={"px":r['px'],"cap":cap(t,r),"med":r['med'],"p95":r['p95'],"up":r['ups'][0],"dn":r['dns'][0],"r1m":r['r1m'],"r3m":r['r3m'],"cur":"SEK" if t.endswith('.ST') else "USD"}
     out.append({"t":t,"d":d,"k":k,"w":what,"p":p,"up":up,"dn":dn,"why":w})
 js="const FDX="+json.dumps(out,ensure_ascii=False,separators=(',',':'))+";\nconst FREF="+json.dumps(REF,ensure_ascii=False,separators=(',',':'))+";\n"
