@@ -89,6 +89,13 @@ def main():
         stat["halts"] = "오류 " + str(e)[:60]
     kst = datetime.timezone(datetime.timedelta(hours=9))
     news.sort(reverse=True)
+    try:
+        old = json.load(open(ROOT / "fast.json", encoding="utf8"))
+        if old.get("news") == news and old.get("halts") == halts:
+            print("변경 없음", stat)
+            return 0
+    except Exception:
+        pass
     json.dump({"asof": datetime.datetime.now(kst).strftime("%Y-%m-%d %H:%M"), "news": news, "halts": halts}, open(ROOT / "fast.json", "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))
     print("ok", stat, "관련 기사", len(news), "거래정지", len(halts))
     return 0

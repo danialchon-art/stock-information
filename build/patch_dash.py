@@ -141,6 +141,8 @@ rep('fetch("close.json?"+Date.now())','fetch("allnews.json?"+Date.now()).then(r=
 rep('fetch("allnews.json?"+Date.now())','fetch("fast.json?"+Date.now()).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.asof){FAST=j;route()}}).catch(()=>{});fetch("allnews.json?"+Date.now())')
 
 rep('fetch("fast.json?"+Date.now())','fetch("aa.json?"+Date.now()).then(r=>r.ok?r.json():null).then(j=>{if(j){AA=j;route()}}).catch(()=>{});fetch("fast.json?"+Date.now())')
+rep('fetch("aa.json?"+Date.now())','fetch("trx.json?"+Date.now()).then(r=>r.ok?r.json():null).then(j=>{if(j){TRX=j;route()}}).catch(()=>{});fetch("aa.json?"+Date.now())')
+rep('fetch("close.json?"+Date.now())','setInterval(()=>{if(document.hidden||/^#(a-|e-|s-)/.test(location.hash))return;Promise.all([fetch("fast.json?"+Date.now()).then(r=>r.ok?r.json():null),fetch("trx.json?"+Date.now()).then(r=>r.ok?r.json():null)]).then(([f,x])=>{let c=0;if(f&&f.asof&&(!FAST||FAST.asof!==f.asof)){FAST=f;c=1}if(x){const n=Object.keys(x).length;if(n!==Object.keys(TRX).length){TRX=x;c=1}}if(c)route()}).catch(()=>{})},300000);fetch("close.json?"+Date.now())')
 rep('isDet=h.startsWith("s-");\n  let tab=','isDet=h.startsWith("s-");\n  if(h.startsWith("a-")){showArt(h.slice(2));return}if(h.startsWith("e-")){showEv(h.slice(2));return}\n  let tab=')
 
 import re
