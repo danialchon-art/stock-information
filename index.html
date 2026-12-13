@@ -3821,9 +3821,9 @@ const atr=t=>!TR[t]&&TRX[t]?" · 자동번역":"";
 const BADR=/offering|dilut|reverse (stock )?split|delist|going concern|bankrupt|chapter 11|nasdaq notice|deficien|delinquen|non-?compliance|resign|steps? down|clinical hold|complete response|CRL|misses|falls|plunge|tumble|lawsuit|class action|investigation|cut[s]? (guidance|outlook)|lowers? (guidance|outlook)|warning|halt|default|restat|withdraw|terminat|fail|loss(es)?\b/i;
 const GOODR=/fda (approv|clear|grant)|approval|approves|awarded|wins?\b|contract|order|acquir|acquisition|merger|partnership|collaborat|record (revenue|sales|quarter)|beats?|raises? (guidance|outlook)|positive|strong|surge|soar|launch|grant(s|ed)?\b|upgrade|buyback|repurchase|dividend|breakthrough|milestone/i;
 const autoA=s=>{
-  if(/offering|at-the-market|\bATM\b|private placement|registered direct|warrant|convertible|shelf|dilut|equity line|ELOC|S-3\b|S-1\b/i.test(s))return["악재",3,"증자·워런트·전환사채 등 신주 발행 관련 키워드가 있어 희석 위험으로 분류했습니다(자동 분류, 내용 미확인)."];
+  if(!/repay|redeem|redemption|terminat|cancel|withdraw/i.test(s)&&/offering|at-the-market|\bATM\b|private placement|registered direct|warrant|convertible|shelf|dilut|equity line|ELOC|S-3\b|S-1\b/i.test(s))return["악재",3,"증자·워런트·전환사채 등 신주 발행 관련 키워드가 있어 희석 위험으로 분류했습니다(자동 분류, 내용 미확인)."];
   if(/reverse (stock )?split|delist|Nasdaq (notice|deficien)|minimum bid|going concern|bankrupt|chapter 11/i.test(s))return["악재",4,"상장 유지·재무 위험 키워드가 있어 악재로 분류했습니다(자동 분류, 내용 미확인)."];
-  if(/clinical hold|complete response|\bCRL\b|fails?\b|missed primary|resign|terminat/i.test(s))return["악재",3,"악재성 키워드가 있어 분류했습니다(자동 분류, 내용 미확인)."];
+  if(/clinical hold|complete response letter|\bCRL\b|fails?\b|missed primary|resign/i.test(s))return["악재",3,"악재성 키워드가 있어 분류했습니다(자동 분류, 내용 미확인)."];
   if(/FDA (approv|clear|grant)|approves|breakthrough|positive (topline|results|data)|met (its )?primary/i.test(s))return["호재",3,"승인·긍정 결과 키워드가 있어 호재로 분류했습니다(자동 분류, 수치 미확인)."];
   if(/awarded|contract|purchase order|acquir|merger|partnership|collaborat|record (revenue|sales)|raises? (guidance|outlook)|buyback|repurchase/i.test(s))return["호재",2,"계약·인수·실적 개선 키워드가 있어 호재로 분류했습니다(자동 분류, 규모 미확인)."];
   return["중립",0,""]};
