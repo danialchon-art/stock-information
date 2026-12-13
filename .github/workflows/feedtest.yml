@@ -7,6 +7,6 @@ jobs:
     steps:
       - run: |
           UA="StockRadar/1.0 (research; https://github.com/danialchon-art/stock-information)"
-          for u in "https://www.globenewswire.com/RssFeed/orgclass/1/feedTitle/GlobeNewswire%20-%20News%20about%20Public%20Companies" "https://feed.businesswire.com/rss/home/?rss=G22" "https://www.businesswire.com/newsroom/rss" "https://www.accessnewswire.com/newsroom/rss" "https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=8-K&output=atom" "https://www.stocktitan.net/rss"; do
-            code=$(curl -s -A "$UA" -o /tmp/o -w "%{http_code} %{size_download}" "$u"); echo "$code $u"; head -c 200 /tmp/o | tr '\n' ' '; echo
+          for u in "https://www.globenewswire.com/RssFeed/orgclass/1/feedTitle/GlobeNewswire%20-%20News%20about%20Public%20Companies" "https://feed.businesswire.com/rss/home/?rss=G1" "https://www.globenewswire.com/rssfeed/subjectcode/15-Earnings%20Releases%20And%20Operating%20Results" "https://www.businesswire.com/newsroom/rss" "https://www.accessnewswire.com/newsroom/rss" "https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=8-K&output=atom" "https://www.stocktitan.net/rss"; do
+            code=$(curl -s --http1.1 -m 20 -A "$UA" -o /tmp/o -w "%{http_code} %{size_download}" "$u" || true); echo "$code $u"; head -c 200 /tmp/o | tr '\n' ' '; echo
           done
