@@ -88,6 +88,15 @@ def main():
     except Exception as e:
         stat["halts"] = "오류 " + str(e)[:60]
     kst = datetime.timezone(datetime.timedelta(hours=9))
+    try:  # 피드에는 최근 글만 있으므로 이전에 받은 글을 5일간 이어서 보관한다
+        old0 = json.load(open(ROOT / "fast.json", encoding="utf8"))
+        cut = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=5)).strftime("%Y-%m-%dT%H:%M")
+        for n in old0.get("news", []):
+            if n[0] >= cut and (n[1], n[2]) not in seen:
+                seen.add((n[1], n[2]))
+                news.append(n)
+    except Exception:
+        pass
     news.sort(reverse=True)
     try:
         old = json.load(open(ROOT / "fast.json", encoding="utf8"))
