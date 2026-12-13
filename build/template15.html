@@ -3410,6 +3410,44 @@ function artBody(x){const lab=x.tone==="호재"?"호재 강도":x.tone==="악재
 function showArt(id){const x=buildFeed().find(y=>y.aid===id);
   $("#app").className="app";
   $("#app").innerHTML=`<div class="pad"><a class="back" href="#${curTab}">← 목록</a></div><main class="pad">${x?artBody(x):`<div class="card empty">기사를 찾지 못했습니다. 목록으로 돌아가 다시 선택해 주세요.</div>`}</main>`;window.scrollTo(0,0)}
+
+let INTRA=null;
+const CAL=[[0,40,34.1,-1.21,6979],[40,55,36.7,-1.13,1773],[55,70,35.1,-0.76,1054],[70,101,40.5,-0.50,447]];
+function intraScore(rows){
+  const days=[...new Set(rows.map(r=>r[0]))].sort(),ld=days[days.length-1],pd=days[days.length-2];
+  const S=rows.filter(r=>r[0]===ld),P=pd?rows.filter(r=>r[0]===pd):[];
+  if(S.length<12)return{few:true,n:S.length,d:ld};
+  const o=S[0][2],c=S[S.length-1][5],hi=Math.max(...S.map(r=>r[3])),lo=Math.min(...S.map(r=>r[4]));
+  let pv=0,vv=0,up=0,tv=0;S.forEach(r=>{const tp=(r[3]+r[4]+r[5])/3;pv+=tp*r[6];vv+=r[6];tv+=r[6];if(r[5]>=r[2])up+=r[6]});
+  const vwap=vv?pv/vv:c,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+  const k=Math.floor(S.length/3),T=[S.slice(0,k),S.slice(k,2*k),S.slice(2*k)];
+  const L=T.map(a=>Math.min(...a.map(r=>r[4]))),H=T.map(a=>Math.max(...a.map(r=>r[3])));
+  const st=(L[1]>L[0])+(L[2]>L[1])+(H[1]>H[0])+(H[2]>H[1]);
+  const c6=S[Math.max(0,S.length-7)][5],r6=c/c6-1,ret=c/o-1,pos=hi>lo?(c-lo)/(hi-lo):.5,us=tv?up/tv:.5;
+  const A=cl((c/vwap-.99)/.02)*20,B=cl((ret+.03)/.08)*15,C=st*5,D=cl((r6+.01)/.025)*15,E=pos*15,F=cl((us-.4)/.25)*15;
+  const sc=Math.round(A+B+C+D+E+F),tags=[];
+  tags.push([c>vwap?"good":"bad",c>vwap?"현재가가 당일 거래량가중평균가(VWAP) "+((c/vwap-1)*100).toFixed(1)+"% 위":"현재가가 당일 VWAP "+((1-c/vwap)*100).toFixed(1)+"% 아래"]);
+  tags.push([ret>0?"good":"bad","당일 시가 대비 "+(ret>=0?"+":"")+(ret*100).toFixed(1)+"%"]);
+  tags.push([st>=3?"good":st<=1?"bad":"mute",st>=3?"당일 고점·저점이 단계적으로 높아지는 흐름":st<=1?"당일 고점·저점이 낮아지거나 제자리":"고점·저점 흐름이 뚜렷하지 않음"]);
+  tags.push([r6>.005?"good":r6<-.005?"bad":"mute","최근 30분 "+(r6>=0?"+":"")+(r6*100).toFixed(1)+"%"]);
+  tags.push([pos>.7?"good":pos<.3?"bad":"mute","당일 범위의 "+Math.round(pos*100)+"% 지점(0%=저가, 100%=고가)"]);
+  tags.push([us>.55?"good":us<.45?"bad":"mute","상승 봉에 실린 거래량 "+Math.round(us*100)+"%"]);
+  if(P.length){const ph=Math.max(...P.map(r=>r[3])),pc=P[P.length-1][5];tags.push([c>ph?"good":"mute",c>ph?"전 거래일 고가 돌파 중":"전 거래일 고가 아래 ("+((c/pc-1)*100>=0?"+":"")+((c/pc-1)*100).toFixed(1)+"% 전일 종가 대비)"])}
+  const lab=sc>=65?"상승 우세":sc>=50?"다소 우세":sc>=35?"중립":"하락 우세";
+  return{sc,lab,tags,d:ld,n:S.length,last:S[S.length-1][1]};
+}
+function intraCard(s){
+  const cal=CAL.find(b=>s.a.score>=b[0]&&s.a.score<b[1]);
+  const col={good:"var(--up)",bad:"var(--down)",mute:"var(--mute)"};
+  const dd=cal?`<p class="note" style="padding:0;margin:8px 0 0"><b>일봉 점수 ${s.a.score}점 구간의 과거 기록</b>(최근 45거래일, ${cal[4].toLocaleString()}건): 다음 거래일에 오른 비율 ${cal[2]}%, 평균 등락 ${cal[3]}%. 같은 기간 전체가 약세장이었던 표본이라 점수가 높을수록 조금 낫다는 정도로만 보세요.</p>`:"";
+  const r=INTRA&&INTRA.rows&&INTRA.rows[s.t];
+  let body;
+  if(!r)body=`<p class="note" style="padding:0">이 종목은 분봉 자료가 없습니다(거래대금 상위·급등락 종목만 수집).</p>`;
+  else{const x=intraScore(r);
+    if(x.few)body=`<p class="note" style="padding:0">${x.d} 장이 막 시작해 분봉이 ${x.n}개뿐입니다. 12개(1시간) 이상 쌓이면 계산합니다.</p>`;
+    else body=`<div class="aqs"><b class="big">${x.sc}</b><span>점 / 100</span><span class="pill s${x.sc>=65?3:x.sc>=50?2:x.sc>=35?1:0}" style="margin:0">${x.lab}</span></div><ul class="why">${x.tags.map(([k,t])=>`<li><i style="background:${col[k]}"></i><span>${esc(t)}</span></li>`).join("")}</ul><p class="note" style="padding:0">${x.d} 5분봉 ${x.n}개 기준(마지막 봉 ${x.last.slice(0,2)}:${x.last.slice(2)} ET, 갱신 ${esc(INTRA.asof||"")} KST, 지연될 수 있음).</p>`}
+  return `<div class="card"><div class="sec" style="padding-top:14px">분봉 차트 기준 상승 가능성</div>${body}${dd}<p class="note" style="padding:0;margin-top:8px">차트 모양만 점수로 바꾼 참고 지표입니다. 확률이 아니며 공시·희석·거래정지 같은 재료는 반영하지 않습니다. 분봉 점수는 과거 성과를 검증하지 못했습니다.</p></div>`;
+}
 const tkL=(t,inner)=>`<a class="tl" href="#s-${esc(String(t).toUpperCase().replace(/[^A-Z0-9.\-]/g,"").slice(0,10))}">${inner}</a>`;
 const av=s=>`<span class="av" style="--h:${hue(s.t)}">${esc(s.t.slice(0,3))}</span>`;
 function rowHTML(s,i,mode,old){
@@ -3666,7 +3704,7 @@ function viewDetail(t){
   return `<div class="pad"><a class="back" href="#acc">← 목록</a></div><main class="pad"><div class="card"><div class="dt"><div class="tk">${av(s)}<div><h2>${esc(s.t)}</h2><span class="z" style="font-size:13px">${esc(s.name)}</span></div></div><div class="px num">${px(l.c)}</div><div class="ch num ${cls(m.ret1)}">${sgn(m.ret1)} <span class="z" style="font-weight:500">${md(l.d)} 기준</span></div></div>
   <div class="ohlc num" id="oh">차트를 선택하면 일자별 시세가 표시됩니다</div><div class="chartwrap" id="ch"></div>
   <div class="wk"><button data-n="30" aria-pressed="${dn==30}">30일</button><button data-n="50" aria-pressed="${dn==50}">전체</button></div></div>
-  <div class="card">${s.fresh?"":`<div style="height:16px"></div><div class="stale">이 종목의 가장 최근 일봉은 ${s.age}일 전(${l.d})입니다. 현재 상태와 다를 수 있습니다.</div>`}
+  ${intraCard(s)}<div class="card">${s.fresh?"":`<div style="height:16px"></div><div class="stale">이 종목의 가장 최근 일봉은 ${s.age}일 전(${l.d})입니다. 현재 상태와 다를 수 있습니다.</div>`}
   <div class="sc"><div class="ring"><svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="36" fill="none" stroke="var(--chip)" stroke-width="8"/><circle cx="42" cy="42" r="36" fill="none" stroke="${lvl(a.score)>=2?"var(--up)":lvl(a.score)==1?"var(--mute)":"var(--down)"}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${(circ*a.score/100).toFixed(1)} ${circ.toFixed(1)}"/></svg><b class="num">${a.score}</b></div><div><h3>${a.label}</h3><p>최근 20거래일 일봉으로 계산한 100점 만점 점수</p></div></div>
   <div class="sec" style="padding-top:0">판단 근거</div><ul class="why">${a.tags.length?a.tags.map(([k,x])=>`<li><i style="background:${col[k]}"></i><span>${esc(x)}</span></li>`).join(""):'<li><span>뚜렷한 특징이 없습니다.</span></li>'}</ul>
   <div class="sec">점수 구성</div>${parts.map(([n,v,mx])=>`<div class="bar"><div class="l"><span>${n}</span><span class="num">${v.toFixed(0)} / ${mx}</span></div><div class="t"><span style="width:${v/mx*100}%"></span></div></div>`).join("")}${a.parts.pen?`<div class="bar"><div class="l"><span>감점</span><span class="num d">${a.parts.pen}</span></div></div>`:""}
@@ -3758,6 +3796,6 @@ document.addEventListener("keydown",e=>{if(e.target.id!=="q"||e.key!=="Enter")re
   const q=e.target.value.trim().toLowerCase(),hit=[...all].find(([k,n])=>k.toLowerCase().includes(q)||n.toLowerCase().includes(q));
   location.hash="s-"+(hit?hit[0]:v)});
 addEventListener("hashchange",route);const aqGo=()=>{const i=$("#aq"),r=$("#ares");if(i&&r)r.innerHTML=aqRes(i.value)};document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#abtn"))aqGo()});document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="aq"){e.preventDefault();aqGo()}});document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches&&e.target.matches("div[data-go]"))e.target.click()});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&curTab==="mk"&&location.hash.startsWith("#s-"))location.hash="#mk"});
-build();route();fetch("trx.json?"+Date.now()).then(r=>r.ok?r.json():null).then(j=>{if(j){TRX=j;route()}}).catch(()=>{});fetch("aa.json?"+Date.now()).then(r=>r.ok?r.json():null).then(j=>{if(j){AA=j;route()}}).catch(()=>{});fetch("fast.json?"+Date.now()).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.asof){FAST=j;route()}}).catch(()=>{});fetch("allnews.json?"+Date.now()).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.items){ALLN=j;route()}}).catch(()=>{});setInterval(()=>{if(document.hidden||/^#(a-|e-|s-)/.test(location.hash))return;Promise.all([fetch("fast.json?"+Date.now()).then(r=>r.ok?r.json():null),fetch("trx.json?"+Date.now()).then(r=>r.ok?r.json():null)]).then(([f,x])=>{let c=0;if(f&&f.asof&&(!FAST||FAST.asof!==f.asof)){FAST=f;c=1}if(x){const n=Object.keys(x).length;if(n!==Object.keys(TRX).length){TRX=x;c=1}}if(c)route()}).catch(()=>{})},300000);fetch("close.json?"+Date.now()).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.date)applyClose(j)}).catch(()=>{});fetch("live.json?"+Date.now()).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.asof){LIVE=j;route()}}).catch(()=>{});fetch("bars.json?"+Date.now()).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.rows){BARS=j.rows;BARSASOF=j.asof||"";build();route()}}).catch(()=>{});
+build();route();fetch("trx.json?"+Date.now()).then(r=>r.ok?r.json():null).then(j=>{if(j){TRX=j;route()}}).catch(()=>{});fetch("intra.json?"+Date.now()).then(r=>r.ok?r.json():null).then(j=>{if(j){INTRA=j}}).catch(()=>{});fetch("aa.json?"+Date.now()).then(r=>r.ok?r.json():null).then(j=>{if(j){AA=j;route()}}).catch(()=>{});fetch("fast.json?"+Date.now()).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.asof){FAST=j;route()}}).catch(()=>{});fetch("allnews.json?"+Date.now()).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.items){ALLN=j;route()}}).catch(()=>{});setInterval(()=>{if(document.hidden||/^#(a-|e-|s-)/.test(location.hash))return;Promise.all([fetch("fast.json?"+Date.now()).then(r=>r.ok?r.json():null),fetch("trx.json?"+Date.now()).then(r=>r.ok?r.json():null)]).then(([f,x])=>{let c=0;if(f&&f.asof&&(!FAST||FAST.asof!==f.asof)){FAST=f;c=1}if(x){const n=Object.keys(x).length;if(n!==Object.keys(TRX).length){TRX=x;c=1}}if(c)route()}).catch(()=>{})},300000);fetch("close.json?"+Date.now()).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.date)applyClose(j)}).catch(()=>{});fetch("live.json?"+Date.now()).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.asof){LIVE=j;route()}}).catch(()=>{});fetch("bars.json?"+Date.now()).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.rows){BARS=j.rows;BARSASOF=j.asof||"";build();route()}}).catch(()=>{});
 })();
 </script>
