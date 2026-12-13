@@ -7,9 +7,6 @@ UA = "StockRadar/1.0 (research; https://github.com/danialchon-art/stock-informat
 FEEDS = [
     ("PR Newswire", "https://www.prnewswire.com/rss/news-releases-list.rss"),
     ("StockTitan", "https://www.stocktitan.net/rss"),
-    ("GlobeNewswire", "https://www.globenewswire.com/RssFeed/orgclass/1/feedTitle/GlobeNewswire%20-%20News%20about%20Public%20Companies"),
-    ("Business Wire", "https://feed.businesswire.com/rss/home/?rss=G22"),
-    ("ACCESS Newswire", "https://www.accessnewswire.com/newsroom/rss"),
 ]
 HALT = "https://www.nasdaqtrader.com/rss.aspx?feed=tradehalts"
 EX = re.compile(r'\((?:Nasdaq|NASDAQ|NYSE|NYSE American|NYSE Arca|OTC[A-Z]*|TSX[V]?|CSE)[A-Za-z ]*[:：]\s*([A-Z][A-Z.]{0,5})\)')
