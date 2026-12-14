@@ -5,7 +5,7 @@ function wlInfo(t){
   let price=null,pct=null,src="";
   if(typeof LIVE!=="undefined"&&LIVE){const x=(LIVE.gain||[]).concat(LIVE.lose||[],LIVE.act||[]).find(y=>y.t===t);if(x){price=x.price;pct=x.pct;src=(LIVE.sess||"")+" "+(LIVE.asof||"").slice(5)}}
   const m=MV.get(t),u=UNI.get(t),s=S.find(x=>x.t===t);
-  if(price==null&&m){price=m.price;pct=m.pct;src="12/04 마감"}
+  if(price==null&&m){price=m.price;pct=m.pct;src=(CLOSE?CLOSE.date.slice(5).replace("-","/"):"12/14")+" 마감"}
   if(price==null&&s){price=s.a.last.c;src=s.a.last.d+" 종가"}
   if(price==null&&u&&u.price!=null){price=u.price;src=(u.asof||"")+" 기준"}
   return {price,pct,src,name:allNames().get(t)||"",known:!!(m||u||s||NX[t]||allNames().has(t))};

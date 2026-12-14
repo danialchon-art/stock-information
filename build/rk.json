@@ -1,297 +1,625 @@
 {
  "vol": [
   {
-   "t": "POLA",
-   "n": "Polar Power",
-   "p": 0.371,
-   "pct": 88.65,
-   "v": 323984338.0,
-   "cap": 3.06
+   "t": "CABA",
+   "n": "Cabaletta Bio, Inc.",
+   "p": 0.2684,
+   "pct": -70.78,
+   "v": 156556434.0,
+   "cap": 57.9
   },
   {
-   "t": "ABTS",
-   "n": "Abits Group",
-   "p": 0.0834,
-   "pct": -7.33,
-   "v": 258235061.0,
-   "cap": 0.296
+   "t": "BYSI",
+   "n": "BeyondSpring, Inc.",
+   "p": 0.5292,
+   "pct": 55.88,
+   "v": 133523836.0,
+   "cap": 21.91
   },
   {
-   "t": "MIRA",
-   "n": "MIRA Pharmaceuticals",
-   "p": 0.156,
-   "pct": 4.27,
-   "v": 208462786.0,
-   "cap": 6.56
+   "t": "GNLN",
+   "n": "Greenlane Holdings, Inc.",
+   "p": 2.07,
+   "pct": 80.0,
+   "v": 90252927.0,
+   "cap": 2.22
   },
   {
-   "t": "EVRL",
-   "n": "Everli Global Holdings",
-   "p": 1.24,
-   "pct": 170.03,
-   "v": 191411714.0,
-   "cap": 29.38
+   "t": "OPEN",
+   "n": "Opendoor Technologies Inc",
+   "p": 0.9215,
+   "pct": -9.21,
+   "v": 82334126.0,
+   "cap": 857.22
   },
   {
-   "t": "VWAV",
-   "n": "VisionWave Holdings",
-   "p": 0.0085,
-   "pct": -25.44,
-   "v": 154920009.0,
-   "cap": 0.012
+   "t": "ESYN",
+   "n": "EnerSyn Global Inc.",
+   "p": 2.92,
+   "pct": 217.39,
+   "v": 76973912.0,
+   "cap": 98.48
   },
   {
-   "t": "SRTM",
-   "n": "Stratum Holdings",
-   "p": 0.165,
-   "pct": 6.39,
-   "v": 105640211.0,
-   "cap": 0.108
+   "t": "FAMI",
+   "n": "Farmmi, Inc. Ordinary Shares",
+   "p": 0.278,
+   "pct": 21.93,
+   "v": 73213175.0,
+   "cap": 10.41
   },
   {
-   "t": "PLAG",
-   "n": "Planet Green Holdings",
-   "p": 0.4,
-   "pct": 0.25,
-   "v": 101983849.0,
-   "cap": 7.0
+   "t": "MSAI",
+   "n": "MultiSensor AI Holdings, Inc.",
+   "p": 4.07,
+   "pct": 79.3,
+   "v": 70902358.0,
+   "cap": 9.03
   },
   {
-   "t": "INV",
-   "n": "Innventure",
-   "p": 0.131,
-   "pct": -52.47,
-   "v": 90925736.0,
-   "cap": 13.68
+   "t": "ICU",
+   "n": "SeaStar Medical Holding Corpora",
+   "p": 0.6359,
+   "pct": -1.53,
+   "v": 70429666.0,
+   "cap": 3.39
   },
   {
-   "t": "BFLR",
-   "n": "BlueFlare",
-   "p": 0.0135,
-   "pct": -24.16,
-   "v": 89138392.0,
-   "cap": 1.24
+   "t": "OLOX",
+   "n": "Olenox Industries Inc.",
+   "p": 0.2825,
+   "pct": -0.88,
+   "v": 63783883.0,
+   "cap": 2.17
+  },
+  {
+   "t": "LAES",
+   "n": "SEALSQ Corp",
+   "p": 3.97,
+   "pct": 17.8,
+   "v": 63206359.0,
+   "cap": 897.46
+  },
+  {
+   "t": "YAAS",
+   "n": "Youxin Technology Ltd",
+   "p": 2.37,
+   "pct": 43.64,
+   "v": 44249519.0,
+   "cap": 6.21
+  },
+  {
+   "t": "SPRC",
+   "n": "SciSparc Ltd.",
+   "p": 0.5291,
+   "pct": -23.25,
+   "v": 43861388.0,
+   "cap": 0.63
+  },
+  {
+   "t": "EYPT",
+   "n": "EyePoint, Inc.",
+   "p": 0.2132,
+   "pct": 2.4,
+   "v": 37603452.0,
+   "cap": 24.26
+  },
+  {
+   "t": "XPON",
+   "n": "Expion Energy, Inc.",
+   "p": 2.46,
+   "pct": 2.29,
+   "v": 35248582.0,
+   "cap": 2.49
+  },
+  {
+   "t": "KEEL",
+   "n": "Keel Infrastructure Corp.",
+   "p": 1.19,
+   "pct": -4.8,
+   "v": 33153057.0,
+   "cap": 735.28
+  },
+  {
+   "t": "EOSE",
+   "n": "Eos Energy Enterprises, Inc.",
+   "p": 1.17,
+   "pct": -10.34,
+   "v": 29331376.0,
+   "cap": 428.65
   },
   {
    "t": "BTBT",
-   "n": "Bit Digital",
-   "p": 0.57,
-   "pct": -12.39,
-   "v": 73119001.0,
-   "cap": 205.74
+   "n": "Bit Digital, Inc.",
+   "p": 0.4651,
+   "pct": -3.51,
+   "v": 27753811.0,
+   "cap": 167.94
   },
   {
-   "t": "RETO",
-   "n": "ReTo Eco-Solutions",
-   "p": 0.408,
-   "pct": -96.07,
-   "v": 66351774.0,
-   "cap": 0.382
+   "t": "YSXT",
+   "n": "YSX Tech. Co., Ltd",
+   "p": 2.19,
+   "pct": -26.01,
+   "v": 23920195.0,
+   "cap": 69.82
+  },
+  {
+   "t": "EPSM",
+   "n": "Epsium Enterprise Limited",
+   "p": 1.05,
+   "pct": 47.27,
+   "v": 23417504.0,
+   "cap": 14.09
+  },
+  {
+   "t": "BTQ",
+   "n": "BTQ Technologies Corp.",
+   "p": 1.36,
+   "pct": -28.61,
+   "v": 21808421.0,
+   "cap": 203.99
+  },
+  {
+   "t": "XXII",
+   "n": "22nd Century Group, Inc",
+   "p": 0.237,
+   "pct": 15.61,
+   "v": 20011672.0,
+   "cap": 0.76
+  },
+  {
+   "t": "GERN",
+   "n": "Geron Corporation",
+   "p": 0.9017,
+   "pct": -6.96,
+   "v": 18258689.0,
+   "cap": 580.91
+  },
+  {
+   "t": "OCGN",
+   "n": "Ocugen, Inc.",
+   "p": 0.812,
+   "pct": -17.08,
+   "v": 17458699.0,
+   "cap": 275.52
+  },
+  {
+   "t": "AUID",
+   "n": "authID Inc.",
+   "p": 0.4252,
+   "pct": 7.48,
+   "v": 17033057.0,
+   "cap": 8.26
+  },
+  {
+   "t": "SLNH",
+   "n": "Soluna Holdings, Inc.",
+   "p": 0.3262,
+   "pct": 13.82,
+   "v": 16025410.0,
+   "cap": 84.43
   }
  ],
  "val": [
   {
-   "t": "GOVX",
-   "n": "GeoVax Labs",
-   "p": 13.85,
-   "pct": 156.01,
-   "v": 237.4,
-   "cap": 7.54
+   "t": "ORKA",
+   "n": "Oruka Therapeutics, Inc.",
+   "p": 109.37,
+   "pct": 16.26,
+   "v": 649.7,
+   "cap": 7417.73
   },
   {
-   "t": "EVRL",
-   "n": "Everli Global Holdings",
-   "p": 1.24,
-   "pct": 170.03,
-   "v": 237.3,
-   "cap": 29.38
+   "t": "USAR",
+   "n": "USA Rare Earth, Inc.",
+   "p": 5.41,
+   "pct": -15.2,
+   "v": 289.0,
+   "cap": 2030.48
   },
   {
-   "t": "POLA",
-   "n": "Polar Power",
-   "p": 0.371,
-   "pct": 88.65,
-   "v": 120.2,
-   "cap": 3.06
+   "t": "MSAI",
+   "n": "MultiSensor AI Holdings, Inc.",
+   "p": 4.07,
+   "pct": 79.3,
+   "v": 288.6,
+   "cap": 9.03
   },
   {
-   "t": "EHGO",
-   "n": "Eshallgo International",
-   "p": 3.1,
-   "pct": 58.97,
-   "v": 110.2,
-   "cap": 2.93
+   "t": "LAES",
+   "n": "SEALSQ Corp",
+   "p": 3.97,
+   "pct": 17.8,
+   "v": 250.9,
+   "cap": 897.46
   },
   {
-   "t": "SXTC",
-   "n": "China SXT Pharmaceuticals",
-   "p": 3.86,
-   "pct": 24.52,
-   "v": 86.4,
-   "cap": 0.051
+   "t": "SLS",
+   "n": "SELLAS Life Sciences Group, Inc",
+   "p": 14.155,
+   "pct": -14.52,
+   "v": 225.5,
+   "cap": 3073.45
   },
   {
-   "t": "JAGX",
-   "n": "Jaguar Health",
-   "p": 8.12,
-   "pct": 54.67,
-   "v": 76.7,
-   "cap": 4.33
+   "t": "ESYN",
+   "n": "EnerSyn Global Inc.",
+   "p": 2.92,
+   "pct": 217.39,
+   "v": 224.8,
+   "cap": 98.48
   },
   {
-   "t": "ELPW",
-   "n": "Elong Power Holding",
-   "p": 1.09,
-   "pct": 40.28,
-   "v": 45.1,
-   "cap": 1.02
+   "t": "GNLN",
+   "n": "Greenlane Holdings, Inc.",
+   "p": 2.07,
+   "pct": 80.0,
+   "v": 186.8,
+   "cap": 2.22
   },
   {
-   "t": "BYND",
-   "n": "Beyond Meat",
-   "p": 8.14,
-   "pct": 25.23,
-   "v": 43.6,
-   "cap": 152.67
+   "t": "YAAS",
+   "n": "Youxin Technology Ltd",
+   "p": 2.37,
+   "pct": 43.64,
+   "v": 104.9,
+   "cap": 6.21
   },
   {
-   "t": "BTBT",
-   "n": "Bit Digital",
-   "p": 0.57,
-   "pct": -12.39,
-   "v": 41.7,
-   "cap": 205.74
+   "t": "XPON",
+   "n": "Expion Energy, Inc.",
+   "p": 2.46,
+   "pct": 2.29,
+   "v": 86.7,
+   "cap": 2.49
   },
   {
-   "t": "PLAG",
-   "n": "Planet Green Holdings",
-   "p": 0.4,
-   "pct": 0.25,
-   "v": 40.8,
-   "cap": 7.0
+   "t": "OPEN",
+   "n": "Opendoor Technologies Inc",
+   "p": 0.9215,
+   "pct": -9.21,
+   "v": 75.9,
+   "cap": 857.22
   },
   {
-   "t": "MIRA",
-   "n": "MIRA Pharmaceuticals",
-   "p": 0.156,
-   "pct": 4.27,
-   "v": 32.5,
-   "cap": 6.56
+   "t": "BYSI",
+   "n": "BeyondSpring, Inc.",
+   "p": 0.5292,
+   "pct": 55.88,
+   "v": 70.7,
+   "cap": 21.91
   },
   {
-   "t": "JEM",
-   "n": "707 Cayman Holdings",
-   "p": 1.14,
-   "pct": -43.56,
-   "v": 29.3,
-   "cap": 0.793
+   "t": "PERI",
+   "n": "Perion Network Ltd",
+   "p": 11.68,
+   "pct": 3.36,
+   "v": 65.6,
+   "cap": 380.34
   },
   {
-   "t": "DPU",
-   "n": "Nexpu",
-   "p": 1.07,
-   "pct": 30.82,
-   "v": 27.1,
-   "cap": 3.22
+   "t": "SNDX",
+   "n": "Syndax Pharmaceuticals, Inc.",
+   "p": 8.385,
+   "pct": -7.65,
+   "v": 63.2,
+   "cap": 754.89
   },
   {
-   "t": "RETO",
-   "n": "ReTo Eco-Solutions",
-   "p": 0.408,
-   "pct": -96.07,
-   "v": 27.1,
-   "cap": 0.382
+   "t": "BRVE",
+   "n": "Braveheart Bio, Inc.",
+   "p": 34.26,
+   "pct": 24.45,
+   "v": 56.3,
+   "cap": 2811.78
   },
   {
-   "t": "SPWR",
-   "n": "SunPower",
-   "p": 3.82,
-   "pct": 64.66,
-   "v": 24.5,
-   "cap": 22.79
+   "t": "YSXT",
+   "n": "YSX Tech. Co., Ltd",
+   "p": 2.19,
+   "pct": -26.01,
+   "v": 52.4,
+   "cap": 69.82
   },
   {
-   "t": "ABTS",
-   "n": "Abits Group",
-   "p": 0.0834,
-   "pct": -7.33,
-   "v": 21.5,
-   "cap": 0.296
+   "t": "DMRA",
+   "n": "Damora Therapeutics, Inc.",
+   "p": 31.98,
+   "pct": 22.81,
+   "v": 50.5,
+   "cap": 1979.71
   },
   {
-   "t": "SRTM",
-   "n": "Stratum Holdings",
-   "p": 0.165,
-   "pct": 6.39,
-   "v": 17.4,
-   "cap": 0.108
+   "t": "PSQL",
+   "n": "Pasqal Holding SA",
+   "p": 6.24,
+   "pct": 29.73,
+   "v": 49.5,
+   "cap": 1320.0
   },
   {
-   "t": "VBIO",
-   "n": "Valion Bio",
-   "p": 1.54,
-   "pct": -29.36,
-   "v": 14.1,
-   "cap": 0.883
+   "t": "ICU",
+   "n": "SeaStar Medical Holding Corpora",
+   "p": 0.6359,
+   "pct": -1.53,
+   "v": 44.8,
+   "cap": 3.39
   },
   {
-   "t": "INV",
-   "n": "Innventure",
-   "p": 0.131,
-   "pct": -52.47,
-   "v": 11.9,
-   "cap": 13.68
+   "t": "IMNM",
+   "n": "Immunome, Inc.",
+   "p": 13.99,
+   "pct": -14.75,
+   "v": 43.7,
+   "cap": 1651.84
   },
   {
-   "t": "HIHO",
-   "n": "Highway Holdings",
-   "p": 0.869,
-   "pct": 27.83,
-   "v": 9.9,
-   "cap": 4.02
+   "t": "FCEL",
+   "n": "FuelCell Energy, Inc.",
+   "p": 7.47,
+   "pct": -6.51,
+   "v": 43.0,
+   "cap": 597.26
   },
   {
-   "t": "PSNY",
-   "n": "Polestar Automotive",
-   "p": 2.82,
-   "pct": 28.18,
-   "v": 6.0,
-   "cap": 463.27
+   "t": "IQMX",
+   "n": "IQM Quantum Computers Oyj",
+   "p": 11.25,
+   "pct": 20.19,
+   "v": 42.6,
+   "cap": 2256.38
   },
   {
-   "t": "IZM",
-   "n": "ICZOOM Group",
-   "p": 0.619,
-   "pct": 33.7,
-   "v": 5.1,
-   "cap": 1.49
+   "t": "CABA",
+   "n": "Cabaletta Bio, Inc.",
+   "p": 0.2684,
+   "pct": -70.78,
+   "v": 42.0,
+   "cap": 57.9
   },
   {
-   "t": "ZCMD",
-   "n": "Zhongchao",
-   "p": 0.092,
-   "pct": -82.31,
-   "v": 1.6,
-   "cap": 0.408
+   "t": "KEEL",
+   "n": "Keel Infrastructure Corp.",
+   "p": 1.19,
+   "pct": -4.8,
+   "v": 39.5,
+   "cap": 735.28
   },
   {
-   "t": "VWAV",
-   "n": "VisionWave Holdings",
-   "p": 0.0085,
-   "pct": -25.44,
-   "v": 1.3,
-   "cap": 0.012
+   "t": "FLNC",
+   "n": "Fluence Energy, Inc.",
+   "p": 5.04,
+   "pct": 0.8,
+   "v": 39.0,
+   "cap": 981.77
   },
   {
-   "t": "BFLR",
-   "n": "BlueFlare",
-   "p": 0.0135,
-   "pct": -24.16,
-   "v": 1.2,
-   "cap": 1.24
+   "t": "KURA",
+   "n": "Kura Oncology, Inc.",
+   "p": 6.42,
+   "pct": -11.57,
+   "v": 37.8,
+   "cap": 596.69
   }
  ],
  "risk": [
+  {
+   "c": "희석",
+   "t": "COCP",
+   "n": "Cocrystal Pharma",
+   "d": "12/14",
+   "s": "12/14자 투자설명서 보충서로 H.C. Wainwright를 통한 최대 325만 달러 시장가 공모(ATM)를 시작합니다. 12/11 종가 1.08달러를 가정하면 약 301만 주이며 수수료는 3%입니다.",
+   "lv": "보통",
+   "u": "https://www.sec.gov/Archives/edgar/data/1412486/000149315226056701/form424b5.htm"
+  },
+  {
+   "c": "희석",
+   "t": "BDRX",
+   "n": "Biodexa Pharmaceuticals",
+   "d": "12/14",
+   "s": "12/14자 예비 투자설명서(F-1)로 ADS와 워런트 묶음 최대 207만 6,124유닛을 가정가 2.89달러에 공모하겠다고 신청했습니다. 워런트는 행사가가 70%·50%로 재조정되고 현금 없이 2배를 받는 조항이 있어 희석 위험이 큽니다. 가격과 물량은 확정 전입니다.",
+   "lv": "높음",
+   "u": "https://www.sec.gov/Archives/edgar/data/1643918/000121465926015434/b112266f1.htm"
+  },
+  {
+   "c": "희석",
+   "t": "RANI",
+   "n": "Rani Therapeutics",
+   "d": "12/14",
+   "s": "보통주 5,604만 2,026주(주당 0.571달러)와 선행출자 워런트 525만 4,861주분을 판매하는 약 3,500만 달러 등록직접공모의 마감을 알렸습니다. H.C. Wainwright가 주선했습니다.",
+   "lv": "보통",
+   "u": "https://finance.yahoo.com/healthcare/articles/rani-therapeutics-holdings-inc-announces-133000742.html"
+  },
+  {
+   "c": "희석",
+   "t": "SXTC",
+   "n": "China SXT Pharmaceuticals",
+   "d": "12/14",
+   "s": "워런트의 무상행사 배수를 개당 19주로 올려 대규모 신주 발행이 가능해졌습니다.",
+   "lv": "높음",
+   "u": "https://kalkine.com/news/announcements/china-sxt-pharma-amends-1941332-warrants-to-19-shares-each"
+  },
+  {
+   "c": "희석",
+   "t": "BTQ",
+   "n": "BTQ Technologies",
+   "d": "12/14",
+   "s": "약 1,575만 주의 신주와 같은 수의 워런트를 발행하는 공모입니다.",
+   "lv": "보통",
+   "u": "https://www.prnewswire.com/news-releases/btq-technologies-announces-the-pricing-of-us30-million-registered-direct-offering-302966599.html"
+  },
+  {
+   "c": "희석",
+   "t": "NIVF",
+   "n": "NewGen Global(구 NewGenIvf)",
+   "d": "12/11",
+   "s": "약 150만 달러 등록직접공모입니다. 유닛당 0.19달러에 789만 4,736유닛을 팔고, 행사가 0.57달러 워런트는 한 차례 가격 재조정(하한 0.0475달러)과 현금 없는 행사 시 1.5배 주식 지급 조항이 있습니다. 12/14 마감을 발표했으며 당일 장중 주가가 약 50% 급락했습니다.",
+   "lv": "높음",
+   "u": "https://www.globenewswire.com/news-release/2026/12/11/3419874/0/en/newgen-global-limited-announces-1-5-million-registered-direct-offering.html"
+  },
+  {
+   "c": "희석",
+   "t": "AUID",
+   "n": "authID",
+   "d": "12/11",
+   "s": "보통주 약 414만 4,736주를 주당 0.38달러에 파는 약 157만 5,000달러 등록직접공모입니다. 12/14경 마감 예정이며 자금은 운전자본에 씁니다.",
+   "lv": "높음",
+   "u": "https://www.sec.gov/Archives/edgar/data/1534154/000121390026129322/ea031536301ex99-1.htm"
+  },
+  {
+   "c": "희석",
+   "t": "DCOY",
+   "n": "Decoy Therapeutics(구 Salarius)",
+   "d": "12/11",
+   "s": "최대 110만 4,214달러 시장가 공모(ATM)를 위한 투자설명서 보충서를 냈습니다. 12/10 종가는 0.5713달러이며 판매대리인 수수료는 3%입니다.",
+   "lv": "보통",
+   "u": "https://www.sec.gov/Archives/edgar/data/0001615219/000119312526494614/dcoy_-_424b5_pro_sup.dec.htm"
+  },
+  {
+   "c": "상폐확정",
+   "t": "MYSZ",
+   "n": "My Size",
+   "d": "12/11",
+   "s": "12/10까지 30영업일 연속 1달러 미만으로 나스닥 통지를 받았습니다. 8월 주식병합 이력 때문에 180일 유예기간이 없으며, 회사는 12/18까지 청문회를 신청할 예정입니다. 청문 결정 전까지 거래는 유지됩니다. 출처 페이지에 12/10 추가 병합 표기가 엇갈려 있어 원문 확인이 필요합니다.",
+   "lv": "높음",
+   "u": "https://app.edgar.tools/news/20a4094afdf820f4"
+  },
+  {
+   "c": "상장요건미달",
+   "t": "GOAI",
+   "n": "Eva Live",
+   "d": "12/11",
+   "s": "30영업일 연속 1달러 미만으로 12/11 미달 통지를 받았습니다(12/14 8-K). 2027/06/09까지 10영업일 연속 1달러 이상을 회복해야 합니다.",
+   "lv": "보통",
+   "u": "https://kalkine.com/news/announcements/eva-live-receives-nasdaq-minimum-bid-price-warning"
+  },
+  {
+   "c": "희석",
+   "t": "EVRL",
+   "n": "Everli Global Holdings",
+   "d": "12/11",
+   "s": "최대 1억 주의 재매도 등록과 SEPA·전환사채로 대규모 희석 가능성이 있습니다. 회사는 계속기업 의문과 일부 채무 불이행도 공시했습니다.",
+   "lv": "높음",
+   "u": "https://www.sec.gov/Archives/edgar/data/0002016221/000121390026129058/ea0315035-s1_everli.htm"
+  },
+  {
+   "c": "희석",
+   "t": "AUUD",
+   "n": "Auddia",
+   "d": "12/11",
+   "s": "기존 주식 수에 비해 큰 규모의 신주 공모를 추진 중이며 계속기업 의문도 공시했습니다.",
+   "lv": "높음",
+   "u": "https://www.sec.gov/Archives/edgar/data/1554818/000168316826009456/auddia_s1a1.htm"
+  },
+  {
+   "c": "희석",
+   "t": "YAAS",
+   "n": "Youxin Technology",
+   "d": "12/11",
+   "s": "주식과 워런트 각 250만 개를 묶어 0.80달러에 발행하는 200만 달러 사모 계약입니다. 워런트 1주당 9주로 바꾸는 무현금 행사 조항이 있어 희석 위험이 큽니다.",
+   "lv": "높음",
+   "u": "https://www.sec.gov/Archives/edgar/data/0001964946/000149315226056456/form6-k.htm"
+  },
+  {
+   "c": "희석",
+   "t": "CJMB",
+   "n": "Callan JMB",
+   "d": "12/10",
+   "s": "Alexander Capital을 통한 최대 500만 달러 시장가 공모(ATM)입니다. 12/07 종가 0.293달러 기준 약 1,706만 주를 가정합니다.",
+   "lv": "높음",
+   "u": "https://www.sec.gov/Archives/edgar/data/0002032545/000149315226056191/form424b5.htm"
+  },
+  {
+   "c": "상장요건미달",
+   "t": "CNET",
+   "n": "ZW Data Action Technologies",
+   "d": "12/10",
+   "s": "최저 매수호가 1달러 미달 통지를 받았습니다(12/11 8-K). 기한은 2027/06/08입니다.",
+   "lv": "보통",
+   "u": "https://app.edgar.tools/news/6bb5fdb2c60b2721"
+  },
+  {
+   "c": "상장요건미달",
+   "t": "IMNN",
+   "n": "Imunon",
+   "d": "12/09",
+   "s": "12/09자 나스닥 통지로 최저 1달러 미달이 확인됐습니다(12/11 8-K). 기한은 2027/06/07이며 필요하면 주식병합을 쓸 수 있다고 밝혔습니다.",
+   "lv": "보통",
+   "u": "https://kalkine.com/news/announcements/imunon-receives-nasdaq-bid-price-deficiency-notice"
+  },
+  {
+   "c": "희석",
+   "t": "NXL",
+   "n": "Nexalin Technology",
+   "d": "12/08",
+   "s": "12/08 S-1 등록신고서를 제출했습니다(Stock Titan 표시 기준). 조건·규모·가격은 확인하지 못했고, 주식 매입 약정(equity line)에 따른 발행 부담도 보도됐습니다.",
+   "lv": "보통",
+   "u": "https://www.stocktitan.net/news/NXL/nexalin-advances-u-s-regulatory-strategy-with-fda-informed-protocol-b2agzmea48vx.html"
+  },
+  {
+   "c": "상폐확정",
+   "t": "DRMA",
+   "n": "Dermata Therapeutics",
+   "d": "12/08",
+   "s": "나스닥이 챕터7(청산) 신청, 잔여 지분가치 우려, 상장 유지 능력을 이유로 12/08 상장폐지를 통지했습니다. 12/15 개장 시 거래가 정지되며 회사는 항소하지 않을 방침입니다.",
+   "lv": "높음",
+   "u": "https://www.sec.gov/Archives/edgar/data/1853816/000149315226055965/form8-k.htm"
+  },
+  {
+   "c": "상폐확정",
+   "t": "CYAB",
+   "n": "Cyabra",
+   "d": "12/08",
+   "s": "12/08 나스닥이 유통주식 시가총액(MVPHS) 1,500만 달러 미달로 추가 상장폐지 결정을 통지했습니다(12/11 8-K). 11/16의 1차 결정에 대한 청문 절차가 진행 중이며 패널 결정 전까지 거래 정지는 유예됩니다.",
+   "lv": "높음",
+   "u": "https://kalkine.com/news/announcements/cyabra-faces-second-nasdaq-deficiency-over-public-float-value"
+  },
+  {
+   "c": "상장요건미달",
+   "t": "BRLS",
+   "n": "Borealis Foods",
+   "d": "12/08",
+   "s": "3분기 10-Q를 기한 안에 내지 못해 12/02 통지를 받았다고 12/08 발표했습니다. 12/17까지 수정 준수계획을 내야 합니다.",
+   "lv": "보통",
+   "u": "https://www.sec.gov/Archives/edgar/data/1852973/000121390026127668/ea031484401ex99-1.htm"
+  },
+  {
+   "c": "상장요건미달",
+   "t": "RMSG",
+   "n": "Real Messenger",
+   "d": "12/08",
+   "s": "7월에 받은 최저 호가 미달 통보를 해소하려고 1대15 병합을 추진 중입니다.",
+   "lv": "보통",
+   "u": "https://www.stocktitan.net/sec-filings/RMSG/6-k-real-messenger-corp-current-report-foreign-issuer-68d669957deb.html"
+  },
+  {
+   "c": "희석",
+   "t": "AKAN",
+   "n": "Akanda",
+   "d": "12/08",
+   "s": "연 10% 배당 전환우선주 12,000주 발행(1,200만 달러 공모)을 마쳤습니다. 전환가는 2.61달러와 시장가 85% 중 낮은 값(하한 0.612달러)입니다.",
+   "lv": "높음",
+   "u": "https://www.stocktitan.net/news/AKAN/akanda-corp-announces-closing-of-12-0-million-underwritten-public-srhir9qfvsdc.html"
+  },
+  {
+   "c": "상폐확정",
+   "t": "OLOX",
+   "n": "Olenox Industries",
+   "d": "12/07",
+   "s": "12/07 나스닥 결정 통지를 받았습니다(12/11 8-K). 1년 안에 주식병합을 해 유예기간 없이 최저 1달러 미달 판정을 받았고 청문회를 신청할 예정입니다. 회사는 계속기업 의문 가능성도 위험요인으로 언급했습니다.",
+   "lv": "높음",
+   "u": "https://kalkine.com/news/announcements/olenox-industries-receives-nasdaq-delisting-notice-over-bid-price"
+  },
+  {
+   "c": "희석",
+   "t": "RPGL",
+   "n": "Republic Power Group",
+   "d": "12/03",
+   "s": "11월 30일 클래스A 600만 주를 주당 10달러에 사모 발행했습니다. 발행 후 총 주식수는 7,044,129주입니다.",
+   "lv": "높음",
+   "u": "https://kalkine.com/news/announcements/republic-power-group-closes-6m-share-private-placement"
+  },
   {
    "c": "희석",
    "t": "CNEY",

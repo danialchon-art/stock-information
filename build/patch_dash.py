@@ -147,6 +147,11 @@ rep('fetch("aa.json?"+Date.now())','fetch("intra.json?"+Date.now()).then(r=>r.ok
 rep('<div class="card">${s.fresh?"":`<div style="height:16px"></div>','${intraCard(s)}<div class="card">${s.fresh?"":`<div style="height:16px"></div>')
 rep('isDet=h.startsWith("s-");\n  let tab=','isDet=h.startsWith("s-");\n  if(h.startsWith("a-")){showArt(h.slice(2));return}if(h.startsWith("e-")){showEv(h.slice(2));return}\n  let tab=')
 
+# 하단 안내문의 고정 날짜 제거, 점수를 계산할 수 없는 종목은 매집 순위에서 제외
+_a=t.index('급상승은 stockanalysis.com');_b=t.index('실시간이 아닙니다.',_a)
+t=t[:_a]+'급상승·급하락·거래량·거래대금 순위는 정규장 마감 자동 수집 값(야후 파이낸스·stockanalysis.com)이며, 다른 출처로 맞춰 본 값에는 교차 확인을 표시했습니다. '+t[_b:]
+rep('const arr=ordered(S,s=>s.a.score,1).slice(0,60)','const arr=ordered(S.filter(s=>Number.isFinite(s.a.score)),s=>s.a.score,1).slice(0,60)')
+
 import re
 t=re.sub(r'<br>(?=[^<`]*</h1>)','<br> ',t)
 open('template15.html','w',encoding='utf8').write(t)
