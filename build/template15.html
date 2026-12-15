@@ -3475,48 +3475,48 @@ function viewAcc(){
 
 const toNum=s=>{const m=/^([\d.]+)([KMB]?)$/.exec(s.trim());return +m[1]*({"":1,K:1e3,M:1e6,B:1e9}[m[2]])};
 const parseMV=txt=>txt.trim().split("\n").map(l=>{const p=l.split("|");return{t:p[0],name:p[1],pct:+p[2],price:+p[3],vol:toNum(p[4]),cap:p[5]===""||p[5]===undefined?null:+p[5],bio:p[6]==="b",st:p[7]==="*",x:p[8]==="x"}});
-/* 급상승: 2026-12-14 정규장 마감(close.json). 형식: 티커|이름|등락%|종가|거래량|시총(백만 달러)|b=바이오 */
-const MVU=parseMV(`ESYN|EnerSyn Global Inc.|217.39|2.92|77527206|98.48|||x
-RPGL|Republic Power Group Limited|98.68|41.35|112048||||x
-GNLN|Greenlane Holdings, Inc.|80.00|2.07|89478475|1.84|||x
-MSAI|MultiSensor AI Holdings, Inc.|79.30|4.07|71157213|9.03|||x
-BIYA|Baiya International Group Inc.|57.49|1.89|3407743|14.41|||
-BYSI|BeyondSpring Inc.|55.88|0.529|134624600|21.91|b||x
-IZM|ICZOOM Group Inc.|53.21|1.67|945512|4.01|||x
-EPSM|Epsium Enterprise Limited|47.27|1.05|24507609|14.09|||x
-YAAS|Youxin Technology Ltd|43.64|2.37|44382779|23.87|||x
-BVC|BitVentures Limited|38.37|6.78|40523|57.53|||
-AIOK|AI OKTO CORP.|38.09|7.65|927930|53.42|||
-DAIC|CID HoldCo, Inc.|37.85|0.503|2060667|1.29|||
-CHGA|Change Agents Corporation|37.06|0.98|419293|1.61|||
-VOGX|Vogenx, Inc.|32.64|14.71|505666|218.52|||
-LIVE|Live Ventures Incorporated|31.96|6.33|15357|19.46|||
-PSQL|Pasqal Holding SA|29.73|6.24|7930737|1320.0|||
-AKAN|Akanda Corp.|28.97|1.87|7016514|4.94|||
-TMCI|Treace Medical Concepts, Inc.|28.71|5.47|1066198|358.61|b||
-LIMN|Liminatus Pharma, Inc.|28.68|5.025|126102|6.75|||
-TROO|TROOPS, Inc.|26.37|2.54|1326378|310.29|||`);
-/* 급하락: 2026-12-14 정규장 마감(close.json). 형식은 급상승과 같습니다. */
-const MVD=parseMV(`CABA|Cabaletta Bio, Inc.|-70.78|0.268|156798770|57.9|b||
-EVRL|Everli Global Holdings, Inc.|-53.33|0.376|2736031|8.9|||
-NIVF|NewGen Global Limited|-50.14|0.0536|43856750||||
-SXTC|China SXT Pharmaceuticals, Inc.|-46.08|0.0523|23562205||b||
-CRIS|Curis, Inc.|-35.28|2.88|571779|2.28|b||
-AXG|Solowin Holdings|-34.01|0.7|568520||||
-RENT|Rent the Runway, Inc.|-33.82|0.9|1238133|34.23|||
-DRMA|Dermata Therapeutics, Inc.|-33.63|0.0969|21499383|0.48|b||
-AGXI|Ace Green Holdings, Inc.|-33.30|14.5|159136|472.69|||
-TVGN|Tevogen Inc.|-33.25|2.77|32329|190.24|||
-RMSG|Real Messenger Corporation|-33.13|0.173|3281591|1.92|||
-MBAI|MBody AI Ltd.|-32.93|1.1|70653|16.82|||
-NCNA|NuCana plc|-32.50|0.65|346996|3.34|b||
-GVH|Globavend Holdings Limited|-32.08|0.72|889362|3.1|||
-DGNX|Diginex Limited|-31.82|7.5|81482|37.68|||
-AUUD|Auddia Inc.|-29.83|1.27|210383|0.64|||
-AASE|Agassi Sports Entertainment Corp.|-29.83|4.07|1340204|57.03|||
-BTQ|BTQ Technologies Corp.|-28.61|1.36|21808421|203.99|||
-SCLX|Scilex Holding Company|-28.28|1.04|141401|7.32|b||
-YSXT|YSX Tech. Co., Ltd|-26.01|2.19|23920195|69.82|||`);
+/* 급상승: 2026-12-15 정규장 마감(close.json). 형식: 티커|이름|등락%|종가|거래량|시총(백만 달러)|b=바이오 */
+const MVU=parseMV(`BZAI|Blaize Holdings, Inc.|155.97|0.212|995676858|30.73|||
+NWGL|CL Workshop Group Limited|142.06|5.18|48242090|1.87|||
+PPCB|Propanc Biopharma, Inc.|95.80|3.66|77339650|3.84|b||
+SPWH|Sportsman's Warehouse Holdings, Inc.|92.81|2.68|18734770|105.13|||
+HAIN|The Hain Celestial Group, Inc.|81.40|0.117|169931845|10.72|||
+YAAS|Youxin Technology Ltd|64.56|3.9|29333728|39.29|||
+TRUG|TruGolf Holdings, Inc.|64.42|0.88|63959261|0.44|||
+SVRE|SaverOne 2014 Ltd.|60.99|1.05|28819365|521.34|||
+ENRD|Einride AB (publ)|60.10|0.461|2944591|67.64|||
+KYNB|Kyntra Bio, Inc.|59.04|2.64|7117313|10.69|b||
+ZBAO|Zhibao Technology Inc.|54.47|0.149|192497139|1.47|||
+FRTT|Fort Technology Inc.|51.26|0.408|1834063|6.2|||
+AUUD|Auddia Inc.|51.18|1.92|67156421|0.96|||
+CAN|Canaan Inc.|40.48|1.77|2381252|52.22|||
+BYND|Beyond Meat, Inc.|36.18|10.69|5074310|200.5|||
+ATPC|Agape ATP Corporation|33.62|1.55|38672980|1.55|||
+DFSC|DEFSEC Technologies Inc.|29.97|7.16|45408|3.44|||
+REED|Reed's, Inc.|29.06|3.42|240418|100.13|||
+TMDE|TMD Energy Limited|26.98|0.52|1227022|12.25|||
+YFOR|YYForce Inc.|26.80|0.9|3832230|1.36|||`);
+/* 급하락: 2026-12-15 정규장 마감(close.json). 형식은 급상승과 같습니다. */
+const MVD=parseMV(`COOT|Australian Oilseeds Holdings Limited|-80.84|0.0269|82680481|1.81|||
+FOFO|Hang Feng Technology Innovation Co., Ltd.|-65.48|0.78|3879295|6.14|||
+CSTE|Caesarstone Ltd.|-62.64|0.368|1438605|12.74|||
+PMAX|Powell Max Limited|-60.02|0.314|1828344|0.62|||
+BDRX|Biodexa Pharmaceuticals Plc|-40.85|1.87|139922|0.24|b||
+XPON|Expion Energy, Inc.|-40.65|1.46|1202076|1.48|||
+FBLG|FibroBiologics, Inc.|-38.95|0.0649|16294997|0.58|b||
+TVGN|Tevogen Inc.|-37.18|1.74|684510|119.5|||
+GMEX|GMEX Robotics Corporation|-36.75|0.671|6517031|0.45|||
+YSXT|YSX Tech. Co., Ltd|-36.07|1.4|5945553|39.04|||
+CDT|CDT Equity Inc.|-35.48|0.04|158128912|0.08|||
+NIVF|NewGen Global Limited|-35.45|0.0346|59121460|0.02|||
+ESYN|EnerSyn Global Inc.|-34.59|1.91|2674688|64.42|||
+WTF|Waton Financial Limited|-33.75|0.643|1397443|31.03|||
+ABSI|Absci Corporation|-33.32|6.86|86947459|1180.0|||
+OMSW|Ohmyswift Limited|-32.47|1.04|5591507|2.01|||
+JL|J-Long Group Limited|-29.72|2.53|52951|9.52|||
+DGNX|Diginex Limited|-29.60|5.28|60690|26.53|||
+EPSM|Epsium Enterprise Limited|-29.12|0.7442|655282|9.99|||
+AUC|ATIF Holdings Limited|-28.96|3.36|404446|74.35|||`);
 const MV=new Map(MVU.concat(MVD).map(m=>[m.t,m]));
 const known=m=>m.cap!=null;
 const inRange=m=>known(m)&&(m.cap<100||(m.bio&&m.cap<1000));
@@ -3816,7 +3816,7 @@ const mvList=dir=>{const L=(dir>0?MVU:MVD).slice().sort((a,b)=>dir*(b.pct-a.pct)
 function viewMov(dir){
   const all=dir>0?MVU:MVD,arr=mvList(dir),ok=all.filter(inRange).length,unk=all.filter(m=>!known(m)).length;
   const seg=`<div class="seg" role="group" aria-label="범위"><button data-all="ok" aria-pressed="${mvMode==="ok"}">조건 충족 ${ok}</button>${unk?`<button data-all="unk" aria-pressed="${mvMode==="unk"}">시총 미확인 ${unk}</button>`:""}<button data-all="all" aria-pressed="${mvMode==="all"}">전체 ${all.length}</button></div>`;
-  const sub=dir>0?`2026-12-14 마감 기준 · 갱신 2026-12-15 07:38 KST 상승률 상위 20개입니다. 등락률은 두 출처에서 일치합니다.`:`2026-12-14 마감 기준 · 갱신 2026-12-15 07:38 KST 하락률 상위 20개입니다.`;
+  const sub=dir>0?`2026-12-15 마감 기준 · 갱신 2026-12-16 07:40 KST 상승률 상위 20개입니다. 등락률은 두 출처에서 일치합니다.`:`2026-12-15 마감 기준 · 갱신 2026-12-16 07:40 KST 하락률 상위 20개입니다.`;
   return `<section class="hero"><h1>${dir>0?"상승률 상위 20 <br>소형주":"하락률 상위 20 <br> 소형주"}</h1><p>${sub}</p></section><div class="card">${arr.length?arr.map((m,i)=>mvRow(m,i)).join(""):`<div class="empty">표시할 종목이 없습니다.</div>`}</div><p class="note">조건: 시총 1억 달러 미만, 바이오는 10억 달러 미만. 시총은 사이트 표시값이고 *는 오래됐거나 부정확한 값입니다. 시총을 확인하지 못한 종목은 조건 충족 여부를 모르므로 따로 모았습니다. 회전은 거래대금÷시총입니다. 순위는 상위 20개까지만 표시합니다.</p>`}
 
 const RK=/*__RK__*/{vol:[],val:[],risk:[]};
@@ -3909,7 +3909,7 @@ function viewDash(){
   const N=7,mv=d=>mvList(d).slice(0,N).map((m,i)=>mvRow(m,i)).join("");
   const rk=k=>(RK[k]||[]).slice(0,N).map((r,i)=>rkRow(r,i,k)).join("");
   const rs=dil=>(RK.risk||[]).filter(r=>dil?r.c==="희석":r.c!=="희석").slice(0,N).map((r,i)=>`<${r.t?`button data-go="${esc(r.t)}"`:'div'} class="row${r.t===selNow?" sel":""}"><span class="rk num">${i+1}</span>${av({t:r.t||"?"})}<span class="nm"><b>${esc(r.t||"티커 미확인")} <span class="z" style="font-weight:500;font-size:13px">${esc(r.n||"")}</span></b><small>${esc(r.c||"")}${r.d?" · "+esc(r.d):""}</small></span><span class="rt num"><b>위험 ${esc(r.lv||"")}</b></span></${r.t?"button":"div"}>`).join("");
-  return `<div class="dsub"><i></i><span><b>나스닥 소형주</b> · 2026-12-14 마감 기준 · 갱신 2026-12-15 07:38 KST · 시총 1억 달러 미만(바이오 10억 달러 미만)</span></div><div class="dg">${dPanel("급상승","up",mv(1),"var(--up)")}${dPanel("급하락","down",mv(-1),"var(--down)")}${dPanel("거래량","vol",rk("vol"),"var(--fg)")}${dPanel("거래대금","val",rk("val"),"var(--fg)")}${dPanel("상폐·위험","risk",rs(0),"var(--warn)")}${dPanel("희석 위험","dil",rs(1),"var(--warn)")}</div>`;
+  return `<div class="dsub"><i></i><span><b>나스닥 소형주</b> · 2026-12-15 마감 기준 · 갱신 2026-12-16 07:40 KST · 시총 1억 달러 미만(바이오 10억 달러 미만)</span></div><div class="dg">${dPanel("급상승","up",mv(1),"var(--up)")}${dPanel("급하락","down",mv(-1),"var(--down)")}${dPanel("거래량","vol",rk("vol"),"var(--fg)")}${dPanel("거래대금","val",rk("val"),"var(--fg)")}${dPanel("상폐·위험","risk",rs(0),"var(--warn)")}${dPanel("희석 위험","dil",rs(1),"var(--warn)")}</div>`;
 }
 function route(){
   const wideD=innerWidth>=1100,h=location.hash.slice(1)||(wideD?"mk":"up"),isDet=h.startsWith("s-");
