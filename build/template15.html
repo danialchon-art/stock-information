@@ -193,10 +193,6 @@ const EV=[
  g:["회사가 2027년 1분기 시작, 2027년 중반 첫 결과를 안내했습니다."],r:"시총이 매우 작아 임상 자금이 충분한지 확인하지 못했습니다. 시작 지연이나 증자가 먼저 올 수 있습니다.",p:["1분기 안에 시작할 확률",55],s:[["Stock Titan","https://www.stocktitan.net/news/CALC/"]]}];
 const EVX=[["MLYS","12/22 고혈압 신약 결정","시총 약 $1.32B(저장본 기준)로 상한 10억 달러 초과"],["CORT","쿠싱증후군 relacorilant 결정 2027/03/17로 연기","12/11 FDA가 심사 연장. 10억 달러를 넘을 가능성이 커 제외"],["GILD","12/23 다발골수종 anito-cel","대형주라 제외"],["PRAX","12/27 relutrigine","시총 미확인, 10억 달러를 넘을 가능성이 커 제외"],["VTRS","12/27 meloxicam 신제형","대형주라 제외"],["COGT","12/30 bezuclastinib","시총 미확인, 10억 달러를 넘을 가능성이 커 제외"]];
 const DEAL=[
-{t:"AYTU",n:"Aytu BioPharma",k:"체결·진행",d:"12월 16일 1차 마감",cap:"주당 $2.70 현금 × 기본 주식 1,141만 주 ≈ $31M (워런트 약 1,209만 주 별도)",h:"Rosemont Pharmaceuticals가 현금 공개매수로 인수",
- g:["이사회 만장일치, 지분 약 23.2%가 공개매수에 응하기로 약정했습니다.","발표 전 종가(11/13)보다 51.7% 높은 가격이고, 30곳에 접촉한 뒤 맺은 계약이라 더 높은 가격이 나올 여지는 작습니다.","1차 마감 12월 16일, 연장되면 2027년 2월 14일이 종료일입니다."],
- r:"과반 응모 외에 워런트의 85% 이상이 소멸·행사·약정되어야 합니다. 워런트 대상 주식 수(약 1,209만)가 발행주식(약 1,141만)보다 많아 이 조건이 변수입니다.",p:["완료 확률",90],
- s:[["SC 14D-9","https://www.sec.gov/Archives/edgar/data/0001385818/000143774926038257/aytu20261124_sc14d9.htm"],["8-K","https://www.sec.gov/Archives/edgar/data/0001385818/000143774926037155/aytu20261113_8k.htm"],["인수 발표","https://finviz.com/news/423439/rosemont-pharmaceuticals-to-acquire-aytu-biopharma-in-all-cash-tender-offer"]]},
 {t:"HHS",n:"Harte Hanks",k:"체결·진행",d:"2027년 1분기 완료 예정",cap:"주당 $4.60 현금",h:"Stran & Company가 현금으로 인수",
  g:["먼저 Star Equity와 합병하기로 했다가 입찰 과정에서 더 좋은 조건으로 판단한 Stran과 새로 계약하고 Star 계약을 해지했습니다.","현금 거래라 주가는 인수가 근처에 묶입니다."],
  r:"주주투표일이 아직 공개되지 않았고, 계약 해지 비용과 자금 조달은 확인하지 못했습니다.",p:["완료 확률",85],s:[["Stock Titan","https://www.stocktitan.net/news/HHS/"]]},
@@ -209,7 +205,6 @@ const DEAL=[
 const DEALX="INV, EHSI, RNAZ도 매각을 검토 중이라는 공시만 확인했습니다. 시총과 근거를 확인하지 못해 확률은 매기지 않았습니다.";
 
 const FDA=[
-["12-16","RZLT","ersodetug","종양성 고인슐린혈증 3상 upLIFT 톱라인","임상결과","회사 안내: 12/16 톱라인"],
 ["12-18","CAMX.ST","CAM2029","말단비대증","PDUFA","스톡홀름 상장"],
 ["12-19","HNSA.ST","imlifidase","신장이식 전 탈감작","PDUFA","가속승인 신청"],
 ["12-22","MLYS","lorundrostat","고혈압","PDUFA",""],
@@ -3475,48 +3470,48 @@ function viewAcc(){
 
 const toNum=s=>{const m=/^([\d.]+)([KMB]?)$/.exec(s.trim());return +m[1]*({"":1,K:1e3,M:1e6,B:1e9}[m[2]])};
 const parseMV=txt=>txt.trim().split("\n").map(l=>{const p=l.split("|");return{t:p[0],name:p[1],pct:+p[2],price:+p[3],vol:toNum(p[4]),cap:p[5]===""||p[5]===undefined?null:+p[5],bio:p[6]==="b",st:p[7]==="*",x:p[8]==="x"}});
-/* 급상승: 2026-12-16 정규장 마감(close.json). 형식: 티커|이름|등락%|종가|거래량|시총(백만 달러)|b=바이오 */
-const MVU=parseMV(`AMOD|Alpha Modus Holdings, Inc.|131.72|0.105|416656203|6.72||
-CSAI|Cloudastructure Inc.|115.89|0.825|117033038|1||
-SKIL|Skillsoft Corp.|103.93|3.63|37050125|33.33||
-LIDR|AEye, Inc.|85.12|1.085|195197528|50.79||
-MB|MasterBeef Group|82.68|5.59|7275274|95.9||
-OLB|The OLB Group, Inc.|79.84|0.226|464676380|7.04||
-SEGG|Sports Entertainment Gaming Global Corporation|55.79|0.781|47059318|3.28||
-HCAI|Huachen AI Parking Management Technology Holding Co., Ltd|50.61|3.72|30141560|1.52||
-GVAI|Goodvision AI Holding Limited|46.91|5.7|522132|48.04||
-CWD|CaliberCos Inc.|46.21|0.338|27369687|3.71||
-FBYD|Falcon's Beyond Global, Inc.|42.94|5.88|716329|566.33||
-BZAI|Blaize Holdings, Inc.|41.38|0.3|254518115|43.45||
-TMCR|The Metals Royalty Company Inc.|41.35|1.88|1043259|126.81||
-CCOI|Cogent Communications Holdings, Inc.|36.46|3.35|3341567|160.74||
-CANG|Cango Inc.|35.24|1.42|7657420|58.25||
-BTTC|Black Titan Corporation|31.92|0.281|6154865|2.08||
-FRSX|Foresight Autonomous Holdings Ltd.|31.63|6.7|90464|2.74||
-REED|Reed's, Inc.|28.65|4.4|311610|128.83||
-RZAI|Roze AI Inc.|28.58|1.11|1366513|61.76||
-ARAY|Accuray Incorporated|28.47|5.46|139742|16.4||`);
-/* 급하락: 2026-12-16 정규장 마감(close.json). 형식은 급상승과 같습니다. */
-const MVD=parseMV(`FOFO|Hang Feng Technology Innovation Co., Ltd.|-65.50|0.269|5748327|2.12||
-TRIB|Trinity Biotech plc|-61.64|2.1|110170|1.71||
-CSTE|Caesarstone Ltd.|-49.29|0.187|5588247|6.46||
-ANNX|Annexon, Inc.|-44.58|1.535|42330968|292.82|b|
-ESYN|EnerSyn Global Inc.|-44.50|1.06|893572|35.75||
-OMSW|Ohmyswift Limited|-43.24|0.59|7785904|1.14||
-AZI|Autozi Internet Technology (Global) Ltd.|-42.89|0.0872|3095604|5.79||
-NWGL|CL Workshop Group Limited|-38.03|3.21|18341944|||
-AUUD|Auddia Inc.|-38.02|1.19|6943928|0.6||
-SXTP|60 Degrees Pharmaceuticals, Inc.|-35.99|1.85|212290|1.19|b|
-CUVL|Clinuvel Pharmaceuticals Limited|-35.66|3.32|92651|116.51|b|
-OWLS|Obook Holdings Inc.|-35.42|0.71|119009|62.75||
-NXL|Nexalin Technology, Inc.|-34.39|1.03|20673366|1.27||
-NIVF|NewGen Global Limited|-33.82|0.0229|75349731|||
-PRZO|ParaZero Technologies Ltd.|-32.89|2|90735|2.92||
-DETX|Liberty Defense Holdings, Ltd.|-32.34|0.281|742056|1.71||
-SMJF|SMJ International Holdings Inc.|-32.05|0.361|983261|10||
-XPON|Expion Energy, Inc.|-31.51|1|858628|1.01||
-BDRX|Biodexa Pharmaceuticals Plc|-30.48|1.3|156725|0.17|b|
-ZNB|Zeta Network Group|-29.95|0.142|1717863|0.69||`);
+/* 급상승: 2026-12-17 정규장 마감(close.json). 형식: 티커|이름|등락%|종가|거래량|시총(백만 달러)|b=바이오 */
+const MVU=parseMV(`WIMI|WiMi Hologram Cloud Inc.|476.44|2.3|203015225|42.29||
+SMJF|SMJ International Holdings Inc.|124.23|0.63|8830650|17.46||
+VBIO|Valion Bio, Inc.|77.37|1.77|53162007|1.02|b|
+BNKK|Bonk, Inc.|73.70|1.35|50573530|11.96||
+MLGO|MicroAlgo Inc.|63.85|2.43|7460657|26.59||
+XPON|Expion Energy, Inc.|61.00|1.61|23118657|1.63||
+OCC|Optical Cable Corporation|58.76|12.78|8632258|113.0||
+XTIA|XTI Aerospace, Inc.|54.83|0.942|6417145|36.26||
+IMCC|IM Cannabis Corp.|50.41|0.55|149475997|0.34||
+ORKT|Orangekloud Technology Inc.|50.33|1.0|503632|5.84||
+SNTI|Senti Biosciences Holdings, Inc.|50.00|1.86|74393|1.76|b|
+AVAT|Avalanche Treasury Corporation|48.40|0.902|1404473|38.89||
+ALPS|Alps Group Inc|43.07|1.13|326847|37.61||
+UPB|Upstream Bio, Inc.|42.90|2.215|1753600|121.41|b|
+EUDA|Euda Health Holdings Limited|40.00|2.31|2391917|6.92||
+MGX|Metagenomi Therapeutics, Inc.|38.10|0.631|537792|23.86|b|
+HOLO|MicroCloud Hologram Inc.|37.93|1.2|10361941|27.49||
+DLHC|DLH Holdings Corp.|36.49|2.02|247315|29.71||
+TMCR|The Metals Royalty Company Inc.|35.53|2.67|1232292|180.09||
+AUC|ATIF Holdings Limited|34.06|3.7|149216|81.88||`);
+/* 급하락: 2026-12-17 정규장 마감(close.json). 형식은 급상승과 같습니다. */
+const MVD=parseMV(`XHG|XChange TEC.INC|-75.18|0.377|42219758|19.45||
+MWYN|Marwynn Holdings, Inc.|-60.94|0.5|49988916|10.1||
+AMOD|Alpha Modus Holdings, Inc.|-49.05|0.0536|57303743|3.43||
+COOT|Australian Oilseeds Holdings Limited|-46.46|0.0106|79867412|0.71||
+INAB|IN8bio, Inc.|-46.11|0.352|904760|3.81|b|
+AQMS|Aqua Metals, Inc.|-43.51|0.61|4159316|2.2||
+OLB|The OLB Group, Inc.|-39.96|0.135|35790626|4.2||
+TRNR|Interactive Strength Inc.|-38.79|0.0838|4475171|0.14||
+CDT|CDT Equity Inc.|-38.07|0.0218|70875303|0.04||
+MYND|Mynd.ai, Inc.|-36.64|0.83|128565|5.22||
+TRIB|Trinity Biotech plc|-35.20|1.27|277357|1.03||
+MTEK|Maris-Tech Ltd.|-34.85|0.139|1027821|1.47||
+QNME|Quanome Technologies, Inc.|-33.97|0.062|8573625|2.17||
+RZAI|Roze AI Inc.|-32.89|0.765|29228431|42.57||
+LIDR|AEye, Inc.|-29.85|0.751|21046088|35.13||
+TRVG|trivago N.V.|-29.51|3.75|740292|265.63||
+AGRZ|Agroz Inc.|-28.00|1.08|2416595|3.07||
+GVAI|Goodvision AI Holding Limited|-26.36|4.33|111624|36.49||
+ALIS|Calisa Acquisition Corp|-25.82|5.2|27363|43.82||
+NIVF|NewGen Global Limited|-25.44|0.017|130752124|||`);
 const MV=new Map(MVU.concat(MVD).map(m=>[m.t,m]));
 const known=m=>m.cap!=null;
 const inRange=m=>known(m)&&(m.cap<100||(m.bio&&m.cap<1000));
@@ -3666,9 +3661,10 @@ const MI={
 },
 "NIVF": {
 "why": [
-"12/11 보도자료: NewGen Global(옛 NewGenIvf)은 유닛당 0.19달러에 약 150만 달러를 조달하는 직접공모를 발표했습니다. 각 유닛에는 5년 만기 워런트가 붙으며, 행사가 재조정과 무현금 행사 시 1.5배 주식 지급 조건이 있습니다.",
-"12/14 보도자료: 회사는 12월 14일 공모가 종결됐다고 밝혔습니다. 종결 발표에 기재된 워런트 최초 행사가는 0.72달러이며 한 차례 하향 재조정될 수 있습니다."
-]
+"12/17 벤징가: NewGen은 6/30 보고일 이후 부채를 크게 줄이고 자본 구조를 단순화했다고 발표했으나 하락률은 -25.4%로 마감했습니다.",
+"12/11 보도자료: 1주당 0.19달러에 보통주 유닛 약 789만 개(총 약 150만 달러)를 파는 등록직접공모를 발표했습니다. 유닛마다 5년 만기 워런트(행사가 0.72달러, 5거래일 후 하향 재조정 조항)가 붙어 희석 폭이 클 수 있습니다."
+],
+"warn": "출처별 시총이 크게 달라 시총은 미확인으로 두었습니다."
 },
 "SXTC": {
 "why": [
@@ -3801,6 +3797,214 @@ const MI={
 "12/09 기사(Earnings Whispers): 2026 회계연도 3분기 주당순이익 2.03달러(예상 1.11달러), 조정 EBITDA 3,360만 달러였고 연간 조정 EBITDA 전망을 1억 1,600만~1억 2,000만 달러로 올렸습니다. 다만 분기 달러 유지율은 90%로 낮아졌고, 2028년 7월 만기 대출을 두고 채권단 자문사와 협의 중이며 순부채는 약 4.97억 달러입니다."
 ],
 "warn": "부채 재조정 협의 결과에 따라 주주 가치가 크게 달라질 수 있습니다."
+},
+"WIMI": {
+"why": [
+"12/17 PR뉴스와이어 발표: 창업자 Zhao Jie가 쓴 500만 자 이상의 '양자 시리즈' 저작을 바탕으로 양자·의식 과학의 이론 틀 'Quantum i Theory'를 만들었고, 앞으로 연구를 이어 가겠다는 내용입니다. 가격·자금·매출·제휴 등 상업 조건은 공개하지 않았고, 회사 스스로 '이론 우선이며 실용화와는 거리가 멀다'고 밝혔습니다.",
+"벤징가는 12/17 장 초반 +305%(1.58달러)로 전했고 정규장은 +476.4%로 마감했습니다. 발표 내용만으로는 이 정도 상승을 설명하기 어렵고, 투기적 매매 성격이 강해 보입니다(Claude 추정)."
+]
+},
+"IMCC": {
+"why": [
+"12/17 발표: IM Cannabis는 StickIt Technologies의 식물 추출물·흡연도구 관련 미국 특허 기술을 10년간(10년 연장 선택권) 전 세계에서 비독점으로 쓰는 라이선스 계약을 맺었습니다.",
+"대가로 계약 직후 발행주식의 9.9%에 해당하는 신주를 StickIt에 주고, 해당 매출의 10%를 누적 500만 달러까지 로열티로 지급합니다. 최소 매출·최소 로열티 보장은 없습니다. 신주 발행은 기존 주주에게 희석 요인입니다.",
+"벤징가는 12/17 장 초반 +62%로 전했고 정규장은 +50.4%로 마감했습니다."
+]
+},
+"XHG": {
+"why": [
+"12/17 하락 원인을 직접 알려 주는 발표나 보도는 확인하지 못했습니다.",
+"12/09 RTT뉴스: XChange TEC는 약 3,000만 달러 규모 전략투자에 대한 비구속 텀시트를 발표했고, 이날 주가가 +167.6%(3.21달러→8.59달러) 올랐습니다. 자금은 고액자산가 대상 '장수의학' 플랫폼 개발에 쓰겠다는 계획이며, 실사·가치 합의·이사회 및 규제 승인·최종 계약이 남아 있습니다.",
+"12/17 종가는 0.377달러로 급등분을 대부분 반납한 상태입니다."
+]
+},
+"MWYN": {
+"why": [
+"12/17 하락 원인을 회사가 직접 밝힌 것은 확인하지 못했습니다. 벤징가는 이날 -69.5%(장중)를 전하며 이틀 전 2분기 실적 발표가 있었다고만 적었습니다.",
+"10-Q(10/31 종료 분기): 3개월 매출 291만 달러(전년 동기 4.4만 달러, 전자폐기물 판매 증가), 순손실 약 39.6만 달러입니다. 순손실과 영업현금 유출로 계속기업 존속에 중대한 의문이 있다고 적었고, 10/31 현금은 17,063달러였습니다."
+]
+},
+"INAB": {
+"why": [
+"12/17 하락 원인은 확인하지 못했습니다.",
+"12/08 보도자료: IN8bio는 12/13 ASH에서 INB-100(동종 감마델타 T세포 치료제, 동종 이식 후 백혈병 환자 대상) 1상·확장 코호트 포스터를 발표한다고 알렸고, 12/14자 '긍정적 1상 데이터' 제목의 후속 발표가 있었지만 세부 내용은 확인하지 못했습니다."
+]
+},
+"VBIO": {
+"why": [
+"12/17 급등 원인은 확인하지 못했습니다. 아래는 최근 공시입니다.",
+"12/15 보도자료: Valion Bio와 LarmorBio는 BioScan-NMR용 경사 코일의 초기 엔지니어링 시험에 성공해 자기장 변화를 측정했다고 알렸습니다. 세포 생존율을 실시간으로 보려는 초기 단계 개발이며, 다음은 박테리아 배양에서 확산 측정을 검증하는 단계입니다.",
+"12/04 CDMO 사업 철수·매각 추진 발표 당시 9/30 현금은 82.7만 달러였습니다."
+]
+},
+"OCC": {
+"why": [
+"벤징가는 12/17 장중 +60.4%(12.91달러)를 전하며 이날 4분기 실적이 발표됐다고만 적었고, 실적 내용과 상승의 인과는 확인하지 못했습니다.",
+"직전 분기(3분기, 7/31 종료) 참고: 매출 2,430만 달러(+22.0%), 순이익 190만 달러, 현금 29.7만 달러입니다(9/09 발표)."
+]
+},
+"XPON": {
+"why": [
+"12/17 +61.0% 상승 원인은 확인하지 못했습니다.",
+"12/14 발표: Expion Energy는 리튬인산철 배터리 사업을 Solidion에 현금으로 매각한다고 알렸습니다(호재 탭 1주일 항목). 12/17에는 벤징가 장중 +33.5%로 전해졌으나 사유는 적히지 않았습니다."
+]
+},
+"AQMS": {
+"why": [
+"12/17 하락 원인은 확인하지 못했습니다. 벤징가는 장중 -33.3%만 전했습니다.",
+"참고(10-K, 2025 회계연도): 감사인이 계속기업 존속에 대한 상당한 의문을 적었고, 2025년 말 현금은 1,081만 달러, 직원은 11명입니다. Lion Energy 인수는 최대 9,490만 달러 규모의 비구속 텀시트 단계라고 적었습니다."
+]
+},
+"QNME": {
+"why": [
+"12/16 8-K: Quanome Technologies는 12/18 오후 1시 30분(미 동부)부터 1대50 주식병합을 시행하며, 병합 후 거래는 12/21부터 시작될 예정이라고 공시했습니다. 발행주식은 약 4,420만 주에서 약 88.4만 주로 줄고, 수권주식은 20억 주에서 4,000만 주로 줄입니다.",
+"나스닥 최소 매수호가 요건(규칙 5550(a)(2)) 유지가 목적이라고 밝혔습니다. 벤징가는 12/17 장 초반 -38%로 전했습니다."
+]
+},
+"SMJF": {
+"why": [
+"12/17 정규장 상승(+124.23%) 원인은 확인하지 못했습니다."
+]
+},
+"BNKK": {
+"why": [
+"12/17 정규장 상승(+73.70%) 원인은 확인하지 못했습니다."
+]
+},
+"MLGO": {
+"why": [
+"12/17 정규장 상승(+63.85%) 원인은 확인하지 못했습니다."
+]
+},
+"XTIA": {
+"why": [
+"12/17 정규장 상승(+54.83%) 원인은 확인하지 못했습니다."
+]
+},
+"ORKT": {
+"why": [
+"12/17 정규장 상승(+50.33%) 원인은 확인하지 못했습니다."
+]
+},
+"SNTI": {
+"why": [
+"12/17 정규장 상승(+50.00%) 원인은 확인하지 못했습니다."
+]
+},
+"AVAT": {
+"why": [
+"12/17 정규장 상승(+48.40%) 원인은 확인하지 못했습니다."
+]
+},
+"ALPS": {
+"why": [
+"12/17 정규장 상승(+43.07%) 원인은 확인하지 못했습니다."
+]
+},
+"UPB": {
+"why": [
+"12/17 정규장 상승(+42.90%) 원인은 확인하지 못했습니다."
+]
+},
+"EUDA": {
+"why": [
+"12/17 정규장 상승(+40.00%) 원인은 확인하지 못했습니다."
+]
+},
+"MGX": {
+"why": [
+"12/17 정규장 상승(+38.10%) 원인은 확인하지 못했습니다."
+]
+},
+"HOLO": {
+"why": [
+"12/17 정규장 상승(+37.93%) 원인은 확인하지 못했습니다."
+]
+},
+"DLHC": {
+"why": [
+"12/17 정규장 상승(+36.49%) 원인은 확인하지 못했습니다."
+]
+},
+"TMCR": {
+"why": [
+"12/17 정규장 상승(+35.53%) 원인은 확인하지 못했습니다."
+]
+},
+"AUC": {
+"why": [
+"12/17 정규장 상승(+34.06%) 원인은 확인하지 못했습니다."
+]
+},
+"AMOD": {
+"why": [
+"12/17 정규장 하락(-49.05%) 원인은 확인하지 못했습니다."
+]
+},
+"COOT": {
+"why": [
+"12/17 정규장 하락(-46.46%) 원인은 확인하지 못했습니다."
+]
+},
+"OLB": {
+"why": [
+"12/17 정규장 하락(-39.96%) 원인은 확인하지 못했습니다."
+]
+},
+"TRNR": {
+"why": [
+"12/17 정규장 하락(-38.79%) 원인은 확인하지 못했습니다."
+]
+},
+"CDT": {
+"why": [
+"12/17 정규장 하락(-38.07%) 원인은 확인하지 못했습니다."
+]
+},
+"MYND": {
+"why": [
+"12/17 정규장 하락(-36.64%) 원인은 확인하지 못했습니다."
+]
+},
+"TRIB": {
+"why": [
+"12/17 정규장 하락(-35.20%) 원인은 확인하지 못했습니다."
+]
+},
+"MTEK": {
+"why": [
+"12/17 정규장 하락(-34.85%) 원인은 확인하지 못했습니다."
+]
+},
+"RZAI": {
+"why": [
+"12/17 정규장 하락(-32.89%) 원인은 확인하지 못했습니다."
+]
+},
+"LIDR": {
+"why": [
+"12/17 정규장 하락(-29.85%) 원인은 확인하지 못했습니다."
+]
+},
+"TRVG": {
+"why": [
+"12/17 정규장 하락(-29.51%) 원인은 확인하지 못했습니다."
+]
+},
+"AGRZ": {
+"why": [
+"12/17 정규장 하락(-28.00%) 원인은 확인하지 못했습니다."
+]
+},
+"GVAI": {
+"why": [
+"12/17 정규장 하락(-26.36%) 원인은 확인하지 못했습니다."
+]
+},
+"ALIS": {
+"why": [
+"12/17 정규장 하락(-25.82%) 원인은 확인하지 못했습니다."
+]
 }
 };
 const mvCard=(m)=>{const i=MI[m.t]||{},d=i.day,tn=turn(m),ok=inRange(m),up=m.pct>0;
@@ -3844,7 +4048,7 @@ const mvList=dir=>{const L=(dir>0?MVU:MVD).slice().sort((a,b)=>dir*(b.pct-a.pct)
 function viewMov(dir){
   const all=dir>0?MVU:MVD,arr=mvList(dir),ok=all.filter(inRange).length,unk=all.filter(m=>!known(m)).length;
   const seg=`<div class="seg" role="group" aria-label="범위"><button data-all="ok" aria-pressed="${mvMode==="ok"}">조건 충족 ${ok}</button>${unk?`<button data-all="unk" aria-pressed="${mvMode==="unk"}">시총 미확인 ${unk}</button>`:""}<button data-all="all" aria-pressed="${mvMode==="all"}">전체 ${all.length}</button></div>`;
-  const sub=dir>0?`2026-12-16 마감 기준 · 갱신 2026-12-17 07:55 KST 상승률 상위 20개입니다. 등락률은 두 출처에서 일치합니다.`:`2026-12-16 마감 기준 · 갱신 2026-12-17 07:55 KST 하락률 상위 20개입니다.`;
+  const sub=dir>0?`2026-12-17 마감 기준 · 갱신 2026-12-18 07:30 KST 상승률 상위 20개입니다. 등락률은 야후 파이낸스 기반 마감 자료이며 다른 출처와 일일이 맞춰 보지는 못했습니다. 뉴욕증권거래소 등 나스닥 외 상장으로 확인된 종목(LVWR·WOLF·SKIL·MEI 등)과 병합 착시 종목(NXTC)은 제외했습니다.`:`2026-12-17 마감 기준 · 갱신 2026-12-18 07:30 KST 하락률 상위 20개입니다.`;
   return `<section class="hero"><h1>${dir>0?"상승률 상위 20 <br>소형주":"하락률 상위 20 <br> 소형주"}</h1><p>${sub}</p></section><div class="card">${arr.length?arr.map((m,i)=>mvRow(m,i)).join(""):`<div class="empty">표시할 종목이 없습니다.</div>`}</div><p class="note">조건: 시총 1억 달러 미만, 바이오는 10억 달러 미만. 시총은 사이트 표시값이고 *는 오래됐거나 부정확한 값입니다. 시총을 확인하지 못한 종목은 조건 충족 여부를 모르므로 따로 모았습니다. 회전은 거래대금÷시총입니다. 순위는 상위 20개까지만 표시합니다.</p>`}
 
 const RK=/*__RK__*/{vol:[],val:[],risk:[]};
@@ -3937,7 +4141,7 @@ function viewDash(){
   const N=7,mv=d=>mvList(d).slice(0,N).map((m,i)=>mvRow(m,i)).join("");
   const rk=k=>(RK[k]||[]).slice(0,N).map((r,i)=>rkRow(r,i,k)).join("");
   const rs=dil=>(RK.risk||[]).filter(r=>dil?r.c==="희석":r.c!=="희석").slice(0,N).map((r,i)=>`<${r.t?`button data-go="${esc(r.t)}"`:'div'} class="row${r.t===selNow?" sel":""}"><span class="rk num">${i+1}</span>${av({t:r.t||"?"})}<span class="nm"><b>${esc(r.t||"티커 미확인")} <span class="z" style="font-weight:500;font-size:13px">${esc(r.n||"")}</span></b><small>${esc(r.c||"")}${r.d?" · "+esc(r.d):""}</small></span><span class="rt num"><b>위험 ${esc(r.lv||"")}</b></span></${r.t?"button":"div"}>`).join("");
-  return `<div class="dsub"><i></i><span><b>나스닥 소형주</b> · 2026-12-16 마감 기준 · 갱신 2026-12-17 07:55 KST · 시총 1억 달러 미만(바이오 10억 달러 미만)</span></div><div class="dg">${dPanel("급상승","up",mv(1),"var(--up)")}${dPanel("급하락","down",mv(-1),"var(--down)")}${dPanel("거래량","vol",rk("vol"),"var(--fg)")}${dPanel("거래대금","val",rk("val"),"var(--fg)")}${dPanel("상폐·위험","risk",rs(0),"var(--warn)")}${dPanel("희석 위험","dil",rs(1),"var(--warn)")}</div>`;
+  return `<div class="dsub"><i></i><span><b>나스닥 소형주</b> · 2026-12-17 마감 기준 · 갱신 2026-12-18 07:30 KST · 시총 1억 달러 미만(바이오 10억 달러 미만)</span></div><div class="dg">${dPanel("급상승","up",mv(1),"var(--up)")}${dPanel("급하락","down",mv(-1),"var(--down)")}${dPanel("거래량","vol",rk("vol"),"var(--fg)")}${dPanel("거래대금","val",rk("val"),"var(--fg)")}${dPanel("상폐·위험","risk",rs(0),"var(--warn)")}${dPanel("희석 위험","dil",rs(1),"var(--warn)")}</div>`;
 }
 function route(){
   const wideD=innerWidth>=1100,h=location.hash.slice(1)||(wideD?"mk":"up"),isDet=h.startsWith("s-");
