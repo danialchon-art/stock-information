@@ -3470,48 +3470,48 @@ function viewAcc(){
 
 const toNum=s=>{const m=/^([\d.]+)([KMB]?)$/.exec(s.trim());return +m[1]*({"":1,K:1e3,M:1e6,B:1e9}[m[2]])};
 const parseMV=txt=>txt.trim().split("\n").map(l=>{const p=l.split("|");return{t:p[0],name:p[1],pct:+p[2],price:+p[3],vol:toNum(p[4]),cap:p[5]===""||p[5]===undefined?null:+p[5],bio:p[6]==="b",st:p[7]==="*",x:p[8]==="x"}});
-/* 급상승: 2026-12-17 정규장 마감(close.json). 형식: 티커|이름|등락%|종가|거래량|시총(백만 달러)|b=바이오 */
-const MVU=parseMV(`WIMI|WiMi Hologram Cloud Inc.|476.44|2.3|203015225|42.29||
-SMJF|SMJ International Holdings Inc.|124.23|0.63|8830650|17.46||
-VBIO|Valion Bio, Inc.|77.37|1.77|53162007|1.02|b|
-BNKK|Bonk, Inc.|73.70|1.35|50573530|11.96||
-MLGO|MicroAlgo Inc.|63.85|2.43|7460657|26.59||
-XPON|Expion Energy, Inc.|61.00|1.61|23118657|1.63||
-OCC|Optical Cable Corporation|58.76|12.78|8632258|113.0||
-XTIA|XTI Aerospace, Inc.|54.83|0.942|6417145|36.26||
-IMCC|IM Cannabis Corp.|50.41|0.55|149475997|0.34||
-ORKT|Orangekloud Technology Inc.|50.33|1.0|503632|5.84||
-SNTI|Senti Biosciences Holdings, Inc.|50.00|1.86|74393|1.76|b|
-AVAT|Avalanche Treasury Corporation|48.40|0.902|1404473|38.89||
-ALPS|Alps Group Inc|43.07|1.13|326847|37.61||
-UPB|Upstream Bio, Inc.|42.90|2.215|1753600|121.41|b|
-EUDA|Euda Health Holdings Limited|40.00|2.31|2391917|6.92||
-MGX|Metagenomi Therapeutics, Inc.|38.10|0.631|537792|23.86|b|
-HOLO|MicroCloud Hologram Inc.|37.93|1.2|10361941|27.49||
-DLHC|DLH Holdings Corp.|36.49|2.02|247315|29.71||
-TMCR|The Metals Royalty Company Inc.|35.53|2.67|1232292|180.09||
-AUC|ATIF Holdings Limited|34.06|3.7|149216|81.88||`);
-/* 급하락: 2026-12-17 정규장 마감(close.json). 형식은 급상승과 같습니다. */
-const MVD=parseMV(`XHG|XChange TEC.INC|-75.18|0.377|42219758|19.45||
-MWYN|Marwynn Holdings, Inc.|-60.94|0.5|49988916|10.1||
-AMOD|Alpha Modus Holdings, Inc.|-49.05|0.0536|57303743|3.43||
-COOT|Australian Oilseeds Holdings Limited|-46.46|0.0106|79867412|0.71||
-INAB|IN8bio, Inc.|-46.11|0.352|904760|3.81|b|
-AQMS|Aqua Metals, Inc.|-43.51|0.61|4159316|2.2||
-OLB|The OLB Group, Inc.|-39.96|0.135|35790626|4.2||
-TRNR|Interactive Strength Inc.|-38.79|0.0838|4475171|0.14||
-CDT|CDT Equity Inc.|-38.07|0.0218|70875303|0.04||
-MYND|Mynd.ai, Inc.|-36.64|0.83|128565|5.22||
-TRIB|Trinity Biotech plc|-35.20|1.27|277357|1.03||
-MTEK|Maris-Tech Ltd.|-34.85|0.139|1027821|1.47||
-QNME|Quanome Technologies, Inc.|-33.97|0.062|8573625|2.17||
-RZAI|Roze AI Inc.|-32.89|0.765|29228431|42.57||
-LIDR|AEye, Inc.|-29.85|0.751|21046088|35.13||
-TRVG|trivago N.V.|-29.51|3.75|740292|265.63||
-AGRZ|Agroz Inc.|-28.00|1.08|2416595|3.07||
-GVAI|Goodvision AI Holding Limited|-26.36|4.33|111624|36.49||
-ALIS|Calisa Acquisition Corp|-25.82|5.2|27363|43.82||
-NIVF|NewGen Global Limited|-25.44|0.017|130752124|||`);
+/* 급상승: 2026-12-18 정규장 마감(close.json). 형식: 티커|이름|등락%|종가|거래량|시총(백만 달러)|b=바이오 */
+const MVU=parseMV(`JUNS|Jupiter Neurosciences, Inc.|214.69|3.15|108855970|4.15||
+BDRX|Biodexa Pharmaceuticals Plc|136.32|2.32|43550676|0.3|b|
+BGLC|BioNexus Gene Lab Corp.|101.90|1.17|100826555|4.09||
+EUDA|EUDA Health Holdings Limited|65.37|3.82|740637|11.44||
+NWCL|newcleo plc|60.91|3.54|2834263|996.63||
+LIS|LIS Technologies Inc.|55.04|14.0|1550956|1050.0||
+TKLF|Tokyo Lifestyle Co., Ltd.|51.72|2.2|53698904|9.31||
+AIFC|AI Financial Corporation|48.72|2.9|277915|10.14||
+MOBX|Mobix Labs, Inc.|44.44|1.56|24593955|2.99||
+NTH|Nth Cycle Holdings, Inc.|43.81|3.25|463119|273.36||
+CGTL|Creative Global Technology Holdings Limited|42.12|2.075|12306933|3.56||
+GSHR|Gesher Acquisition Corp. II|40.58|15.0|16998|306.81||
+FXHO|UTime Limited|40.23|7.18|17080|210.92||
+ARAI|Arrive AI Inc.|40.00|2.03|251531|3.02||
+ZJYL|JIN MEDICAL INTERNATIONAL LTD.|39.95|5.85|61133|931.29||
+ZDGE|Zedge, Inc.|39.51|2.86|1506079|44.4||
+BGDE|Big Digital Energy, Inc.|37.91|2.71|155482|17.4||
+PARA|Parabolic Technologies, Inc.|35.33|2.26|1345264|1.99||
+TRVG|trivago N.V.|34.75|5.08|700676|359.84||
+TVGN|Tevogen Inc.|34.52|1.89|238442|129.8|b|`);
+/* 급하락: 2026-12-18 정규장 마감(close.json). 형식은 급상승과 같습니다. */
+const MVD=parseMV(`HCAI|Huachen AI Parking Management Technology Holding Co., Ltd|-94.75|0.16|13245507|0.07||
+FFTT|Masonglory Limited|-94.35|0.42|11389810|1.75||
+TROO|TROOPS, Inc.|-74.17|0.903|9321027|110.27||
+EJH|E-Home Household Service Holdings Limited|-64.44|0.248|19674103|18.56||
+ZSTK|ZeroStack Corp.|-43.96|0.65|129992|14.63||
+NBTX|Nanobiotix S.A.|-39.03|19.73|531785|631.44|b|
+AEI|Alset Inc.|-36.32|1.28|67232|9.96||
+CSTE|Caesarstone Ltd.|-35.60|0.14|4896673|4.84||
+INAB|IN8bio, Inc.|-33.08|0.245|2231618|2.65|b|
+IMCC|IM Cannabis Corp.|-32.38|0.366|3196745|0.22||
+RZAI|Roze AI Inc.|-31.64|0.52|5172453|28.92||
+MODD|Modular Medical, Inc.|-31.10|0.93|689610|9.06|b|
+RIME|Algorhythm Holdings, Inc.|-29.47|0.114|4230481|0.47||
+SMJF|SMJ International Holdings Inc.|-29.45|0.45|696740|12.47||
+MENS|Jyong Biotech Ltd.|-28.00|1.44|343542|109.48|b|
+IZM|ICZOOM Group Inc.|-27.50|1.45|137255|3.49||
+XHG|XChange TEC.INC|-27.48|0.265|9529491|13.67||
+SEGG|Sports Entertainment Gaming Global Corporation|-25.95|0.565|715937|2.76||
+OWLS|OBOOK Holdings Inc.|-25.72|0.5385|153132|47.57||
+DAVI|Davion Healthcare Plc|-25.21|0.292|283619|7.29||`);
 const MV=new Map(MVU.concat(MVD).map(m=>[m.t,m]));
 const known=m=>m.cap!=null;
 const inRange=m=>known(m)&&(m.cap<100||(m.bio&&m.cap<1000));
@@ -4048,7 +4048,7 @@ const mvList=dir=>{const L=(dir>0?MVU:MVD).slice().sort((a,b)=>dir*(b.pct-a.pct)
 function viewMov(dir){
   const all=dir>0?MVU:MVD,arr=mvList(dir),ok=all.filter(inRange).length,unk=all.filter(m=>!known(m)).length;
   const seg=`<div class="seg" role="group" aria-label="범위"><button data-all="ok" aria-pressed="${mvMode==="ok"}">조건 충족 ${ok}</button>${unk?`<button data-all="unk" aria-pressed="${mvMode==="unk"}">시총 미확인 ${unk}</button>`:""}<button data-all="all" aria-pressed="${mvMode==="all"}">전체 ${all.length}</button></div>`;
-  const sub=dir>0?`2026-12-17 마감 기준 · 갱신 2026-12-18 07:30 KST 상승률 상위 20개입니다. 등락률은 야후 파이낸스 기반 마감 자료이며 다른 출처와 일일이 맞춰 보지는 못했습니다. 뉴욕증권거래소 등 나스닥 외 상장으로 확인된 종목(LVWR·WOLF·SKIL·MEI 등)과 병합 착시 종목(NXTC)은 제외했습니다.`:`2026-12-17 마감 기준 · 갱신 2026-12-18 07:30 KST 하락률 상위 20개입니다.`;
+  const sub=dir>0?`2026-12-18 마감 기준 · 갱신 2026-12-19 07:30 KST 상승률 상위 20개입니다. 등락률은 야후 파이낸스 기반 마감 자료이며 다른 출처와 일일이 맞춰 보지는 못했습니다. 뉴욕증권거래소 등 나스닥 외 상장으로 확인된 종목(LVWR·WOLF·SKIL·MEI 등)과 병합 착시 종목(NXTC)은 제외했습니다.`:`2026-12-18 마감 기준 · 갱신 2026-12-19 07:30 KST 하락률 상위 20개입니다.`;
   return `<section class="hero"><h1>${dir>0?"상승률 상위 20 <br>소형주":"하락률 상위 20 <br> 소형주"}</h1><p>${sub}</p></section><div class="card">${arr.length?arr.map((m,i)=>mvRow(m,i)).join(""):`<div class="empty">표시할 종목이 없습니다.</div>`}</div><p class="note">조건: 시총 1억 달러 미만, 바이오는 10억 달러 미만. 시총은 사이트 표시값이고 *는 오래됐거나 부정확한 값입니다. 시총을 확인하지 못한 종목은 조건 충족 여부를 모르므로 따로 모았습니다. 회전은 거래대금÷시총입니다. 순위는 상위 20개까지만 표시합니다.</p>`}
 
 const RK=/*__RK__*/{vol:[],val:[],risk:[]};
@@ -4141,7 +4141,7 @@ function viewDash(){
   const N=7,mv=d=>mvList(d).slice(0,N).map((m,i)=>mvRow(m,i)).join("");
   const rk=k=>(RK[k]||[]).slice(0,N).map((r,i)=>rkRow(r,i,k)).join("");
   const rs=dil=>(RK.risk||[]).filter(r=>dil?r.c==="희석":r.c!=="희석").slice(0,N).map((r,i)=>`<${r.t?`button data-go="${esc(r.t)}"`:'div'} class="row${r.t===selNow?" sel":""}"><span class="rk num">${i+1}</span>${av({t:r.t||"?"})}<span class="nm"><b>${esc(r.t||"티커 미확인")} <span class="z" style="font-weight:500;font-size:13px">${esc(r.n||"")}</span></b><small>${esc(r.c||"")}${r.d?" · "+esc(r.d):""}</small></span><span class="rt num"><b>위험 ${esc(r.lv||"")}</b></span></${r.t?"button":"div"}>`).join("");
-  return `<div class="dsub"><i></i><span><b>나스닥 소형주</b> · 2026-12-17 마감 기준 · 갱신 2026-12-18 07:30 KST · 시총 1억 달러 미만(바이오 10억 달러 미만)</span></div><div class="dg">${dPanel("급상승","up",mv(1),"var(--up)")}${dPanel("급하락","down",mv(-1),"var(--down)")}${dPanel("거래량","vol",rk("vol"),"var(--fg)")}${dPanel("거래대금","val",rk("val"),"var(--fg)")}${dPanel("상폐·위험","risk",rs(0),"var(--warn)")}${dPanel("희석 위험","dil",rs(1),"var(--warn)")}</div>`;
+  return `<div class="dsub"><i></i><span><b>나스닥 소형주</b> · 2026-12-18 마감 기준 · 갱신 2026-12-19 07:30 KST · 시총 1억 달러 미만(바이오 10억 달러 미만)</span></div><div class="dg">${dPanel("급상승","up",mv(1),"var(--up)")}${dPanel("급하락","down",mv(-1),"var(--down)")}${dPanel("거래량","vol",rk("vol"),"var(--fg)")}${dPanel("거래대금","val",rk("val"),"var(--fg)")}${dPanel("상폐·위험","risk",rs(0),"var(--warn)")}${dPanel("희석 위험","dil",rs(1),"var(--warn)")}</div>`;
 }
 function route(){
   const wideD=innerWidth>=1100,h=location.hash.slice(1)||(wideD?"mk":"up"),isDet=h.startsWith("s-");
