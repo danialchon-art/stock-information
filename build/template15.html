@@ -191,7 +191,7 @@ const EV=[
  r:"계속기업 존속에 중대한 의문이 있어 자금 조달(워런트 약 241만 주 포함)이 먼저 올 수 있습니다.",p:["관해율이 30% 이상 유지될 확률",25],s:[["임상 발표",SEC+"1659617/000143774926038745/ex_1053565.htm"],["10-Q",SEC+"0001659617/000143774926036901/mbrx20260930_10q.htm"]]},
 {t:"CALC",n:"CalciMedica",k:"임상 시작",d:"2027년 1분기",cap:"시총 약 $8.3M (11/24)",h:"폐고혈압 임상 시작, 첫 결과는 2027년 중반",
  g:["회사가 2027년 1분기 시작, 2027년 중반 첫 결과를 안내했습니다."],r:"시총이 매우 작아 임상 자금이 충분한지 확인하지 못했습니다. 시작 지연이나 증자가 먼저 올 수 있습니다.",p:["1분기 안에 시작할 확률",55],s:[["Stock Titan","https://www.stocktitan.net/news/CALC/"]]}];
-const EVX=[["MLYS","12/22 고혈압 신약 결정","시총 약 $1.32B(저장본 기준)로 상한 10억 달러 초과"],["CORT","쿠싱증후군 relacorilant 결정 2027/03/17로 연기","12/11 FDA가 심사 연장. 10억 달러를 넘을 가능성이 커 제외"],["GILD","12/23 다발골수종 anito-cel","대형주라 제외"],["PRAX","12/27 relutrigine","시총 미확인, 10억 달러를 넘을 가능성이 커 제외"],["VTRS","12/27 meloxicam 신제형","대형주라 제외"],["COGT","12/30 bezuclastinib","시총 미확인, 10억 달러를 넘을 가능성이 커 제외"]];
+const EVX=[["MLYS","고혈압 신약 Lohypto(lorundrostat) 12/21 승인(예정일 12/22보다 하루 앞당겨짐)","12/22 Kalkine 보도 기준. 시총 약 $1.32B(저장본 기준)로 상한 10억 달러 초과"],["CORT","쿠싱증후군 relacorilant 결정 2027/03/17로 연기","12/11 FDA가 심사 연장. 10억 달러를 넘을 가능성이 커 제외"],["GILD","다발골수종 anito-cel(Zenddmya) 12/22 가속승인(예정일 12/23보다 앞당겨짐)","Gilead·Kite 발표 기준. 대형주라 제외. 공동 개발사 ACLX 일정도 같은 건"],["PRAX","12/27 relutrigine","시총 미확인, 10억 달러를 넘을 가능성이 커 제외"],["VTRS","12/27 meloxicam 신제형","대형주라 제외"],["COGT","12/30 bezuclastinib","시총 미확인, 10억 달러를 넘을 가능성이 커 제외"]];
 const DEAL=[
 {t:"HHS",n:"Harte Hanks",k:"체결·진행",d:"2027년 1분기 완료 예정",cap:"주당 $4.60 현금",h:"Stran & Company가 현금으로 인수",
  g:["먼저 Star Equity와 합병하기로 했다가 입찰 과정에서 더 좋은 조건으로 판단한 Stran과 새로 계약하고 Star 계약을 해지했습니다.","현금 거래라 주가는 인수가 근처에 묶입니다."],
@@ -205,9 +205,6 @@ const DEAL=[
 const DEALX="INV, EHSI, RNAZ도 매각을 검토 중이라는 공시만 확인했습니다. 시총과 근거를 확인하지 못해 확률은 매기지 않았습니다.";
 
 const FDA=[
-["12-22","MLYS","lorundrostat","고혈압","PDUFA",""],
-["12-23","ACLX","anito-cel","다발골수종","PDUFA","Gilead 공동"],
-["12-23","GILD","anito-cel","다발골수종","PDUFA","ACLX 파트너"],
 ["12-27","VTRS","MR-107A-02","급성통증","PDUFA","일요일"],
 ["12-30","COGT","bezuclastinib","비진행성 전신비만세포증","PDUFA","GIST는 11/24 승인"],
 ["12월 중","NVO","CagriSema","비만","PDUFA","정확한 날짜 미확인"],
@@ -3467,48 +3464,48 @@ function viewAcc(){
 
 const toNum=s=>{const m=/^([\d.]+)([KMB]?)$/.exec(s.trim());return +m[1]*({"":1,K:1e3,M:1e6,B:1e9}[m[2]])};
 const parseMV=txt=>txt.trim().split("\n").map(l=>{const p=l.split("|");return{t:p[0],name:p[1],pct:+p[2],price:+p[3],vol:toNum(p[4]),cap:p[5]===""||p[5]===undefined?null:+p[5],bio:p[6]==="b",st:p[7]==="*",x:p[8]==="x"}});
-/* 급상승: 2026-12-21 정규장 마감(close.json). 형식: 티커|이름|등락%|종가|거래량|시총(백만 달러)|b=바이오 */
-const MVU=parseMV(`DOGZ|Dogness (International) Corporation|109.01|0.947|166569416|16.68||
-CSBR|Champions Oncology, Inc.|92.89|13.02|28784035||b|
-DGNX|Diginex Limited|74.91|9.97|1560061|50.09||
-VRAX|Virax Biolabs Group Limited|60.65|0.545|77903201|0.73||
-AMOD|Alpha Modus Holdings, Inc.|55.29|0.0896|891786631|||
-LXEH|Lixiang Education Holding Co., Ltd.|53.11|1.845|211581|49.66||
-CSAI|Cloudastructure Inc.|52.12|1.52|24001632|||
-MODD|Modular Medical, Inc.|52.05|1.11|1325335||b|
-MEGL|Magic Empire Global Limited|47.50|17.7|49403|11.99||
-EUDA|EUDA Health Holdings Limited|46.29|5.72|1883705|||
-DPU|Nexpu Ltd.|44.48|27.45|26943|1.65||
-ATPC|Agape ATP Corporation|42.15|1.72|20004698|1.72||
-XRX|Xerox Holdings Corporation|40.67|1.055|36438992|||
-OXBR|Oxbridge Re Holdings Limited|38.14|0.557|4250193|4.55||
-KITT|Nauticus Robotics, Inc.|36.11|0.969|7701664|2.56||
-INVZ|Innoviz Technologies Ltd.|35.25|2.59|794764|||
-WTF|Waton Financial Limited|35.11|0.5599|473974|27.01||
-CURX|Curanex Pharmaceuticals Inc|34.82|5.15|212058|8.08|b|
-BUUU|BUUU Group Limited|34.75|3.49|682921|693.74||
-GRSD|Grandstand Limited|34.73|0.481|1545399|17.13||`);
-/* 급하락: 2026-12-21 정규장 마감(close.json). 형식은 급상승과 같습니다. */
-const MVD=parseMV(`CRIS|Curis, Inc.|-69.60|0.791|1193144||b|
-OMSW|Ohmyswift Limited|-62.08|0.219|196100666|7.78||
-HCAI|Huachen AI Parking Management Technology Holding Co., Ltd|-56.73|0.0675|30601314|0.03||
-SVAQ|Silicon Valley Acquisition Corp.|-35.75|6.65|507130|194.98||
-EJH|E-Home Household Service Holdings Limited|-35.02|0.156|2154053|11.73||
-FFTT|Masonglory Limited|-34.49|0.282|4095266|1.17||
-RNAZ|TransCode Therapeutics, Inc.|-34.39|0.82|973573||b|
-DXST|Decent Holding Inc.|-33.69|0.67|148135|1.9||
-ZDGE|Zedge, Inc.|-32.56|2.03|483813|31.51||
-JUNS|Jupiter Neurosciences, Inc.|-32.50|2.16|7979297|2.85||
-HEPS|D-Market Elektronik Hizmetler ve Ticaret A.S.|-31.74|1.645|8354366|705.14||
-AZI|Autozi Internet Technology (Global) Ltd.|-29.85|2.82|1618141|3.74||
-SXTP|60 Degrees Pharmaceuticals, Inc.|-29.09|1.17|379015|0.75|b|
-VKTX|Viking Therapeutics, Inc.|-27.72|28.03|18281011||b|
-ESLA|Estrella Immunopharma, Inc.|-27.43|0.471|243067|20.71|b|
-GSHR|Gesher Acquisition Corp. II|-27.00|10.95|1210535|223.97||
-RPGL|Republic Power Group Limited|-26.85|29.8|12397|217.42||
-YAAS|Youxin Technology Ltd|-26.83|3.3|232316|||
-CVRX|CVRx, Inc.|-26.82|0.447|272006|12.73|b|
-ADGM|Adagio Medical Holdings, Inc|-26.19|1.24|166926|1.22|b|`);
+/* 급상승: 2026-12-22 정규장 마감(close.json). 형식: 티커|이름|등락%|종가|거래량|시총(백만 달러)|b=바이오 */
+const MVU=parseMV(`HAIN|The Hain Celestial Group, Inc.|64.66|0.112|455499329|10.28||
+DPU|Nexpu Ltd.|55.12|45.0|25952|2.71||
+VBIO|Valion Bio, Inc.|53.45|2.225|42219412|1.28|b|
+FLD|Fold Holdings, Inc.|51.24|0.262|72313718|14.43||
+CELU|Celularity Inc.|46.32|0.739|7434915|23.98|b|
+DFSC|DEFSEC Technologies Inc.|38.91|8.55|275971|4.41||
+AIMD|Ainos, Inc.|35.40|0.794|28340664|6.0||
+KLXE|KLX Energy Services Holdings, Inc.|35.29|1.15|8124023|121.57||
+BDRX|Biodexa Pharmaceuticals Plc|33.48|3.11|1091513|1.63|b|
+JUNS|Jupiter Neurosciences, Inc.|31.63|2.83|40673360||b|
+NCI|Neo-Concept International Group Holdings Limited|31.15|4.74|334156|5.03||
+NAMI|Jinxin Technology Holding Company|30.61|0.979|44014482|||
+ETS|Elite Express Holding Inc.|29.29|3.62|68051|176.35||
+SNES|SenesTech, Inc.|27.38|0.75|246401|5.12||
+VCIG|VCI Global Limited|27.27|2.1|84609|1.12||
+MDXH|MDxHealth SA|22.81|2.1|214915|10.02||
+ENSC|Ensysce Biosciences, Inc.|21.17|0.4253|6520455|8.27|b|
+AREC|American Resources Corporation|20.00|1.56|2911429|166.92||
+LIQT|LiqTech International, Inc.|19.86|0.268|454989|8.83||
+RENT|Rent the Runway, Inc.|19.83|1.39|614985|52.87||`);
+/* 급하락: 2026-12-22 정규장 마감(close.json). 형식은 급상승과 같습니다. */
+const MVD=parseMV(`OMSW|Ohmyswift Limited|-72.60|0.0603|180154682|||
+HCAI|Huachen AI Parking Management Technology Holding Co., Ltd|-56.81|0.0298|96297548|0.01||
+TROO|TROOPS, Inc.|-50.63|0.351|13427532|42.91||
+SXTP|60 Degrees Pharmaceuticals, Inc.|-49.61|0.62|1374293|0.4|b|
+FBLG|FibroBiologics, Inc.|-39.45|0.0244|118120891|0.22|b|
+MEDS|DataMEDS AI, Inc.|-37.49|0.596|5074577|3.41|b|
+CSTE|Caesarstone Ltd.|-37.22|0.0656|12069650|2.27||
+VRAX|Virax Biolabs Group Limited|-34.09|0.363|2937852|0.49|b|
+UZX|Linkage Global Inc|-32.20|2.0|379745|7.12||
+IPDN|Professional Diversity Network, Inc.|-32.08|0.72|324132|1.0||
+MTC|MMTec, Inc.|-30.98|2.83|51535|281.83||
+DTSS|Datasea Intelligent Technology |-30.97|0.7731|198048|12.94||
+XHG|XChange TEC.INC|-30.00|0.143|3458218|7.36||
+NCPL|Netcapital Inc.|-29.94|0.281|2104167|2.21||
+RETO|ReTo Eco-Solutions, Inc.|-27.33|4.84|240278|||
+LIS|LIS Technologies Inc.|-26.91|8.04|724533|601.48||
+KITT|Nauticus Robotics, Inc.|-26.90|0.731|668215|1.93||
+BIOA|BioAge Labs, Inc.|-26.75|4.93|5666428|226.58|b|
+CURX|Curanex Pharmaceuticals Inc|-26.40|3.76|48754|5.9|b|
+RUBI|Rubico Inc.|-26.07|1.205|7168048|||`);
 const MV=new Map(MVU.concat(MVD).map(m=>[m.t,m]));
 const known=m=>m.cap!=null;
 const inRange=m=>known(m)&&(m.cap<100||(m.bio&&m.cap<1000));
@@ -3517,192 +3514,170 @@ const fv=v=>v>=1e6?(v/1e6).toFixed(1)+"M":v>=1e3?Math.round(v/1e3)+"K":String(v)
 const turn=m=>known(m)?m.price*m.vol/(m.cap*1e6):null;
 /* 급등락 종목별 확인된 사실. 원인을 찾지 못한 종목은 찾지 못했다고 적음 */
 const MI={
-"DOGZ": {
-"why": [
-"12/21 정규장 상승(+109.0%) 원인은 확인하지 못했습니다."
-]
+"HAIN": {
+"why": ["12/22 정규장 상승(+64.7%) 원인은 확인하지 못했습니다. 아래는 원인으로 확인되지 않은 참고 정보입니다.", "업계지 기사(10/19 게재): 10/15 블룸버그가 챕터 11(파산 보호) 신청을 검토 중이라고 보도했고, 당일 주가는 시가 0.53달러에서 0.28달러로 -51% 마감했습니다. 회사는 전략·재무 옵션을 계속 평가 중이라고 밝혔습니다. 같은 기사에 따르면 2026 회계연도(6월 마감) 순손실은 3억 500만 달러였고, 국제 사업을 Aurelius에 매각하기로 합의했습니다(순수익 3억 500만~3억 1,000만 달러 예상)."],
+"warn": "주가가 0.112달러로 극히 낮고 파산 검토 보도가 있었던 종목이라 변동이 매우 큽니다."
 },
-"CSBR": {
-"why": ["12/21 보도자료: 자회사 Corellia AI가 혈액암의 새로운 표적을 겨냥한 전임상 항체-약물 접합체(ADC)를 Ipsen에 독점 글로벌 라이선스로 넘기는 계약을 발표했습니다. 총액은 최대 8억 8천만 달러이고 한 자릿수 비율의 판매 로열티가 별도입니다. 확인한 기사에는 선급금 규모가 공개되지 않았습니다.", "12/21 정규장은 +92.9%로 마감했습니다. 시총은 출처별 수치가 크게 달라 미확인으로 두었습니다."],
-"warn": "최대 금액은 마일스톤을 모두 달성했을 때의 총액이며 확정 수령액이 아닙니다."
-},
-"DGNX": {
-"why": ["12/21 정규장 상승(+74.9%) 원인은 확인하지 못했습니다. 아래는 원인으로 확인되지 않은 참고 정보입니다.", "12/10 보도자료: Diginex 보통주 10주가 1주로 합쳐지는 병합이 12/14부터 조정 가격으로 거래됐습니다."]
-},
-"VRAX": {
-"why": [
-"12/21 정규장 상승(+60.6%) 원인은 확인하지 못했습니다."
-]
-},
-"AMOD": {
-"why": ["12/21 정규장 상승(+55.3%) 직접 원인은 확인하지 못했습니다. 참고로 요약 사이트의 12/20 8-K 정리에는 투자자들이 워런트 51,621,560개를 행사했다는 내용이 있으나, 행사가와 현재 주가의 차이가 커 SEC 원문으로 확인하지 못했습니다."]
-},
-"LXEH": {
-"why": [
-"12/21 정규장 상승(+53.1%) 원인은 확인하지 못했습니다."
-]
-},
-"CSAI": {
-"why": [
-"12/21 정규장 상승(+52.1%) 원인은 확인하지 못했습니다."
-]
-},
-"MODD": {
-"why": [
-"12/21 정규장 상승(+52.0%) 원인은 확인하지 못했습니다."
-]
-},
-"MEGL": {
-"why": [
-"12/21 정규장 상승(+47.5%) 원인은 확인하지 못했습니다."
-]
-},
-"EUDA": {
-"why": [
-"12/21 정규장 상승(+46.3%) 원인은 확인하지 못했습니다."
-]
-},
+
 "DPU": {
-"why": [
-"12/21 정규장 상승(+44.5%) 원인은 확인하지 못했습니다."
-]
+"why": ["12/22 정규장 상승(+55.1%) 원인은 확인하지 못했습니다."]
 },
-"ATPC": {
-"why": [
-"12/21 정규장 상승(+42.1%) 원인은 확인하지 못했습니다."
-]
+
+"VBIO": {
+"why": ["12/22 정규장 상승(+53.5%) 원인은 확인하지 못했습니다. 아래는 원인으로 확인되지 않은 참고 정보입니다.", "12/17 보도자료: 위탁개발생산(CDMO) 사업에서 철수하고 순수 바이오의약품 회사로 전환하는 중이며, 연간 운영비를 약 50%(약 2,000만 달러) 줄일 것으로 예상한다고 밝혔습니다. 임시 CFO로 Eric Sherb를 선임했습니다. 10월에 시작한 ATM(시장가 분할 매도)으로 약 90만 달러를 조달했고, 11/30 1대4 주식병합이 시행됐으며 공개 유통주식은 약 579,905주였다고 합니다."],
+"warn": "유통주식이 매우 적어 하루 변동이 극심하고, ATM 증자 이력이 있어 추가 희석이 가능합니다."
 },
-"XRX": {
-"why": ["12/21 정규장 상승(+40.7%) 원인은 확인하지 못했습니다. 같은 날 로펌의 투자자 소송 안내 보도자료가 나왔으나 상승 원인으로 확인된 것은 아닙니다."]
+
+"FLD": {
+"why": ["12/22 정규장 상승(+51.2%) 원인은 확인하지 못했습니다."]
 },
-"OXBR": {
-"why": [
-"12/21 정규장 상승(+38.1%) 원인은 확인하지 못했습니다."
-]
+
+"CELU": {
+"why": ["12/22 정규장 상승(+46.3%) 원인은 확인하지 못했습니다."]
 },
-"KITT": {
-"why": [
-"12/21 정규장 상승(+36.1%) 원인은 확인하지 못했습니다."
-]
+
+"DFSC": {
+"why": ["12/22 정규장 상승(+38.9%) 원인은 확인하지 못했습니다."]
 },
-"INVZ": {
-"why": [
-"12/21 정규장 상승(+35.2%) 원인은 확인하지 못했습니다."
-]
+
+"AIMD": {
+"why": ["12/22 정규장 상승(+35.4%) 원인은 확인하지 못했습니다."]
 },
-"WTF": {
-"why": [
-"12/21 정규장 상승(+35.1%) 원인은 확인하지 못했습니다."
-]
+
+"KLXE": {
+"why": ["12/22 정규장 상승(+35.3%) 원인은 확인하지 못했습니다."]
 },
-"CURX": {
-"why": [
-"12/21 정규장 상승(+34.8%) 원인은 확인하지 못했습니다."
-]
+
+"BDRX": {
+"why": ["12/22 정규장 상승(+33.5%) 원인은 확인하지 못했습니다."]
 },
-"BUUU": {
-"why": [
-"12/21 정규장 상승(+34.8%) 원인은 확인하지 못했습니다."
-]
+
+"JUNS": {
+"why": ["12/22 정규장 상승(+31.6%) 원인은 확인하지 못했습니다. 직전 거래일(12/21)에는 -32.5%였습니다. 아래는 원인으로 확인되지 않은 참고 정보입니다.", "12/18 보도자료: 비상장사 Vibes Therapeutics를 전액 주식 교환으로 인수 완료했고, 8,000만 달러 규모 사모(비의결권 전환우선주 240만 주, 12/21 종결 예정)를 발표했습니다. 우선주는 주주 승인 등을 거쳐 보통주로 전환됩니다. 회사 설명으로 전환 후 지분은 기존 Jupiter 주주 약 2.69%, 옛 Vibes 주주 약 35.77%, 사모 투자자 약 61.54%입니다. 주당 가격과 워런트는 해당 자료에 없었습니다."],
+"warn": "전환 후 기존 주주 지분이 약 2.69%로 줄어드는 구조라 희석이 매우 큽니다. 시총은 병합·전환 전 야후 값이 출처별로 달라 미확인으로 두었습니다."
 },
-"GRSD": {
-"why": [
-"12/21 정규장 상승(+34.7%) 원인은 확인하지 못했습니다."
-]
+
+"NCI": {
+"why": ["12/22 정규장 상승(+31.1%) 원인은 확인하지 못했습니다."]
 },
-"CRIS": {
-"why": ["12/21 보도자료: 12/18 나스닥 청문위원회가 상장폐지를 결정했고 12/22 장 시작부터 거래가 정지됩니다. 11/02 최저가 1달러 요건 미달 통보 뒤 1대12 주식병합을 했지만, 향후 12개월간 요건을 지킬 근거가 부족하다고 판단했습니다. 회사는 매각·합병·자산 처분·자금 조달·구조조정 등 전략적 대안 검토를 시작했습니다."],
-"warn": "12/22부터 나스닥 거래가 정지됩니다."
+
+"NAMI": {
+"why": ["12/22 정규장 상승(+30.6%) 원인은 확인하지 못했습니다. 시총은 출처별 수치가 크게 달라 미확인으로 두었습니다."]
 },
+
+"ETS": {
+"why": ["12/22 정규장 상승(+29.3%) 원인은 확인하지 못했습니다."]
+},
+
+"SNES": {
+"why": ["12/22 정규장 상승(+27.4%) 원인은 확인하지 못했습니다."]
+},
+
+"VCIG": {
+"why": ["12/22 정규장 상승(+27.3%) 원인은 확인하지 못했습니다."]
+},
+
+"MDXH": {
+"why": ["12/22 정규장 상승(+22.8%) 원인은 확인하지 못했습니다."]
+},
+
+"ENSC": {
+"why": ["12/22 정규장 상승(+21.2%) 원인은 확인하지 못했습니다."]
+},
+
+"AREC": {
+"why": ["12/22 정규장 상승(+20.0%) 원인은 확인하지 못했습니다."]
+},
+
+"LIQT": {
+"why": ["12/22 정규장 상승(+19.9%) 원인은 확인하지 못했습니다."]
+},
+
+"RENT": {
+"why": ["12/22 정규장 상승(+19.8%) 원인은 확인하지 못했습니다."]
+},
+
 "OMSW": {
-"why": ["12/21 보도자료: 약 800만 달러 규모 등록직접공모를 발표했습니다. 주당 0.50달러에 15,999,996주(또는 선납워런트)를 팔고, 행사가 1.10달러 워런트 15,999,996개를 함께 줍니다. 12/22 종결 예정이며 종결 뒤 30일 안에 같은 조건으로 추가 매수할 권리가 있습니다.", "12/21 종가 0.219달러는 공모가 0.50달러보다 낮습니다."],
+"why": ["12/22 정규장 하락(-72.6%) 직접 원인은 확인하지 못했습니다. 12/21 보도자료로 알린 약 800만 달러 등록직접공모(주당 0.50달러에 15,999,996주 또는 선납워런트, 행사가 1.10달러 워런트 동반)가 12/22 종결됐다는 보도(Kalkine 제목)가 있습니다.", "12/22 종가 0.0603달러는 공모가 0.50달러보다 크게 낮습니다. 시총은 야후 값(약 12만 달러)이 신주 발행 전후 주식 수와 맞지 않아 미확인으로 처리했습니다."],
 "warn": "신주와 워런트 발행으로 주식 수가 크게 늘어 희석 부담이 큽니다."
 },
+
 "HCAI": {
-"why": [
-"12/21 정규장 하락(-56.7%) 원인은 확인하지 못했습니다."
-]
+"why": ["12/22 정규장 하락(-56.8%) 원인은 확인하지 못했습니다."]
 },
-"SVAQ": {
-"why": [
-"12/21 정규장 하락(-35.8%) 원인은 확인하지 못했습니다."
-]
+
+"TROO": {
+"why": ["12/22 정규장 하락(-50.6%) 원인은 확인하지 못했습니다."]
 },
-"EJH": {
-"why": [
-"12/21 정규장 하락(-35.0%) 원인은 확인하지 못했습니다."
-]
-},
-"FFTT": {
-"why": [
-"12/21 정규장 하락(-34.5%) 원인은 확인하지 못했습니다."
-]
-},
-"RNAZ": {
-"why": [
-"12/21 정규장 하락(-34.4%) 원인은 확인하지 못했습니다."
-]
-},
-"DXST": {
-"why": [
-"12/21 정규장 하락(-33.7%) 원인은 확인하지 못했습니다."
-]
-},
-"ZDGE": {
-"why": [
-"12/21 정규장 하락(-32.6%) 원인은 확인하지 못했습니다."
-]
-},
-"JUNS": {
-"why": [
-"12/21 정규장 하락(-32.5%) 원인은 확인하지 못했습니다."
-]
-},
-"HEPS": {
-"why": [
-"12/21 정규장 하락(-31.7%) 원인은 확인하지 못했습니다."
-]
-},
-"AZI": {
-"why": [
-"12/21 정규장 하락(-29.9%) 원인은 확인하지 못했습니다."
-]
-},
+
 "SXTP": {
-"why": [
-"12/21 정규장 하락(-29.1%) 원인은 확인하지 못했습니다."
-]
+"why": ["12/22 정규장 하락(-49.6%) 원인은 확인하지 못했습니다."]
 },
-"VKTX": {
-"why": ["12/21 기사(벤징가): AbbVie가 Guangdong Raynovent의 GLP-1/GIP 이중작용제 RAY1225를 도입한다고 발표했습니다. Viking의 VK2735와 같은 경로를 겨냥해 경쟁 부담이 커졌고, 12월 초 거론된 AbbVie의 인수 검토 가능성이 약해졌다는 해석이 나왔습니다. 계약은 선급금 1.5억 달러, 최대 20억 5천만 달러의 마일스톤, 판매 로열티이며 중국 본토·홍콩·마카오·대만은 제외입니다.", "12/21 정규장은 -27.7%로 마감했습니다. 인수 검토 보도는 확정된 거래가 아닙니다."]
+
+"FBLG": {
+"why": ["12/22 정규장 하락(-39.5%) 원인은 확인하지 못했습니다. 아래는 원인으로 확인되지 않은 참고 정보입니다.", "12/18 기사(Finviz): 지난 6일 동안 자금을 조달했다고 알렸으며, 확인한 페이지 요약에는 190만 달러로 나옵니다. 다만 기사 제목 표기는 19로 보여 금액은 재확인이 필요합니다. 투자 조건과 발행 주식 수는 공개되지 않았고, 당뇨발 궤양 임상의 중간 결과를 앞두고 있다고 하나 시점은 밝히지 않았습니다."],
+"warn": "주가가 0.0244달러까지 내려 추가 자금 조달과 희석 가능성이 큽니다."
 },
-"ESLA": {
-"why": [
-"12/21 정규장 하락(-27.4%) 원인은 확인하지 못했습니다."
-]
+
+"MEDS": {
+"why": ["12/22 정규장 하락(-37.5%) 원인은 확인하지 못했습니다."]
 },
-"GSHR": {
-"why": [
-"12/21 정규장 하락(-27.0%) 원인은 확인하지 못했습니다."
-]
+
+"CSTE": {
+"why": ["12/22 정규장 하락(-37.2%)의 직접 원인은 확인하지 못했습니다. 관련 공시: 12/17 공시에서 12/16자 나스닥 상장폐지 결정서를 받았다고 밝혔습니다. 사유는 챕터 11 신청과 기존 주주 잔여지분에 대한 우려 등이며, 12/23 장 시작부터 나스닥 거래가 정지됩니다.", "회사는 이의 제기를 하지 않을 계획이고, 보통주는 장외(OTC) 호가가 형성될 것으로 예상하지만 보장은 없다고 밝혔습니다."],
+"warn": "12/23부터 나스닥 거래가 정지됩니다. 기존 주주의 회수액은 적거나 없을 수 있다고 회사가 밝혔습니다."
 },
-"RPGL": {
-"why": [
-"12/21 정규장 하락(-26.9%) 원인은 확인하지 못했습니다."
-]
+
+"VRAX": {
+"why": ["12/22 정규장 하락(-34.1%) 원인은 확인하지 못했습니다."]
 },
-"YAAS": {
-"why": [
-"12/21 정규장 하락(-26.8%) 원인은 확인하지 못했습니다."
-]
+
+"UZX": {
+"why": ["12/22 정규장 하락(-32.2%) 원인은 확인하지 못했습니다."]
 },
-"CVRX": {
-"why": [
-"12/21 정규장 하락(-26.8%) 원인은 확인하지 못했습니다."
-]
+
+"IPDN": {
+"why": ["12/22 정규장 하락(-32.1%) 원인은 확인하지 못했습니다."]
 },
-"ADGM": {
-"why": ["12/21 정규장 하락(-26.2%) 직접 원인은 확인하지 못했습니다. 참고로 요약 사이트의 12/21 8-K 정리에는 계약 위반 이후 13% 선순위 담보 전환사채의 전환가가 12/21~2027/03/31 동안 최근 5일 최저 가중평균가의 85%로 낮아진다는 내용이 있습니다(원문 미확인)."]
+
+"MTC": {
+"why": ["12/22 정규장 하락(-31.0%) 원인은 확인하지 못했습니다."]
+},
+
+"DTSS": {
+"why": ["12/22 정규장 하락(-31.0%) 원인은 확인하지 못했습니다."]
+},
+
+"XHG": {
+"why": ["12/22 정규장 하락(-30.0%) 원인은 확인하지 못했습니다."]
+},
+
+"NCPL": {
+"why": ["12/22 정규장 하락(-29.9%) 원인은 확인하지 못했습니다."]
+},
+
+"RETO": {
+"why": ["12/22 정규장 하락(-27.3%) 원인은 확인하지 못했습니다. 시총은 야후 값이 주식 수와 맞지 않아 보여 미확인으로 두었습니다."]
+},
+
+"LIS": {
+"why": ["12/22 정규장 하락(-26.9%) 원인은 확인하지 못했습니다."]
+},
+
+"KITT": {
+"why": ["12/22 정규장 하락(-26.9%) 원인은 확인하지 못했습니다."]
+},
+
+"BIOA": {
+"why": ["12/22 정규장 하락(-26.8%) 원인은 확인하지 못했습니다."]
+},
+
+"CURX": {
+"why": ["12/22 정규장 하락(-26.4%) 원인은 확인하지 못했습니다."]
+},
+
+"RUBI": {
+"why": ["12/22 정규장 하락(-26.1%) 원인은 확인하지 못했습니다. 시총은 야후 값이 주식 수와 맞지 않아 보여 미확인으로 두었습니다."]
 }
 };
 const mvCard=(m)=>{const i=MI[m.t]||{},d=i.day,tn=turn(m),ok=inRange(m),up=m.pct>0;
@@ -3746,7 +3721,7 @@ const mvList=dir=>{const L=(dir>0?MVU:MVD).slice().sort((a,b)=>dir*(b.pct-a.pct)
 function viewMov(dir){
   const all=dir>0?MVU:MVD,arr=mvList(dir),ok=all.filter(inRange).length,unk=all.filter(m=>!known(m)).length;
   const seg=`<div class="seg" role="group" aria-label="범위"><button data-all="ok" aria-pressed="${mvMode==="ok"}">조건 충족 ${ok}</button>${unk?`<button data-all="unk" aria-pressed="${mvMode==="unk"}">시총 미확인 ${unk}</button>`:""}<button data-all="all" aria-pressed="${mvMode==="all"}">전체 ${all.length}</button></div>`;
-  const sub=dir>0?`2026-12-18 마감 기준 · 갱신 2026-12-19 07:30 KST 상승률 상위 20개입니다. 등락률은 야후 파이낸스 기반 마감 자료이며 다른 출처와 일일이 맞춰 보지는 못했습니다. 뉴욕증권거래소 등 나스닥 외 상장으로 확인된 종목(LVWR·WOLF·SKIL·MEI 등)과 병합 착시 종목(NXTC)은 제외했습니다.`:`2026-12-18 마감 기준 · 갱신 2026-12-19 07:30 KST 하락률 상위 20개입니다.`;
+  const sub=dir>0?`2026-12-22 마감 기준 · 갱신 2026-12-23 07:35 KST 상승률 상위 20개입니다. 등락률은 야후 파이낸스 기반 마감 자료이며 다른 출처와 일일이 맞춰 보지는 못했습니다. 뉴욕증권거래소·NYSE 아메리칸 등 나스닥 외 상장으로 확인된 종목(CPHI·SIF·SOC·UAMY·DAVA·ARMP·AOMC·LVWR·DDC)은 제외했습니다. 시총이 출처별로 달리 나오거나 주식 수와 맞지 않는 종목(JUNS·NAMI·OMSW·RETO·RUBI)은 시총 미확인으로 처리했습니다.`:`2026-12-22 마감 기준 · 갱신 2026-12-23 07:35 KST 하락률 상위 20개입니다.`;
   return `<section class="hero"><h1>${dir>0?"상승률 상위 20 <br>소형주":"하락률 상위 20 <br> 소형주"}</h1><p>${sub}</p></section><div class="card">${arr.length?arr.map((m,i)=>mvRow(m,i)).join(""):`<div class="empty">표시할 종목이 없습니다.</div>`}</div><p class="note">조건: 시총 1억 달러 미만, 바이오는 10억 달러 미만. 시총은 사이트 표시값이고 *는 오래됐거나 부정확한 값입니다. 시총을 확인하지 못한 종목은 조건 충족 여부를 모르므로 따로 모았습니다. 회전은 거래대금÷시총입니다. 순위는 상위 20개까지만 표시합니다.</p>`}
 
 const RK=/*__RK__*/{vol:[],val:[],risk:[]};
@@ -3759,7 +3734,7 @@ function viewRank(key){const L=RK[key]||[];const nm=key==="vol"?"거래량":"거
 const RKC={"상폐확정":"s0","파산":"s0","상장요건미달":"s1","계속기업의문":"s1","희석":"s2"};
 function viewRisk(dil){const L=(RK.risk||[]).filter(r=>dil?r.c==="희석":r.c!=="희석");
  const cats=[...new Set(L.map(r=>r.c))];
- return `<section class="hero"><h1>${dil?"주식 희석 위험이 큰<br>종목":"상장폐지·퇴출 위험<br> 종목"}</h1><p>${dil?"공모·ATM·전환사채·워런트·반복 주식병합으로 주식 수가 늘어나는 종목입니다.":"상장폐지 결정, 요건 미달 통지, 파산보호, 계속기업 의문이 공시된 종목입니다."} 11월 15일~12월 6일 확인분 ${L.length}건.</p></section>${cats.map(c=>`<div class="card"><div class="group"><span>${esc(c)}</span><span>${L.filter(r=>r.c===c).length}</span></div>${L.filter(r=>r.c===c).map((r,i)=>`<div class="row rr"${r.t?` data-go="${esc(r.t)}" tabindex="0" role="link"`:""}><span class="rk num">${i+1}</span>${av({t:r.t||"?"})}<span class="nm"><b>${esc(r.t||"티커 미확인")} <span class="z" style="font-weight:500;font-size:13px">${esc(r.n||"")}</span></b><small>${esc(r.c||"")} · ${esc(r.d||"날짜 미확인")}</small></span><span class="rt num"><b>위험 ${esc(r.lv||"")}</b></span><span class="rd">${esc(r.s)}${r.u?` <a href="${esc(r.u)}" target="_blank" rel="noopener">원문</a>`:""}</span></div>`).join("")}</div>`).join("")||`<div class="card"><div class="empty">확인된 자료가 없습니다.</div></div>`}<p class="note">공시·보도자료에서 확인한 사실만 옮겼고, 위험도는 수집 당시 판단입니다. 목록에 없다고 안전하다는 뜻은 아닙니다. 투자 판단의 근거로 단독 사용하지 마세요.</p>`}
+ return `<section class="hero"><h1>${dil?"주식 희석 위험이 큰<br>종목":"상장폐지·퇴출 위험<br> 종목"}</h1><p>${dil?"공모·ATM·전환사채·워런트·반복 주식병합으로 주식 수가 늘어나는 종목입니다.":"상장폐지 결정, 요건 미달 통지, 파산보호, 계속기업 의문이 공시된 종목입니다."} 11월 15일~12월 22일 확인분 ${L.length}건.</p></section>${cats.map(c=>`<div class="card"><div class="group"><span>${esc(c)}</span><span>${L.filter(r=>r.c===c).length}</span></div>${L.filter(r=>r.c===c).map((r,i)=>`<div class="row rr"${r.t?` data-go="${esc(r.t)}" tabindex="0" role="link"`:""}><span class="rk num">${i+1}</span>${av({t:r.t||"?"})}<span class="nm"><b>${esc(r.t||"티커 미확인")} <span class="z" style="font-weight:500;font-size:13px">${esc(r.n||"")}</span></b><small>${esc(r.c||"")} · ${esc(r.d||"날짜 미확인")}</small></span><span class="rt num"><b>위험 ${esc(r.lv||"")}</b></span><span class="rd">${esc(r.s)}${r.u?` <a href="${esc(r.u)}" target="_blank" rel="noopener">원문</a>`:""}</span></div>`).join("")}</div>`).join("")||`<div class="card"><div class="empty">확인된 자료가 없습니다.</div></div>`}<p class="note">공시·보도자료에서 확인한 사실만 옮겼고, 위험도는 수집 당시 판단입니다. 목록에 없다고 안전하다는 뜻은 아닙니다. 투자 판단의 근거로 단독 사용하지 마세요.</p>`}
 const firstOf=tab=>(tab==="vol"||tab==="val")?(RK[tab][0]||{}).t:tab==="acc"?(ordered(S,s=>s.a.score,1)[0]||{}).t:(mvList(tab==="up"?1:-1)[0]||{}).t;
 
 
@@ -3782,7 +3757,7 @@ function viewNews(){
   if(newsSub==="eval")body=order.map(t=>nCard(t)).join("")+`<p class="note">LINK, MBRX, CODX는 희석 주식까지 반영한 시총과 대조해 따로 평가했습니다. 순위와 등급은 공식이 아니라 Claude의 판단입니다.</p>`;
   else{const L=srt(newsSub==="7"?NEWS7:NEWS24);
     body=L.length?`<div class="card">${L.map((n,i)=>newsCard(n,i)).join("")}</div>`:`<div class="card empty">해당 기간에 확인된 호재가 없습니다.</div>`;
-    body+=`<p class="note">${newsSub==="7"?"2026-11-30(월)부터 12-04(금) 장 마감까지 발표된 소식입니다.":"주말이라 12-04(금) 장 마감 이후부터 현재까지 발표된 소식을 담았습니다."} 등급은 회사 규모에 견준 Claude의 판단이며(예: 시총 대비 계약 규모, 인수 프리미엄, 희석 위험), 통계로 검증한 값이 아닙니다. 원문을 읽고 판단했으나 다른 출처로 모두 교차 확인하지는 못했습니다.</p>`}
+    body+=`<p class="note">${newsSub==="7"?"2026-12-16(수)부터 12-22(화) 장 마감까지 발표된 소식입니다.":"12-22(화) 개장 이후부터 현재까지(24시간 안에) 발표된 소식을 담았습니다."} 등급은 회사 규모에 견준 Claude의 판단이며(예: 시총 대비 계약 규모, 인수 프리미엄, 희석 위험), 통계로 검증한 값이 아닙니다. 원문을 읽고 판단했으나 다른 출처로 모두 교차 확인하지는 못했습니다.</p>`}
   return `<section class="hero"><h1>호재 평가</h1><p>시총 1억 달러 미만(바이오 10억 달러 미만) 나스닥 종목의 공시·보도자료를 회사 규모에 견주어 평가했습니다.</p></section>${seg}${body}`;
 }
 let newsSub="24";
@@ -3839,7 +3814,7 @@ function viewDash(){
   const N=7,mv=d=>mvList(d).slice(0,N).map((m,i)=>mvRow(m,i)).join("");
   const rk=k=>(RK[k]||[]).slice(0,N).map((r,i)=>rkRow(r,i,k)).join("");
   const rs=dil=>(RK.risk||[]).filter(r=>dil?r.c==="희석":r.c!=="희석").slice(0,N).map((r,i)=>`<${r.t?`button data-go="${esc(r.t)}"`:'div'} class="row${r.t===selNow?" sel":""}"><span class="rk num">${i+1}</span>${av({t:r.t||"?"})}<span class="nm"><b>${esc(r.t||"티커 미확인")} <span class="z" style="font-weight:500;font-size:13px">${esc(r.n||"")}</span></b><small>${esc(r.c||"")}${r.d?" · "+esc(r.d):""}</small></span><span class="rt num"><b>위험 ${esc(r.lv||"")}</b></span></${r.t?"button":"div"}>`).join("");
-  return `<div class="dsub"><i></i><span><b>나스닥 소형주</b> · 2026-12-18 마감 기준 · 갱신 2026-12-19 07:30 KST · 시총 1억 달러 미만(바이오 10억 달러 미만)</span></div><div class="dg">${dPanel("급상승","up",mv(1),"var(--up)")}${dPanel("급하락","down",mv(-1),"var(--down)")}${dPanel("거래량","vol",rk("vol"),"var(--fg)")}${dPanel("거래대금","val",rk("val"),"var(--fg)")}${dPanel("상폐·위험","risk",rs(0),"var(--warn)")}${dPanel("희석 위험","dil",rs(1),"var(--warn)")}</div>`;
+  return `<div class="dsub"><i></i><span><b>나스닥 소형주</b> · 2026-12-22 마감 기준 · 갱신 2026-12-23 07:35 KST · 시총 1억 달러 미만(바이오 10억 달러 미만)</span></div><div class="dg">${dPanel("급상승","up",mv(1),"var(--up)")}${dPanel("급하락","down",mv(-1),"var(--down)")}${dPanel("거래량","vol",rk("vol"),"var(--fg)")}${dPanel("거래대금","val",rk("val"),"var(--fg)")}${dPanel("상폐·위험","risk",rs(0),"var(--warn)")}${dPanel("희석 위험","dil",rs(1),"var(--warn)")}</div>`;
 }
 function route(){
   const wideD=innerWidth>=1100,h=location.hash.slice(1)||(wideD?"mk":"up"),isDet=h.startsWith("s-");
