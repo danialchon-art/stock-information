@@ -54,8 +54,8 @@ function oldEnrich(x){if(x.aid||x.str||/^(SEC|거래)/.test(x.kind||""))return x
 function allnList(t){if(!ALLN||!ALLN.items)return[];const nm=allNames(),pick=t?[[t,ALLN.items[t]]]:Object.entries(ALLN.items),o=[];
   pick.forEach(([k,v])=>{if(!v)return;(v.n||[]).forEach(n=>{if(isN(n[1])||!relT(k,n[1]))return;const a=AA[n[1]];o.push({t:k,name:nm.get(k)||"",d:anD(n[0]),ts:n[0],kind:"기사 · "+(n[2]||"")+atr(n[1]),title:trT(n[1]),sum:"",tone:a?a[0]:aT(n[1]),str:a?a[1]:0,why:a?a[2]:"",aid:a?k+"-"+hid(n[1]):"",url:n[3]})});(v.f||[]).forEach(f=>o.push({t:k,name:nm.get(k)||"",d:anD(f[0]),ts:f[0],kind:"SEC 공시",title:FKO2(f[1]),sum:FSUM[f[2]]||f[2],...filJ(f[1]),aid:"F"+hid(f[3]),url:f[3]}))});
   if(FAST){(FAST.news||[]).forEach(n=>{if(t&&n[1]!==t)return;if(isN(n[2]))return;if(ALLN&&ALLN.items&&((ALLN.items[n[1]]||{}).n||[]).some(z=>z[1]===n[2]))return;o.push({t:n[1],name:nm.get(n[1])||"",d:anD(n[0]),ts:n[0],kind:"보도자료 · "+n[3]+atr(n[2]),title:trT(n[2]),sum:AA[n[2]]?"":autoA(n[2])[2],tone:(AA[n[2]]||autoA(n[2]))[0],str:AA[n[2]]?AA[n[2]][1]:autoA(n[2])[1],why:AA[n[2]]?AA[n[2]][2]:autoA(n[2])[2],aid:AA[n[2]]?n[1]+"-"+hid(n[2]):"",url:n[4]})});(FAST.halts||[]).forEach(h=>{if(t&&h[2]!==t)return;if(h[5])return;o.push({t:h[2],name:nm.get(h[2])||"",d:anD(hD(h[0])),ts:hD(h[0])+"T"+(h[1]||"").slice(0,5),kind:"거래정지",title:"나스닥 거래정지 중 · "+(HRS[h[4]]||"사유코드 "+h[4])+" ("+h[4]+")",sum:"정지 시작 "+h[0]+" "+(h[1]||"").slice(0,8)+" ET · 재개 일정 미정",tone:"악재",str:3,why:"나스닥이 거래를 일시 정지시켰습니다. 사유 코드에 따라 의미가 다르며(추가 정보 요청·공시 대기·규정 위반 등) 재개 후 변동성이 큽니다. 재개 일정이 정해지지 않은 경우 유동성 위험이 큽니다.",aid:"H"+hid(h[2]+h[0]),url:""})})}
-  return o.sort((a,b)=>(b.ts||"").localeCompare(a.ts||""))}
-function allnCard(t){const L=allnList(t);if(!L.length)return"";return `<div class="card"><div class="group"><span>최근 기사·공시</span><span>${L.length}건</span></div>${L.slice(0,12).map(fRow).join("")}<p class="note">Yahoo Finance 기사·SEC 공시는 ${esc(ALLN.asof||"")} KST, 보도자료(스톡타이탄·PR Newswire)는 10분마다 수집합니다. "자동번역" 표시는 기계번역이라 어색할 수 있고, 나머지는 Claude가 번역했습니다.</p></div>`}
+  return o.filter(x=>dAgo(x.d)<=3).sort((a,b)=>(b.ts||"").localeCompare(a.ts||""))}
+function allnCard(t){const L=allnList(t);if(!L.length)return"";return `<div class="card"><div class="group"><span>최근 기사·공시</span><span>${L.length}건</span></div>${L.slice(0,12).map(fRow).join("")}<p class="note">Yahoo Finance 기사·SEC 공시는 ${esc(ALLN.asof||"")} KST, 보도자료(스톡타이탄·PR Newswire)는 1분마다 수집하며 3일이 지난 글은 지웁니다. "자동번역" 표시는 기계번역이라 어색할 수 있고, 나머지는 Claude가 번역했습니다.</p></div>`}
 
 const dots=(n)=>"●".repeat(n)+"○".repeat(5-n);
 function artBody(x){const lab=x.tone==="호재"?"호재 강도":x.tone==="악재"?"악재 강도":"영향도";
@@ -107,3 +107,50 @@ function intraCard(s){
     else body=`<div class="aqs"><b class="big">${x.sc}</b><span>점 / 100</span><span class="pill s${x.sc>=65?3:x.sc>=50?2:x.sc>=35?1:0}" style="margin:0">${x.lab}</span></div><ul class="why">${x.tags.map(([k,t])=>`<li><i style="background:${col[k]}"></i><span>${esc(t)}</span></li>`).join("")}</ul><p class="note" style="padding:0">${x.d} 5분봉 ${x.n}개 기준(마지막 봉 ${x.last.slice(0,2)}:${x.last.slice(2)} ET, 갱신 ${esc(INTRA.asof||"")} KST, 지연될 수 있음).</p>`}
   return `<div class="card"><div class="sec" style="padding-top:14px">분봉 차트 기준 상승 가능성</div>${body}${dd}<p class="note" style="padding:0;margin-top:8px">차트 모양만 점수로 바꾼 참고 지표입니다. 확률이 아니며 공시·희석·거래정지 같은 재료는 반영하지 않습니다. 분봉 점수는 과거 성과를 검증하지 못했습니다.</p></div>`;
 }
+
+// ---- 실시간 갱신·알림 ----
+let _pn=0;
+function pollLive(){_pn++;const j=u=>fetch(u+"?"+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null);
+  Promise.all([j("fast.json"),j("trx.json"),_pn%3===1?j("allnews.json"):null]).then(([f,x,a])=>{let c=0;
+    if(f&&f.asof&&(!FAST||FAST.asof!==f.asof)){FAST=f;c=1}
+    if(x&&Object.keys(x).length!==Object.keys(TRX).length){TRX=x;c=1}
+    if(a&&a.asof&&(!ALLN||ALLN.asof!==a.asof)){ALLN=a;c=1}
+    checkAlerts();
+    if(c&&!/^#(a-|e-|s-)/.test(location.hash)&&!document.hidden&&!document.activeElement.matches("input,select,textarea")){const y=window.scrollY;route();window.scrollTo(0,y)}}).catch(()=>{})}
+setInterval(pollLive,60000);setTimeout(pollLive,7000);
+const ALD={on:false,strong:true,minStr:3,bad:false,wl:true,wlG:true,wlB:true,wlN:false};
+let ALC=Object.assign({},ALD,(()=>{try{return JSON.parse(localStorage.getItem("alc"))||{}}catch(e){return{}}})());
+const alSave=()=>save("alc",ALC);
+let ALSEEN=new Set(load("alseen")),ALINIT=(()=>{try{return localStorage.getItem("alinit")==="1"}catch(e){return false}})(),ALN=0;
+const alId=x=>x.t+"|"+(x.url||hid((x.title||"")+(x.ts||"")));
+const NOTI=typeof Notification!=="undefined";
+function alToast(x){let box=document.getElementById("altoast");if(!box){box=document.createElement("div");box.id="altoast";document.body.appendChild(box)}
+  const d=document.createElement("a");d.className="alt "+toneCls(x.tone);d.href=x.aid?"#a-"+x.aid:"#s-"+x.t;
+  d.innerHTML=`<b>${esc(x.t)}</b> <span>${esc(x.tone)}${x.str?" "+"●".repeat(x.str):""}</span><div>${esc(x.title)}</div>`;
+  d.onclick=()=>d.remove();box.prepend(d);while(box.children.length>4)box.lastChild.remove();setTimeout(()=>d.remove(),12000)}
+function alNotify(x){alToast(x);
+  if(NOTI&&Notification.permission==="granted"){try{const n=new Notification(x.t+" · "+x.tone+(x.str?" "+"●".repeat(x.str)+"○".repeat(5-x.str):""),{body:x.title,tag:alId(x)});n.onclick=()=>{window.focus();location.hash=x.aid?"#a-"+x.aid:"#s-"+x.t;n.close()}}catch(e){}}}
+function checkAlerts(){if(!ALLN||!ALLN.items)return;let L;try{L=allnList()}catch(e){return}
+  const nw=L.filter(x=>!ALSEEN.has(alId(x)));
+  nw.forEach(x=>ALSEEN.add(alId(x)));if(nw.length)save("alseen",[...ALSEEN].slice(-6000));
+  if(!ALINIT){ALINIT=true;try{localStorage.setItem("alinit","1")}catch(e){}return}
+  if(!nw.length)return;
+  if(!ALC.on)return;
+  const hit=nw.filter(x=>{if(WL.includes(x.t)&&ALC.wl)return x.tone==="호재"?ALC.wlG:x.tone==="악재"?ALC.wlB:ALC.wlN;
+    if(ALC.strong&&x.tone==="호재"&&x.str>=ALC.minStr)return true;
+    if(ALC.bad&&x.tone==="악재"&&x.str>=ALC.minStr)return true;return false});
+  if(!hit.length)return;hit.slice(0,6).forEach(alNotify);
+  if(document.hidden){ALN+=hit.length;document.title="("+ALN+") STOCKRADAR"}}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&ALN){ALN=0;document.title="STOCKRADAR"}});
+function alCard(){const st=!NOTI?"이 브라우저는 시스템 알림을 지원하지 않아 화면 안 알림만 나옵니다.":Notification.permission==="denied"?"브라우저에서 알림이 차단돼 있어 화면 안 알림만 나옵니다. 주소창의 사이트 설정에서 허용해 주세요.":Notification.permission==="granted"?"시스템 알림이 허용돼 있습니다.":"알림을 켜면 브라우저가 허용 여부를 묻습니다.";
+  const ck=(k,l)=>`<label class="alo"><input type="checkbox" data-alk="${k}" ${ALC[k]?"checked":""}> ${l}</label>`;
+  const sel=`<select data-alm aria-label="최소 강도">${[3,4,5].map(n=>`<option value="${n}" ${ALC.minStr==n?"selected":""}>강도 ${n} 이상</option>`).join("")}</select>`;
+  return `<div class="card alc"><div class="group"><span>알림 설정</span><span>${ALC.on?"켜짐":"꺼짐"}</span></div><div class="alr"><button type="button" class="alb" data-al="toggle">${ALC.on?"알림 끄기":"알림 켜기"}</button><small class="z">${esc(st)}</small></div>
+  ${ALC.on?`${ck("wl","관심종목의 새 기사·공시")}<div class="alsub">${ck("wlG","호재")}${ck("wlB","악재")}${ck("wlN","중립·기타")}</div>${ck("strong","모든 종목의 강한 호재")}${ck("bad","모든 종목의 강한 악재")}<div class="alo">기준 ${sel}</div>`:""}
+  <p class="note" style="padding:0;margin-top:8px">이 페이지가 열려 있는 동안(다른 탭에 가 있어도) 1분마다 새 소식을 확인해 알려줍니다. 창이나 탭을 닫으면 알림이 오지 않습니다. 설정은 이 브라우저에만 저장됩니다. 제목 키워드로 자동 분류한 강도라 오분류가 있을 수 있습니다.</p></div>`}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-al]");if(!b)return;
+  if(ALC.on){ALC.on=false;alSave();route();return}
+  const go=()=>{ALC.on=true;alSave();route()};
+  if(NOTI&&Notification.permission==="default"){try{Notification.requestPermission().then(go,go)}catch(err){go()}}else go()});
+document.addEventListener("change",e=>{const t=e.target;if(!t||!t.dataset)return;
+  if(t.dataset.alk){ALC[t.dataset.alk]=t.checked;alSave();route()}else if(t.hasAttribute("data-alm")){ALC.minStr=+t.value;alSave()}});

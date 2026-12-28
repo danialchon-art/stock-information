@@ -5,7 +5,7 @@ import json, sys, time, re, pathlib, datetime, urllib.request, urllib.parse, ema
 import yfinance as yf
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-DAYS = 7
+DAYS = 3
 cut = time.time() - DAYS * 86400
 UA = "Mozilla/5.0 (compatible; StockRadar/1.0; +https://github.com/danialchon-art/stock-information)"
 NSUF = re.compile(r"\b(inc|corp|corporation|ltd|limited|holdings?|group|co|company|plc|llc|lp|sa|ag|nv|class|cl|ord|ads|adr|common|stock|shares|the|international|technologies|technology|therapeutics|pharmaceuticals|pharma|biosciences|bio|and|of)\b\.?", re.I)

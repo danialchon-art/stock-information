@@ -135,14 +135,13 @@ rep('fetch("live.json?"+Date.now())','fetch("close.json?"+Date.now()).then(r=>r.
 
 rep('const tkL=(t,inner)=>',_r2('allnews.js.txt')+'\nconst tkL=(t,inner)=>')
 rep('return placeScore(detailBody0(t),scoreCard(cleanT(t)))','return placeScore(detailBody0(t),scoreCard(cleanT(t))+allnCard(t))')
-rep('return out.sort((a,b)=>dkey(b.d)-dkey(a.d))}','allnList().forEach(add);return out.filter(oldKeep).map(oldEnrich).sort((a,b)=>dkey(b.d)-dkey(a.d))}')
+rep('return out.sort((a,b)=>dkey(b.d)-dkey(a.d))}','allnList().forEach(add);return out.filter(oldKeep).map(oldEnrich).filter(x=>dAgo(x.d)<=3).sort((a,b)=>dkey(b.d)-dkey(a.d))}')
 rep('fetch("close.json?"+Date.now())','fetch("allnews.json?"+Date.now()).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.items){ALLN=j;route()}}).catch(()=>{});fetch("close.json?"+Date.now())')
 
 rep('fetch("allnews.json?"+Date.now())','fetch("fast.json?"+Date.now()).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.asof){FAST=j;route()}}).catch(()=>{});fetch("allnews.json?"+Date.now())')
 
 rep('fetch("fast.json?"+Date.now())','fetch("aa.json?"+Date.now()).then(r=>r.ok?r.json():null).then(j=>{if(j){AA=j;route()}}).catch(()=>{});fetch("fast.json?"+Date.now())')
 rep('fetch("aa.json?"+Date.now())','fetch("trx.json?"+Date.now()).then(r=>r.ok?r.json():null).then(j=>{if(j){TRX=j;route()}}).catch(()=>{});fetch("aa.json?"+Date.now())')
-rep('fetch("close.json?"+Date.now())','setInterval(()=>{if(document.hidden||/^#(a-|e-|s-)/.test(location.hash))return;Promise.all([fetch("fast.json?"+Date.now()).then(r=>r.ok?r.json():null),fetch("trx.json?"+Date.now()).then(r=>r.ok?r.json():null)]).then(([f,x])=>{let c=0;if(f&&f.asof&&(!FAST||FAST.asof!==f.asof)){FAST=f;c=1}if(x){const n=Object.keys(x).length;if(n!==Object.keys(TRX).length){TRX=x;c=1}}if(c)route()}).catch(()=>{})},300000);fetch("close.json?"+Date.now())')
 rep('fetch("aa.json?"+Date.now())','fetch("intra.json?"+Date.now()).then(r=>r.ok?r.json():null).then(j=>{if(j){INTRA=j}}).catch(()=>{});fetch("aa.json?"+Date.now())')
 rep('<div class="card">${s.fresh?"":`<div style="height:16px"></div>','${intraCard(s)}<div class="card">${s.fresh?"":`<div style="height:16px"></div>')
 rep('isDet=h.startsWith("s-");\n  let tab=','isDet=h.startsWith("s-");\n  if(h.startsWith("a-")){showArt(h.slice(2));return}if(h.startsWith("e-")){showEv(h.slice(2));return}\n  let tab=')
