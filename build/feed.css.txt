@@ -25,3 +25,5 @@
 .alo{display:flex;gap:8px;align-items:center;padding:7px 0;font-size:14px}.alsub{padding-left:22px;display:flex;gap:14px;flex-wrap:wrap}.alo select{font:inherit;padding:4px 6px;border-radius:8px;border:1px solid var(--line);background:var(--chip);color:inherit}
 #altoast{position:fixed;left:12px;right:12px;bottom:14px;z-index:99;display:flex;flex-direction:column;gap:8px;pointer-events:none;max-width:420px;margin:0 auto}
 .alt{pointer-events:auto;display:block;text-decoration:none;color:inherit;background:var(--card,#fff);border:1px solid var(--line);border-left:4px solid var(--mute);border-radius:12px;padding:10px 12px;box-shadow:0 6px 24px rgba(0,0,0,.18);font-size:13px}.alt.fg{border-left-color:var(--up)}.alt.fb{border-left-color:var(--down)}.alt div{margin-top:3px;font-size:14px;line-height:1.35}
+
+.wgrid>.card.fwide{grid-column:1/-1}
