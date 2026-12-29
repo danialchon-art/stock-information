@@ -215,7 +215,7 @@ const DEAL=[
 const DEALX="INV, EHSI, RNAZ도 매각을 검토 중이라는 공시만 확인했습니다. 시총과 근거를 확인하지 못해 확률은 매기지 않았습니다.";
 
 const FDA=[
-["12-30","COGT","bezuclastinib","비진행성 전신비만세포증","PDUFA","12/10 보도: FDA가 REMS를 요구해 목표일 연장 예상(개정일 미공개). GIST는 11/24 승인"],
+["12-30","COGT","bezuclastinib","비진행성 전신비만세포증","PDUFA","12/07 회사 발표: FDA가 승인 시 REMS(ETASU)를 요구하고, 목표일 12/30은 연장될 것으로 예상(새 날짜 미공개). 12/29 기준 결정 발표는 확인하지 못함. GIST는 11/24 승인"],
 ["12월 중","NVO","CagriSema","비만","PDUFA","정확한 날짜 미확인"],
 ["2026 4분기","KRYS","KB803","이영양성 수포성 표피박리증의 각막 찰과상 3상(IOLITE)","임상결과","제3자 캘린더(이미 발표됐을 수 있음)"],
 ["2026 4분기","SNDX","revumenib","NUP98 재배열 급성백혈병 1/2상(SAVE)","임상결과",""],
@@ -3305,7 +3305,7 @@ function wlInfo(t){
   let price=null,pct=null,src="";
   if(typeof LIVE!=="undefined"&&LIVE){const x=(LIVE.gain||[]).concat(LIVE.lose||[],LIVE.act||[]).find(y=>y.t===t);if(x){price=x.price;pct=x.pct;src=(LIVE.sess||"")+" "+(LIVE.asof||"").slice(5)}}
   const m=MV.get(t),u=UNI.get(t),s=S.find(x=>x.t===t);
-  if(price==null&&m){price=m.price;pct=m.pct;src=(CLOSE?CLOSE.date.slice(5).replace("-","/"):"12/28")+" 마감"}
+  if(price==null&&m){price=m.price;pct=m.pct;src=(CLOSE?CLOSE.date.slice(5).replace("-","/"):"12/29")+" 마감"}
   if(price==null&&s){price=s.a.last.c;src=s.a.last.d+" 종가"}
   if(price==null&&u&&u.price!=null){price=u.price;src=(u.asof||"")+" 기준"}
   return {price,pct,src,name:allNames().get(t)||"",known:!!(m||u||s||NX[t]||allNames().has(t))};
@@ -3520,48 +3520,64 @@ function viewAcc(){
 
 const toNum=s=>{const m=/^([\d.]+)([KMB]?)$/.exec(s.trim());return +m[1]*({"":1,K:1e3,M:1e6,B:1e9}[m[2]])};
 const parseMV=txt=>txt.trim().split("\n").map(l=>{const p=l.split("|");return{t:p[0],name:p[1],pct:+p[2],price:+p[3],vol:toNum(p[4]),cap:p[5]===""||p[5]===undefined?null:+p[5],bio:p[6]==="b",st:p[7]==="*",x:p[8]==="x"}});
-/* 급상승: 2026-12-28 정규장 마감(close.json). 형식: 티커|이름|등락%|종가|거래량|시총(백만 달러)|b=바이오 */
-const MVU=parseMV(`SXTC|China SXT Pharmaceuticals, Inc.|91.85|0.789|115607022||b|
-BDAI|Biddance AI Systems, Inc.|81.82|2.4|44115803|21.58||
-CTW|CTW|66.67|1.7|10441287|106.3||
-UCAR|U Power Limited|63.95|6.64|2303964|11.79||
-COOT|Australian Oilseeds Holdings Limited|56.73|1.63|64234744|1.37||
-BODI|The Beachbody Company, Inc.|49.62|2.94|2514031|21.48||
-FFR|FF EAI Robotics Ecosystem Inc.|45.39|1.04|2944269|24.92||
-MWG|Multi Ways Holdings Limited|41.30|2.07|969805|10.64||
-SCAG|Scage Future|40.68|1.66|92190|8.04||
-FLX|BingEx Limited|39.63|2.29|179928|154.79||
-ENRD|Einride AB (publ)|38.78|0.42|3133436|61.62||
-SNWV|SANUWAVE Health, Inc.|38.14|1.34|241449|11.53||
-MRNO|Murano Global Investments Plc|37.80|0.207|138842926|16.97||
-ILAG|Intelligent Living Application Group Inc.|37.17|2.14|62150|4.44||
-TMDE|TMD Energy Limited|36.60|0.656|35085483|15.45||
-XRX|Xerox Holdings Corporation|35.88|1.78|75292726|237.11||
-SPPL|Simpple Ltd.|34.74|2.87|34915446|28.09||
-GVAI|Goodvision AI Holding Limited|32.96|5.93|954751|147.46||
-RPGL|Republic Power Group Limited|31.22|29.8|32009|30.02||
-AURE|Aurelion Inc.|28.80|0.9593|70214|33.25||`);
-/* 급하락: 2026-12-28 정규장 마감(close.json). 형식은 급상승과 같습니다. */
-const MVD=parseMV(`RETO|ReTo Eco-Solutions, Inc.|-57.23|0.133|58907238|||
-DAIC|CID HoldCo, Inc.|-55.15|0.161|6598497|0.41||
-ATER|Aterian, Inc.|-41.27|1.345|3369632|||
-JEM|707 Cayman Holdings Limited|-39.53|0.248|4297870|0.17||
-RIME|Algorhythm Holdings, Inc.|-36.08|0.0675|76078852|0.28||
-PMAX|Powell Max Limited|-32.40|0.555|1002373|0.27||
-TAOP|Taoping Inc.|-31.00|0.202|3361227|1.94||
-WNW|Meiwu Technology Company Limited|-30.79|0.727|1752698|19.13||
-ALZN|Alzamend Neuro, Inc.|-29.26|0.65|255048|3.14|b|
-WSHP|WeShop Holdings Limited|-28.62|0.491|954936|5.76||
-ONCY|Oncolytics Biotech Inc.|-28.11|0.169|6927325|22.94|b|
-FBLG|FibroBiologics, Inc.|-27.22|0.023|292342229|0.21|b|
-UK|Ucommune International Ltd|-26.96|0.168|3089004|0.78||
-NUCL|Eagle Nuclear Energy Corp.|-26.69|2.595|1394200|77.03||
-AXG|Solowin Holdings|-26.32|0.105|6869890|0.1||
-AXNX|Axonex AI Group Limited|-24.54|1.23|338318|7.82||
-ENVB|Enveric Biosciences, Inc.|-23.73|0.45|560817|2.01|b|
-VRAX|Virax Biolabs Group Limited|-22.84|0.371|845465|0.12|b|
-QNTM|Quantum Biopharma Ltd.|-22.00|0.819|475608|5.27|b|
-CCG|Cheche Group Inc.|-21.97|8.31|10519|34.36||`);
+/* 급상승: 2026-12-29 정규장 마감(close.json). 형식: 티커|이름|등락%|종가|거래량|시총(백만 달러)|b=바이오 */
+const MVU=parseMV(`SEED|Origin Agritech Limited|162.44|1.065|186178479|||
+WTF|Waton Financial Limited|124.21|1.63|21834533|78.63||
+RMSG|Real Messenger Corporation|96.44|0.177|625356342|||
+ENRD|Einride AB (publ)|90.48|0.8|17282274|117.35||
+YDDL|One and one Green Technologies. Inc|67.50|1.34|44097235|75.08||
+LNKS|Linkers Industries Limited|66.91|1.035|1303506|1.83||
+AUC|ATIF Holdings Limited|59.18|2.34|4799290|51.78||
+CSAI|Cloudastructure Inc.|57.95|4.075|8578945|||
+SNTI|Senti Biosciences Holdings, Inc.|56.78|1.85|34312348||b|
+BXBL|Boxabl Inc.|49.55|0.733|3012292|177.33||
+OWLS|Obook Holdings Inc.|41.25|0.565|2444866|49.91||
+YAAS|Youxin Technology Ltd|39.30|5.6|332558|56.41||
+TAOP|Taoping Inc.|37.75|0.277|67240771|2.66||
+AHMA|Ambitions Enterprise Management Co. L.L.C|37.48|0.99|323250|29.43||
+NCT|Intercont (Cayman) Limited|35.51|11.41|1030274|44.45||
+VAI|Valor Energy Inc.|35.27|3.72|1416464|74.56||
+FOFO|Hang Feng Technology Innovation Co., Ltd.|34.85|0.136|280531042|||
+FLD|Fold Holdings, Inc.|33.24|14.95|181734|34.3||
+SUNE|SUNation Energy Inc.|31.70|0.883|704007|5.75||
+CNTY|Century Casinos, Inc.|29.65|0.5925|597651|16.67||
+ONCO|Onconetix, Inc.|28.56|1.12|139657|1.9|b|
+HIT|Health In Tech, Inc.|26.75|0.507|282637|40.26||
+JWEL|Jowell Global Ltd.|26.19|1.59|42708|3.78||
+DWTX|Dogwood Therapeutics, Inc.|25.67|0.5781|481543|22.1|b|
+NWTG|Newton Golf Company, Inc.|25.61|0.6705|449600|6.82||
+MENS|Jyong Biotech Ltd.|25.44|1.43|88901|108.72|b|
+THH|TryHard Holdings Limited|25.11|2.79|167048|83.77||`);
+/* 급하락: 2026-12-29 정규장 마감(close.json). 형식은 급상승과 같습니다. */
+const MVD=parseMV(`NEXR|Nexera Technologies Ltd|-56.10|0.632|7943790|||
+MAAS|Maase Inc.|-40.53|12.09|1537176|||
+GLTK|GlobalTech Corporation|-36.39|3.88|164004|196.76||
+CCOI|Cogent Communications Holdings, Inc.|-30.38|2.91|3904176|139.63||
+ELPW|Elong Power Holding Limited|-29.81|0.549|803396|1.4||
+ESLA|Estrella Immunopharma, Inc.|-28.03|0.331|757260|14.55|b|
+TDTH|Trident Digital Tech Holdings Ltd|-25.52|5.4|68192|3.19||
+NIVF|NewGen Global Limited|-25.00|1.095|399268|||
+HCWB|HCW Biologics Inc.|-24.89|1.75|262869|5.49|b|
+SRTM|Stratum Holdings Corp.|-24.30|0.81|127404|||
+IMCC|IM Cannabis Corp.|-23.64|0.197|1989607|||
+NMAD|NOMAD Power Solutions, Inc.|-21.59|3.05|409725|56.18||
+LGHL|Lion Group Holding Ltd.|-21.55|0.459|2961452|||
+DRIO|DarioHealth Corp.|-21.39|1.36|153304|15.35||
+VIVK|Vivakor, Inc.|-21.38|0.505|283674|||
+TCRX|TScan Therapeutics, Inc.|-21.15|4.4|23378|5.96|b|
+VRXA|Veraxa Biotech AG|-21.02|1.39|360880|196.56|b|
+UPXI|Upexi, Inc.|-20.67|0.228|2696392|20.22||
+ABTS|Abits Group Inc.|-20.60|0.48|818857|||
+ADBT|Advasa Holdings, Inc.|-20.21|6.0|108077|29.22||
+CDLX|Cardlytics, Inc. Common Stock|-19.71|0.549|261778|||
+ABLV|Able View Global Inc.|-19.61|2.46|53518|135.84||
+HTCR|Heartcore Enterprises, Inc.|-19.18|1.77|254477|2.75||
+JDZG|JIADE LIMITED|-19.11|1.27|113723|||
+ABUS|Arbutus Biopharma Corporation|-18.21|3.145|15035037|482.11|b|
+IVF|INVO Fertility, Inc.|-18.04|2.09|29195|2.49||
+YSXT|YSX Tech. Co., Ltd|-16.85|0.5558|1020789|17.72||
+QNME|Quanome Technologies, Inc.|-16.73|2.19|3071190|96.8|b|
+EVRL|Everli Global Holdings|-16.58|0.2727|9817379|7.24||`);
 const MV=new Map(MVU.concat(MVD).map(m=>[m.t,m]));
 const known=m=>m.cap!=null;
 const inRange=m=>known(m)&&(m.cap<100||(m.bio&&m.cap<1000));
@@ -3570,228 +3586,305 @@ const fv=v=>v>=1e6?(v/1e6).toFixed(1)+"M":v>=1e3?Math.round(v/1e3)+"K":String(v)
 const turn=m=>known(m)?m.price*m.vol/(m.cap*1e6):null;
 /* 급등락 종목별 확인된 사실. 원인을 찾지 못한 종목은 찾지 못했다고 적음 */
 const MI={
-"SXTC": {
+"SEED": {
 "why": [
-"12/28 상승(+91.9%) 원인은 확인하지 못했습니다. 아래는 원인으로 확인되지 않은 참고 정보입니다.",
-"12/17 발표: 클래스A 1대25 주식병합이 12/21 거래 시작부터 효력을 갖습니다(PR뉴스와이어 기준, 병합 사유는 적히지 않음). 12/14에는 미행사 워런트의 무상행사 주식 수를 개당 9주에서 19주로 늘려 희석 부담이 커졌습니다."
+"12/29 벤징가(미국 동부시간 12:10 게재)는 이 회사가 약 294만 달러 규모 사모(private placement)를 주당 1.40달러에 가격 결정했고, 이 가격이 직전 종가보다 약 250% 높다고 전했습니다. 같은 매체의 장중 수치는 시점별로 +127%(9:38), +176%(12:10)였고 정규장 마감은 +162.4%(1.065달러)였습니다.",
+"투자자 신원, 워런트 유무, 종결 여부는 확인하지 못했습니다. 사모 가격(1.40달러)이 마감가보다 높아 이 가격이 시장 가격과 맞는지는 별도로 확인이 필요합니다."
 ],
-"warn": "시총이 출처별로 극소하게 표시돼 맞지 않아 미확인으로 두었습니다. 병합 직후라 변동이 극심합니다."
+"warn": "거래량이 1.86억 주로 시총 대비 매우 크고, 시총이 출처별로 12.7~15.0M으로 엇갈려 미확인으로 두었습니다."
 },
-"BDAI": {
+"WTF": {
 "why": [
-"12/28 정규장 상승(+81.8%) 원인은 확인하지 못했습니다."
-]
-},
-"CTW": {
-"why": [
-"12/28 정규장 상승(+66.7%) 원인은 확인하지 못했습니다."
-]
-},
-"UCAR": {
-"why": [
-"12/28 정규장 상승(+64.0%) 원인은 확인하지 못했습니다."
-]
-},
-"COOT": {
-"why": [
-"12/28 정규장 상승(마감 자료 기준 약 +57~60%, 출처 시점별로 다름)의 배경으로 롱브릿지(12/28 15:27 게재)는 이 회사가 OpenAI Codex·Claude Code 등 AI 코딩 도구를 도입할 계획이라고 밝힌 점을 제시했습니다. 같은 기사 기준 장중 +49.5%(1.56달러)였습니다.",
-"이 계획이 실적이나 계약으로 이어진다는 내용은 확인하지 못했습니다. 12/15에는 주당 0.02달러(병합 전 기준) 등록직접공모로 약 100만 달러를 조달했다고 공시했습니다."
+"12/29 정규장 상승(+124.2%) 원인은 확인하지 못했습니다. 아래는 원인으로 확인되지 않은 참고 정보입니다.",
+"12/23 F-1 등록서류 제출이 확인되고, 12/24 거래소 보도(구루포커스)는 유닛 최대 1,000만 개를 개당 0.55달러에 파는 최선노력 공모(총 약 550만 달러, 유닛당 보통주 1주와 행사가 0.605달러 워런트 2개, 최소 모집액 없음)라고 전했습니다. 현재가와 공모가의 격차가 큽니다."
 ],
-"warn": "시총이 극소(약 $1.4M 안팎)로 표시되고 최근 대규모 공모가 있어 변동과 희석 위험이 모두 큽니다."
+"warn": "추가 공모 가능성이 있어 희석 위험이 큽니다."
 },
-"BODI": {
+"RMSG": {
 "why": [
-"12/28 정규장 상승(+49.6%) 원인은 확인하지 못했습니다."
-]
-},
-"FFR": {
-"why": [
-"12/28 정규장 상승(+45.4%) 원인은 확인하지 못했습니다."
-]
-},
-"MWG": {
-"why": [
-"12/28 정규장 상승(+41.3%) 원인은 확인하지 못했습니다."
-]
-},
-"SCAG": {
-"why": [
-"12/28 정규장 상승(+40.7%) 원인은 확인하지 못했습니다."
-]
-},
-"FLX": {
-"why": [
-"12/28 정규장 상승(+39.6%) 원인은 확인하지 못했습니다."
-]
+"12/29 벤징가(9:38 게재)는 이 종목이 +65%(0.15달러)라고만 전했고 이유는 적지 않았습니다. 마감은 +96.4%(0.177달러)입니다.",
+"원인은 확인하지 못했습니다."
+],
+"warn": "거래량 6.25억 주, 거래대금이 시총의 수십 배라 시총이 오래된 값으로 보여 미확인으로 두었습니다."
 },
 "ENRD": {
 "why": [
-"12/28 정규장 상승(+38.8%) 원인은 확인하지 못했습니다."
-]
-},
-"SNWV": {
-"why": [
-"12/28 정규장 상승(+38.1%) 원인은 확인하지 못했습니다."
-]
-},
-"MRNO": {
-"why": [
-"12/28 정규장 상승(+37.8%) 원인은 확인하지 못했습니다."
-]
-},
-"ILAG": {
-"why": [
-"12/28 정규장 상승(+37.2%) 원인은 확인하지 못했습니다."
-]
-},
-"TMDE": {
-"why": [
-"12/28 정규장 상승(+36.6%) 원인은 확인하지 못했습니다."
-]
-},
-"XRX": {
-"why": [
-"12/28 상승(+35.9%, 1.78달러)의 직접 원인은 확인하지 못했습니다. 아래는 원인으로 확인되지 않은 참고 정보입니다.",
-"12/24 벤징가: AI 기반 사이버 공격 우려로 기업이 종이 기록을 더 보관할 것이라는 기대가 상승 배경으로 거론됐고, 유통주식의 약 47%가 공매도 상태라 숏스퀴즈 가능성도 언급됐습니다. 회사가 직접 밝힌 내용은 아닙니다."
-]
-},
-"SPPL": {
-"why": [
-"12/28 정규장 상승(+34.7%) 원인은 확인하지 못했습니다."
-]
-},
-"GVAI": {
-"why": [
-"12/28 정규장 상승(+33.0%) 원인은 확인하지 못했습니다."
-]
-},
-"RPGL": {
-"why": [
-"12/28 정규장 상승(+31.2%) 원인은 확인하지 못했습니다. 아래는 원인으로 확인되지 않은 참고 정보입니다.",
-"12/11 기사: ERP 사업의 AI 기능 확장 계획 승인 — (상승 원인으로 확인되지 않은 참고 정보입니다.) Republic Power Group 이사회는 12월 8일 ERP 소프트웨어에 AI 기능을 더하는 계획을 승인했습니다. 초기 단계로 매출 전망이나 확정된 자금 조달은 없습니다.",
-"12/03 공시: 600만 주 사모 발행 종결 — 회사는 11월 30일 기관투자자 2곳에 Class A 주식 600만 주를 주당 10달러에 발행했으며, 발행 후 총 주식수는 7,044,129주입니다. 기존 주주에게는 큰 폭의 희석 요인입니다."
-]
-},
-"AURE": {
-"why": [
-"12/28 정규장 상승(+28.8%) 원인은 확인하지 못했습니다."
-]
-},
-"RETO": {
-"why": [
-"12/28 하락(-57.2%) 원인을 회사가 직접 밝힌 것은 확인하지 못했습니다. 아래는 원인으로 확인되지 않은 참고 정보입니다.",
-"12/24 RTT뉴스: 600만 달러 등록직접공모(클래스A 300만 주 또는 선행출자 워런트, 주당 2.00달러, 같은 수의 워런트 행사가 10.875달러, 종결 예정 12/28)와 이후 30일 안에 같은 조건으로 최대 600만 달러를 더 살 수 있는 권리가 공시됐습니다. 프리마켓은 -92.4%(0.3781달러)로 전해졌습니다.",
-"12/28 마감가(0.133달러)는 보도된 공모가(2.00달러)와 크게 달라 보도 내용과 시세가 맞지 않습니다. 원문 공시 확인이 필요합니다."
+"12/29 상승(+90.5%, 0.80달러) 원인은 확인하지 못했습니다. 아래는 원인으로 확인되지 않은 참고 정보입니다.",
+"칼카인(12/29 게재)은 12/28 이 종목이 약 +24.5%(0.38달러) 올랐지만 회사 고유 재료는 확인되지 않고, 12월 급락(월중 고가 2.11달러·저가 0.266달러, 한때 월간 약 -82%) 뒤 저가 매수가 들어온 것으로 풀이했습니다."
 ],
-"warn": "시총을 출처별로 맞추지 못해 미확인으로 두었습니다. 워런트에 무상(제로 캐시) 행사 조항이 있어 희석 규모가 매우 클 수 있습니다."
+"warn": "한 달 사이 변동폭이 극단적입니다."
 },
-"DAIC": {
+"YDDL": {
 "why": [
-"12/28 정규장 하락(-55.1%) 원인은 확인하지 못했습니다. 아래는 원인으로 확인되지 않은 참고 정보입니다.",
-"12/03 공시: 12/14 임시주총에서 주식병합 권한 등 표결 — (상승 원인으로 확인되지 않은 참고 정보입니다.) CID HoldCo는 1대2~1대100 범위의 병합 권한과 우선주 수권주식 확대 안건을 12월 14일 주총에 상정했습니다. 기준일 주식수는 5,386,816주이며 나스닥 상장 유지 문제를 겪어 왔습니다. 표결 결과는 확인하지 못했습니다."
+"12/29 정규장 상승(+67.5%) 원인은 확인하지 못했습니다."
 ]
 },
-"ATER": {
+"LNKS": {
 "why": [
-"12/28 하락(-41.3%, 1.345달러) 원인은 확인하지 못했습니다. 아래는 원인으로 확인되지 않은 참고 정보입니다.",
-"12/24 칼킨(Kalkine) 기사: 12/24 -31.9%(2.29달러) 마감. 4/28 Trademark Global에 브랜드 사업을 1,800만 달러에 매각하기로 합의했고(데이비드 라자르의 700만 달러 우선주 투자 포함), 주식병합(1대2~1대99)과 수권주식 최대 10억 주 확대 안건이 주주총회에 올라갔다고 전했습니다. 승인 여부와 병합 시행 여부는 확인하지 못했습니다."
+"12/29 정규장 상승(+66.9%) 원인은 확인하지 못했습니다."
+]
+},
+"AUC": {
+"why": [
+"12/29 정규장 상승(+59.2%) 원인은 확인하지 못했습니다."
+]
+},
+"CSAI": {
+"why": [
+"12/29 정규장 상승(+58.0%) 원인은 확인하지 못했습니다."
+]
+},
+"SNTI": {
+"why": [
+"12/29 상승(+56.8%) 원인은 확인하지 못했습니다. 칼카인(12/29 게재)은 프리마켓 +50.8%(1.78달러)가 얇은 거래 속의 급등이며 회사 고유 재료는 없다고 전했고, 벤징가(9:38)도 이유를 적지 않았습니다.",
+"참고로 7/15 8-K는 최대주주 계열 Celadon 측에 핵심 사업과 SENTI-202를 넘기고 주주에게 CVR(최대 6,000만 달러)을 주는 합병 계약(종료 기한 12/31)을 담고 있습니다. 현재 진행 상황은 확인하지 못했습니다."
 ],
-"warn": "시총이 출처별로 크게 달라(약 3.5억~8.8억 달러) 미확인으로 두었습니다."
+"warn": "시총이 출처별로 1.75M·4.78M로 엇갈려 미확인으로 두었습니다."
 },
-"JEM": {
+"BXBL": {
 "why": [
-"12/28 정규장 하락(-39.5%) 원인은 확인하지 못했습니다. 아래는 원인으로 확인되지 않은 참고 정보입니다.",
-"12/03 보도자료: Lingcrest와 의류 공급망 투자펀드 MOU — Lingcrest와 국제 의류 공급망 투자펀드 설립을 검토하는 구속력 없는 MOU를 맺었다. 기간은 6개월이고 펀드는 아직 설립되지 않았으며 JEM의 출자 약정도 없다. 같은 날 주가는 전일 대비 약 23.6% 하락해 24.40달러였다.",
-"12/02 보도자료: 동남아·남미 의류 사업 180일 시범 협약 — Cheng International Media와 비독점 180일 시범 협약을 맺고 두 지역에서 각 1건의 기회를 찾는다. 양측 모두 자본 투입 약정은 없다. 페이지에 따르면 12/02 종가는 전일 대비 약 127.7% 올랐다."
+"12/29 정규장 상승(+49.5%) 원인은 확인하지 못했습니다."
 ]
 },
-"RIME": {
+"OWLS": {
 "why": [
-"12/28 정규장 하락(-36.1%) 원인은 확인하지 못했습니다."
+"12/29 정규장 상승(+41.2%) 원인은 확인하지 못했습니다."
 ]
 },
-"PMAX": {
+"YAAS": {
 "why": [
-"12/28 정규장 하락(-32.4%) 원인은 확인하지 못했습니다. 아래는 원인으로 확인되지 않은 참고 정보입니다.",
-"12/15 보도자료: 1대4 주식병합 결정 — 이사회가 12/15 1대4 주식병합을 승인했고 12/17 개장부터 적용됩니다. 나스닥 캐피털마켓의 1달러 최소 매수호가 요건을 맞추려는 조치입니다. 12/15 종가 기준 등락률은 약 -60%였으나 하락과의 인과는 확인하지 못했습니다."
+"12/29 정규장 상승(+39.3%) 원인은 확인하지 못했습니다."
 ]
 },
 "TAOP": {
 "why": [
-"12/28 정규장 하락(-31.0%) 원인은 확인하지 못했습니다. 아래는 원인으로 확인되지 않은 참고 정보입니다.",
-"12/24 기사: 뚜렷한 재료 없이 급등 — 벤징가(12/24 01:19 ET)는 12/23 거래량이 평균의 약 9.75배였고 뚜렷한 재료가 없다고 전했습니다. 10/13자 나스닥 최저가 미달 통지로 2027/04/12까지 회복해야 합니다."
+"12/29 정규장 상승(+37.8%) 원인은 확인하지 못했습니다."
 ]
 },
-"WNW": {
+"AHMA": {
 "why": [
-"12/28 정규장 하락(-30.8%) 원인은 확인하지 못했습니다."
+"12/29 정규장 상승(+37.5%) 원인은 확인하지 못했습니다."
 ]
 },
-"ALZN": {
+"NCT": {
 "why": [
-"12/28 정규장 하락(-29.3%) 원인은 확인하지 못했습니다."
+"12/29 정규장 상승(+35.5%) 원인은 확인하지 못했습니다."
 ]
 },
-"WSHP": {
+"VAI": {
 "why": [
-"12/28 정규장 하락(-28.6%) 원인은 확인하지 못했습니다."
+"12/29 정규장 상승(+35.3%) 원인은 확인하지 못했습니다."
 ]
 },
-"ONCY": {
+"FOFO": {
 "why": [
-"12/28 정규장 하락(-28.1%) 원인은 확인하지 못했습니다."
+"12/29 정규장 상승(+34.9%) 원인은 확인하지 못했습니다."
 ]
 },
-"FBLG": {
+"FLD": {
 "why": [
-"12/28 정규장 하락(-27.2%) 원인은 확인하지 못했습니다. 아래는 원인으로 확인되지 않은 참고 정보입니다.",
-"12/24 기사: 이사의 사모 매수(285만 주) 공시와 함께 급등 — RTT뉴스는 이사 1명이 사모로 285만 주를 샀다는 공시를 거론했습니다. 12/17 회사 발표로는 최근 6일간 약 190만 달러를 조달했고 당뇨발 궤양 중간 자료는 날짜 미정입니다. 주가는 0.03달러대입니다."
+"12/29 정규장 상승(+33.2%) 원인은 확인하지 못했습니다."
 ]
 },
-"UK": {
+"SUNE": {
 "why": [
-"12/28 정규장 하락(-27.0%) 원인은 확인하지 못했습니다."
+"12/29 정규장 상승(+31.7%) 원인은 확인하지 못했습니다."
 ]
 },
-"NUCL": {
+"CNTY": {
 "why": [
-"12/28 정규장 하락(-26.7%) 원인은 확인하지 못했습니다."
+"12/29 정규장 상승(+29.6%) 원인은 확인하지 못했습니다."
 ]
 },
-"AXG": {
+"ONCO": {
 "why": [
-"12/28 정규장 하락(-26.3%) 원인은 확인하지 못했습니다. 아래는 원인으로 확인되지 않은 참고 정보입니다.",
-"12/14 기사: 3거래일 급등 뒤 되돌림 — Solowin 주가는 12월 9~11일 사흘간 약 104% 올라 1.06달러로 마감한 뒤 14일 크게 밀렸습니다. 이날 하락을 설명하는 회사 발표는 찾지 못했습니다."
+"12/29 정규장 상승(+28.6%) 원인은 확인하지 못했습니다."
 ]
 },
-"AXNX": {
+"HIT": {
 "why": [
-"12/28 정규장 하락(-24.5%) 원인은 확인하지 못했습니다."
+"12/29 정규장 상승(+26.8%) 원인은 확인하지 못했습니다."
 ]
 },
-"ENVB": {
+"JWEL": {
 "why": [
-"12/28 정규장 하락(-23.7%) 원인은 확인하지 못했습니다."
+"12/29 정규장 상승(+26.2%) 원인은 확인하지 못했습니다."
 ]
 },
-"VRAX": {
+"DWTX": {
 "why": [
-"12/28 정규장 하락(-22.8%) 원인은 확인하지 못했습니다."
+"12/29 정규장 상승(+25.7%) 원인은 확인하지 못했습니다."
 ]
 },
-"QNTM": {
+"NWTG": {
 "why": [
-"12/28 정규장 하락(-22.0%) 원인은 확인하지 못했습니다."
+"12/29 정규장 상승(+25.6%) 원인은 확인하지 못했습니다."
 ]
 },
-"CCG": {
+"MENS": {
 "why": [
-"12/28 정규장 하락(-22.0%) 원인은 확인하지 못했습니다."
+"12/29 정규장 상승(+25.4%) 원인은 확인하지 못했습니다."
+]
+},
+"THH": {
+"why": [
+"12/29 정규장 상승(+25.1%) 원인은 확인하지 못했습니다."
+]
+},
+"NEXR": {
+"why": [
+"12/29 벤징가(9:38·12:10 게재)는 이 회사가 약 301만 달러를 투자해 D-NAV(인슐린 치료·용량 조절 플랫폼 개발사) 지분 50.1%를 인수할 계획을 밝힌 뒤 주가가 약 52~55% 하락했다고 전했습니다. 마감은 -56.1%(0.632달러)입니다."
+],
+"warn": "시총이 극소(0.33M)로 표시돼 오래된 값으로 보여 미확인으로 두었습니다."
+},
+"MAAS": {
+"why": [
+"12/29 벤징가(12:10 게재)는 이 종목이 -36%(13.10달러)라고만 전했고 이유는 적지 않았습니다. 마감은 -40.5%(12.09달러)입니다.",
+"원인은 확인하지 못했습니다."
+],
+"warn": "시총이 5,350M로 표시돼 가격과 맞지 않아 미확인으로 두었습니다."
+},
+"GLTK": {
+"why": [
+"12/29 정규장 하락(-36.4%) 원인은 확인하지 못했습니다."
+]
+},
+"CCOI": {
+"why": [
+"12/29 하락(-30.4%, 2.91달러) 직접 원인은 확인하지 못했습니다. 아래는 원인으로 확인되지 않은 참고 정보입니다.",
+"칼카인(12/07 게재): 2027/06/15 만기 무담보채 7억 달러를 아직 재조달하지 못했고(Evercore·Latham을 선임해 담보 전환 등 검토), 11/05 3분기 실적과 함께 배당을 중단했습니다. 12/04 종가는 2.65달러였고 웰스파고는 투자의견을 비중축소(목표가 4달러)로 낮췄습니다."
+],
+"warn": "만기 도래 채무 부담이 큰 상태에서의 급락입니다."
+},
+"ELPW": {
+"why": [
+"12/29 정규장 하락(-29.8%) 원인은 확인하지 못했습니다."
+]
+},
+"ESLA": {
+"why": [
+"12/29 정규장 하락(-28.0%) 원인은 확인하지 못했습니다."
+]
+},
+"TDTH": {
+"why": [
+"12/29 정규장 하락(-25.5%) 원인은 확인하지 못했습니다."
+]
+},
+"NIVF": {
+"why": [
+"12/29 정규장 하락(-25.0%) 원인은 확인하지 못했습니다."
+]
+},
+"HCWB": {
+"why": [
+"12/29 정규장 하락(-24.9%) 원인은 확인하지 못했습니다."
+]
+},
+"SRTM": {
+"why": [
+"12/29 정규장 하락(-24.3%) 원인은 확인하지 못했습니다."
+]
+},
+"IMCC": {
+"why": [
+"12/29 정규장 하락(-23.6%) 원인은 확인하지 못했습니다."
+]
+},
+"NMAD": {
+"why": [
+"12/29 정규장 하락(-21.6%) 원인은 확인하지 못했습니다."
+]
+},
+"LGHL": {
+"why": [
+"12/29 정규장 하락(-21.6%) 원인은 확인하지 못했습니다."
+]
+},
+"DRIO": {
+"why": [
+"12/29 정규장 하락(-21.4%) 원인은 확인하지 못했습니다."
+]
+},
+"VIVK": {
+"why": [
+"12/29 정규장 하락(-21.4%) 원인은 확인하지 못했습니다."
+]
+},
+"TCRX": {
+"why": [
+"12/29 정규장 하락(-21.1%) 원인은 확인하지 못했습니다."
+]
+},
+"VRXA": {
+"why": [
+"12/29 정규장 하락(-21.0%) 원인은 확인하지 못했습니다."
+]
+},
+"UPXI": {
+"why": [
+"12/29 정규장 하락(-20.7%) 원인은 확인하지 못했습니다."
+]
+},
+"ABTS": {
+"why": [
+"12/29 정규장 하락(-20.6%) 원인은 확인하지 못했습니다."
+]
+},
+"ADBT": {
+"why": [
+"12/29 정규장 하락(-20.2%) 원인은 확인하지 못했습니다."
+]
+},
+"CDLX": {
+"why": [
+"12/29 정규장 하락(-19.7%) 원인은 확인하지 못했습니다."
+]
+},
+"ABLV": {
+"why": [
+"12/29 정규장 하락(-19.6%) 원인은 확인하지 못했습니다."
+]
+},
+"HTCR": {
+"why": [
+"12/29 정규장 하락(-19.2%) 원인은 확인하지 못했습니다."
+]
+},
+"JDZG": {
+"why": [
+"12/29 정규장 하락(-19.1%) 원인은 확인하지 못했습니다."
+]
+},
+"ABUS": {
+"why": [
+"12/29 벤징가(12:10 게재)는 연방 항소법원이 모더나와의 코로나19 백신 특허 분쟁에서 모더나 쪽에 유리하게 판결했다고 전하며 장중 -24%(2.92달러)로 적었습니다. 마감은 -18.2%(3.145달러)입니다.",
+"판결이 회사 특허권과 향후 로열티·소송 결과에 미치는 영향은 확인하지 못했습니다."
+]
+},
+"IVF": {
+"why": [
+"12/29 정규장 하락(-18.0%) 원인은 확인하지 못했습니다."
+]
+},
+"YSXT": {
+"why": [
+"12/29 정규장 하락(-16.9%) 원인은 확인하지 못했습니다."
+]
+},
+"QNME": {
+"why": [
+"12/29 정규장 하락(-16.7%) 원인은 확인하지 못했습니다."
+]
+},
+"EVRL": {
+"why": [
+"12/29 정규장 하락(-16.6%) 원인은 확인하지 못했습니다."
 ]
 }
 };
 const mvCard=(m)=>{const i=MI[m.t]||{},d=i.day,tn=turn(m),ok=inRange(m),up=m.pct>0;
-  return `<div class="card"><div class="dt"><div class="tk">${av(m)}<div><h2>${esc(m.t)}</h2><span class="z" style="font-size:13px">${esc(m.name)}</span></div></div><div class="px num">${px(m.price)}</div><div class="ch num ${cls(m.pct)}">${sgn(m.pct)} <span class="z" style="font-weight:500">${CLOSE?CLOSE.date.slice(5).replace("-","/"):"12/28"} 마감</span></div></div>
+  return `<div class="card"><div class="dt"><div class="tk">${av(m)}<div><h2>${esc(m.t)}</h2><span class="z" style="font-size:13px">${esc(m.name)}</span></div></div><div class="px num">${px(m.price)}</div><div class="ch num ${cls(m.pct)}">${sgn(m.pct)} <span class="z" style="font-weight:500">${CLOSE?CLOSE.date.slice(5).replace("-","/"):"12/29"} 마감</span></div></div>
   ${d?`<div class="bar" style="padding-top:16px"><div class="l num"><span>저가 ${px(d.l)}</span><span>고가 ${px(d.h)}</span></div><div class="t"><span style="width:${((d.c-d.l)/(d.h-d.l)*100).toFixed(0)}%"></span></div><div class="l num" style="margin-top:6px"><span>시가 ${px(d.o)}</span><span>전일 종가 ${px(d.prev)}</span></div></div>`:""}
   <div class="grid num"><div><small>거래량</small><b>${fv(m.vol)}</b></div><div><small>거래대금</small><b>${money(m.price*m.vol)}</b></div><div><small>시가총액 (사이트 표시)</small><b>${capS(m.cap,m.st)}</b></div><div><small>거래대금 ÷ 시총</small><b class="${tn>5?"wt":""}">${tn==null?"—":tn.toFixed(1)+"배"}</b></div></div>
   ${ok?"":`<div class="stale" style="margin-top:14px">${known(m)?"시총 조건(1억 달러 미만, 바이오 10억 달러 미만) 밖입니다.":"시총을 확인하지 못해 조건 충족 여부를 알 수 없습니다."}</div>`}
@@ -3831,7 +3924,7 @@ const mvList=dir=>{const L=(dir>0?MVU:MVD).slice().sort((a,b)=>dir*(b.pct-a.pct)
 function viewMov(dir){
   const all=dir>0?MVU:MVD,arr=mvList(dir),ok=all.filter(inRange).length,unk=all.filter(m=>!known(m)).length;
   const seg=`<div class="seg" role="group" aria-label="범위"><button data-all="ok" aria-pressed="${mvMode==="ok"}">조건 충족 ${ok}</button>${unk?`<button data-all="unk" aria-pressed="${mvMode==="unk"}">시총 미확인 ${unk}</button>`:""}<button data-all="all" aria-pressed="${mvMode==="all"}">전체 ${all.length}</button></div>`;
-  const sub=dir>0?`2026-12-28 마감 기준 · 갱신 2026-12-29 07:3x KST 상승률 상위 20개입니다. 등락률은 야후 파이낸스 기반 마감 자료이며, 롱브릿지의 12/28 장중 기사(COOT 등)와는 방향이 맞는 것만 확인했고 나머지 순위는 다른 출처와 일일이 맞춰 보지 못했습니다. 뉴욕증권거래소·NYSE 아메리칸 등 나스닥 외 상장으로 확인·판단된 종목(RFL, BQ, HKD, XTNT, AOMC)은 제외했습니다. 시총이 극히 작거나 출처별로 맞지 않아 보이는 종목(SXTC, RETO, ATER)은 시총 미확인으로 처리했습니다.`:`2026-12-28 마감 기준 · 갱신 2026-12-29 07:3x KST 하락률 상위 20개입니다. 나스닥 외 상장으로 판단된 종목(BQ, OPTU, HKD, SRFM, XTNT)은 제외했습니다.`;
+  const sub=dir>0?`2026-12-29 마감 기준 · 갱신 2026-12-30 07:4x KST 상승률 상위 20개입니다. 등락률은 야후 파이낸스 기반 마감 자료이며, 벤징가의 12/29 기사(SEED·RMSG·SNTI 등)와는 방향이 맞는 것만 확인했고 나머지 순위는 다른 출처와 일일이 맞춰 보지 못했습니다. 뉴욕증권거래소·NYSE 아메리칸 등 나스닥 외 상장으로 판단된 종목(RFL, YRD, UP)은 제외했습니다. 시총이 극히 작거나 출처별로 맞지 않아 보이는 종목(SEED, RMSG, FOFO, SNTI, CSAI)은 시총 미확인으로 처리했습니다.`:`2026-12-29 마감 기준 · 갱신 2026-12-30 07:4x KST 하락률 상위 20개입니다. HOWL(Werewolf)은 12/29 1대16 주식병합 효력에 따른 착시(-93.75%)라 제외했습니다. 시총이 극히 작거나 가격과 맞지 않는 종목(NEXR, MAAS, NIVF, SRTM, IMCC 등)은 시총 미확인으로 처리했습니다.`;
   return `<section class="hero"><h1>${dir>0?"상승률 상위 20 <br>소형주":"하락률 상위 20 <br> 소형주"}</h1><p>${sub}</p></section><div class="card">${arr.length?arr.map((m,i)=>mvRow(m,i)).join(""):`<div class="empty">표시할 종목이 없습니다.</div>`}</div><p class="note">조건: 시총 1억 달러 미만, 바이오는 10억 달러 미만. 시총은 사이트 표시값이고 *는 오래됐거나 부정확한 값입니다. 시총을 확인하지 못한 종목은 조건 충족 여부를 모르므로 따로 모았습니다. 회전은 거래대금÷시총입니다. 순위는 상위 20개까지만 표시합니다.</p>`}
 
 const RK=/*__RK__*/{vol:[],val:[],risk:[]};
@@ -3840,11 +3933,11 @@ const volS=x=>x==null||x===""?"—":(x>=1e6?(x/1e6).toFixed(1)+"M":x>=1e3?Math.r
 function rkRow(r,i,key){const big=key==="vol"?"거래량 "+volS(r.v):"거래대금 $"+bigM(r.v);
  return `<button class="row${r.t===selNow?" sel":""}" data-go="${esc(r.t)}"><span class="rk num">${i+1}</span>${av({t:r.t})}<span class="nm"><b>${esc(r.t)} <span class="z" style="font-weight:500;font-size:13px">${esc(r.n||"")}</span></b><small>${big}${r.cap?` · 시총 ${capS(r.cap)}`:""}</small></span><span class="rt num"><b>${r.p!=null?px(r.p):"—"}</b><small class="${cls(r.pct)}">${r.pct!=null?sgn(r.pct):""}</small></span></button>`}
 function viewRank(key){const L=RK[key]||[];const nm=key==="vol"?"거래량":"거래대금";
- return `<section class="hero"><h1>${nm} 상위 <br> 소형주</h1><p>2026-12-28 정규장 기준 나스닥 소형주(시총 10억 달러 미만) ${nm} 순위입니다. 시총이 확인되지 않은 종목은 시총을 비워 두었습니다.</p></section><div class="card">${L.length?L.map((r,i)=>rkRow(r,i,key)).join(""):`<div class="empty">확인된 자료가 없습니다.</div>`}</div><p class="note">출처가 공개한 순위를 그대로 옮겼으며, 거래대금은 종가×거래량으로 계산한 값이 섞여 있습니다. 거래량과 거래대금이 큰 종목은 주가가 급변할 위험도 큽니다.</p>`}
+ return `<section class="hero"><h1>${nm} 상위 <br> 소형주</h1><p>2026-12-29 정규장 기준 나스닥 소형주(시총 10억 달러 미만) ${nm} 순위입니다. 시총이 확인되지 않은 종목은 시총을 비워 두었습니다.</p></section><div class="card">${L.length?L.map((r,i)=>rkRow(r,i,key)).join(""):`<div class="empty">확인된 자료가 없습니다.</div>`}</div><p class="note">출처가 공개한 순위를 그대로 옮겼으며, 거래대금은 종가×거래량으로 계산한 값이 섞여 있습니다. 거래량과 거래대금이 큰 종목은 주가가 급변할 위험도 큽니다.</p>`}
 const RKC={"상폐확정":"s0","파산":"s0","상장요건미달":"s1","계속기업의문":"s1","희석":"s2"};
 function viewRisk(dil){const L=(RK.risk||[]).filter(r=>dil?r.c==="희석":r.c!=="희석");
  const cats=[...new Set(L.map(r=>r.c))];
- return `<section class="hero"><h1>${dil?"주식 희석 위험이 큰<br>종목":"상장폐지·퇴출 위험<br> 종목"}</h1><p>${dil?"공모·ATM·전환사채·워런트·반복 주식병합으로 주식 수가 늘어나는 종목입니다.":"상장폐지 결정, 요건 미달 통지, 파산보호, 계속기업 의문이 공시된 종목입니다."} 11월 15일~12월 24일 확인분 ${L.length}건.</p></section>${cats.map(c=>`<div class="card"><div class="group"><span>${esc(c)}</span><span>${L.filter(r=>r.c===c).length}</span></div>${L.filter(r=>r.c===c).map((r,i)=>`<div class="row rr"${r.t?` data-go="${esc(r.t)}" tabindex="0" role="link"`:""}><span class="rk num">${i+1}</span>${av({t:r.t||"?"})}<span class="nm"><b>${esc(r.t||"티커 미확인")} <span class="z" style="font-weight:500;font-size:13px">${esc(r.n||"")}</span></b><small>${esc(r.c||"")} · ${esc(r.d||"날짜 미확인")}</small></span><span class="rt num"><b>위험 ${esc(r.lv||"")}</b></span><span class="rd">${esc(r.s)}${r.u?` <a href="${esc(r.u)}" target="_blank" rel="noopener">원문</a>`:""}</span></div>`).join("")}</div>`).join("")||`<div class="card"><div class="empty">확인된 자료가 없습니다.</div></div>`}<p class="note">공시·보도자료에서 확인한 사실만 옮겼고, 위험도는 수집 당시 판단입니다. 목록에 없다고 안전하다는 뜻은 아닙니다. 투자 판단의 근거로 단독 사용하지 마세요.</p>`}
+ return `<section class="hero"><h1>${dil?"주식 희석 위험이 큰<br>종목":"상장폐지·퇴출 위험<br> 종목"}</h1><p>${dil?"공모·ATM·전환사채·워런트·반복 주식병합으로 주식 수가 늘어나는 종목입니다.":"상장폐지 결정, 요건 미달 통지, 파산보호, 계속기업 의문이 공시된 종목입니다."} 11월 15일~12월 29일 확인분 ${L.length}건.</p></section>${cats.map(c=>`<div class="card"><div class="group"><span>${esc(c)}</span><span>${L.filter(r=>r.c===c).length}</span></div>${L.filter(r=>r.c===c).map((r,i)=>`<div class="row rr"${r.t?` data-go="${esc(r.t)}" tabindex="0" role="link"`:""}><span class="rk num">${i+1}</span>${av({t:r.t||"?"})}<span class="nm"><b>${esc(r.t||"티커 미확인")} <span class="z" style="font-weight:500;font-size:13px">${esc(r.n||"")}</span></b><small>${esc(r.c||"")} · ${esc(r.d||"날짜 미확인")}</small></span><span class="rt num"><b>위험 ${esc(r.lv||"")}</b></span><span class="rd">${esc(r.s)}${r.u?` <a href="${esc(r.u)}" target="_blank" rel="noopener">원문</a>`:""}</span></div>`).join("")}</div>`).join("")||`<div class="card"><div class="empty">확인된 자료가 없습니다.</div></div>`}<p class="note">공시·보도자료에서 확인한 사실만 옮겼고, 위험도는 수집 당시 판단입니다. 목록에 없다고 안전하다는 뜻은 아닙니다. 투자 판단의 근거로 단독 사용하지 마세요.</p>`}
 const firstOf=tab=>(tab==="vol"||tab==="val")?(RK[tab][0]||{}).t:tab==="acc"?(ordered(S,s=>s.a.score,1)[0]||{}).t:(mvList(tab==="up"?1:-1)[0]||{}).t;
 
 
@@ -3924,7 +4017,7 @@ function viewDash(){
   const N=7,mv=d=>mvList(d).slice(0,N).map((m,i)=>mvRow(m,i)).join("");
   const rk=k=>(RK[k]||[]).slice(0,N).map((r,i)=>rkRow(r,i,k)).join("");
   const rs=dil=>(RK.risk||[]).filter(r=>dil?r.c==="희석":r.c!=="희석").slice(0,N).map((r,i)=>`<${r.t?`button data-go="${esc(r.t)}"`:'div'} class="row${r.t===selNow?" sel":""}"><span class="rk num">${i+1}</span>${av({t:r.t||"?"})}<span class="nm"><b>${esc(r.t||"티커 미확인")} <span class="z" style="font-weight:500;font-size:13px">${esc(r.n||"")}</span></b><small>${esc(r.c||"")}${r.d?" · "+esc(r.d):""}</small></span><span class="rt num"><b>위험 ${esc(r.lv||"")}</b></span></${r.t?"button":"div"}>`).join("");
-  return `<div class="dsub"><i></i><span><b>나스닥 소형주</b> · 2026-12-28 마감 기준 · 갱신 2026-12-29 07:3x KST · 시총 1억 달러 미만(바이오 10억 달러 미만)</span></div><div class="dg">${dPanel("급상승","up",mv(1),"var(--up)")}${dPanel("급하락","down",mv(-1),"var(--down)")}${dPanel("거래량","vol",rk("vol"),"var(--fg)")}${dPanel("거래대금","val",rk("val"),"var(--fg)")}${dPanel("상폐·위험","risk",rs(0),"var(--warn)")}${dPanel("희석 위험","dil",rs(1),"var(--warn)")}</div>`;
+  return `<div class="dsub"><i></i><span><b>나스닥 소형주</b> · 2026-12-29 마감 기준 · 갱신 2026-12-30 07:4x KST · 시총 1억 달러 미만(바이오 10억 달러 미만)</span></div><div class="dg">${dPanel("급상승","up",mv(1),"var(--up)")}${dPanel("급하락","down",mv(-1),"var(--down)")}${dPanel("거래량","vol",rk("vol"),"var(--fg)")}${dPanel("거래대금","val",rk("val"),"var(--fg)")}${dPanel("상폐·위험","risk",rs(0),"var(--warn)")}${dPanel("희석 위험","dil",rs(1),"var(--warn)")}</div>`;
 }
 function route(){
   const wideD=innerWidth>=1100,h=location.hash.slice(1)||(wideD?"mk":"up"),isDet=h.startsWith("s-");
